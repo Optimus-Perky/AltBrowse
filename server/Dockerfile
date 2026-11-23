@@ -12,9 +12,11 @@ FROM debian:trixie-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --uid 10001 --home /data altbrowse && mkdir -p /data && chown altbrowse /data
 COPY --from=build /src/target/release/altbrowse-server /usr/local/bin/altbrowse-server
-USER altbrowse
+# Starts as root just long enough to make a root-owned bind-mounted /data writable, then runs as altbrowse.
+COPY entrypoint.sh /usr/local/bin/altbrowse-entrypoint
+RUN chmod 755 /usr/local/bin/altbrowse-entrypoint
 ENV BROWSECRAFT_DB=/data/browsecraft.db BROWSECRAFT_LISTEN=0.0.0.0:8295 KRB5RCACHEDIR=/data
 VOLUME /data
 EXPOSE 8295
-ENTRYPOINT ["altbrowse-server"]
+ENTRYPOINT ["altbrowse-entrypoint"]
 CMD ["serve"]

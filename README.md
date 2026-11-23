@@ -21,7 +21,7 @@ docker compose up -d
 ```
 
 Open `http://<host>:8295` and create the first user (the admin). Add the others on the admin
-page, or with `docker exec browsecraft-sync browsecraft-server add-user NAME`.
+page, or with `docker exec -u altbrowse altbrowse-sync altbrowse-server add-user NAME`.
 
 Use HTTPS (your reverse proxy: Nginx Proxy Manager, Caddy, Traefik...) for anything beyond a
 trusted LAN: each browser sends its sign-in token with every sync request.

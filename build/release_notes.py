@@ -275,7 +275,7 @@ def site(out_dir, version, template):
 
 # ---------------------------------------------------------------- drafts for the autobuild
 OWN_PATHS = ("build/", "patches/", "packaging/")
-NOT_OURS = ("build/builds.log",)
+NOT_OURS = ("build/builds.log", "build/release_notes.py")   # the notes renderer: how the site shows notes, not a browser change
 
 
 def draft(version, chromium, previous, git_range=""):
