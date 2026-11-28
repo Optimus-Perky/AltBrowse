@@ -70,6 +70,16 @@ chrome.identity's return address (domain substitution made it `ch40m1umapp.qjz9z
 extensions that sign in with `launchWebAuthFlow` (the Claude extension, among others) keep their
 login. The address is only matched by the browser, never contacted.
 
+`build/cookiedefaults.py` (after updatecheck.py, from prepare-source.sh; new files in `build/cookiedefaults/`,
+28 Nov 2026): built-in cookie exceptions. Third-party cookies stay blocked (ungoogled-chromium's inox
+default), but every profile gets, once, the exception a user adds under Settings > Privacy and security >
+Third-party cookies > "Allowed to use third-party cookies": `[*.]youtube.com` (primary `*`, secondary
+`[*.]youtube.com`, COOKIES = ALLOW, as the settings page stores it). YouTube refreshes its sign-in through
+Google accounts frames embedded in its pages; blocked, it signs people out after a few days. An ordinary,
+removable user exception (not a policy), added from `HostContentSettingsMapFactory` to regular profiles,
+existing ones included; `browsecraft.cookie_defaults.applied` records it so it never comes back after the
+user removes it. Test: `ninja -C out/Default browsecraft_cookie_defaults_unittests` (Linux tree).
+
 ## Version
 
 From Chromium 158, BrowseCraft's own version is `v<major>.<minor>.<yymmdd>[letter]` (13 Nov

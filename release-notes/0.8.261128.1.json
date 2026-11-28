@@ -1,0 +1,11 @@
+{
+ "version": "0.8.261128.1",
+ "date": "2026-11-28",
+ "chromium": "157.0.8103.81",
+ "chromium_from": "157.0.8103.81",
+ "new": [],
+ "fixed": [
+  "YouTube no longer signs you out after a few days: third-party cookies are now allowed on youtube.com by default (you can remove it in Settings)."
+ ],
+ "security": null
+}

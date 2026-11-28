@@ -1,0 +1,32 @@
+# Copyright 2026 The BrowseCraft Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# AltBrowse's built-in cookie exceptions (YouTube's sign-in). The browser
+# compiles browsecraft_cookie_defaults.cc in
+# //chrome/browser/content_settings:content_settings_factory_impl; this target
+# tests it against the real HostContentSettingsMap and CookieSettings:
+#   ninja -C out/Default browsecraft_cookie_defaults_unittests
+# A plain executable with its own main: Chromium's test() and run_all_unittests
+# want test fonts and data the release tarball does not carry.
+executable("browsecraft_cookie_defaults_unittests") {
+  testonly = true
+  sources = [
+    "//chrome/browser/browsecraft/browsecraft_cookie_defaults.cc",
+    "//chrome/browser/browsecraft/browsecraft_cookie_defaults.h",
+    "browsecraft_cookie_defaults_unittest.cc",
+    "browsecraft_cookie_defaults_unittest_main.cc",
+  ]
+  deps = [
+    "//base",
+    "//components/content_settings/core/browser",
+    "//components/content_settings/core/browser:cookie_settings",
+    "//components/content_settings/core/common",
+    "//components/pref_registry",
+    "//components/prefs",
+    "//components/privacy_sandbox:privacy_sandbox_prefs",
+    "//net",
+    "//testing/gtest",
+    "//url",
+  ]
+}
