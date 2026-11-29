@@ -43,6 +43,13 @@ pub fn open(path: &str) -> rusqlite::Result<Connection> {
            user_id INTEGER PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE, data BLOB NOT NULL,
            ctype TEXT NOT NULL, sha TEXT NOT NULL, source TEXT NOT NULL, updated TEXT NOT NULL);",
     )?;
+    // One-time links from a signed-in browser to its user's account page (account.rs): the hash
+    // of a code that works once, for a minute.
+    db.execute_batch(
+        "CREATE TABLE IF NOT EXISTS account_link (
+           code_hash BLOB PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+           created INTEGER NOT NULL);",
+    )?;
     crate::extstore::init(&db)?;
     Ok(db)
 }
@@ -303,6 +310,111 @@ pub fn devices(db: &Connection, user_id: i64) -> rusqlite::Result<Vec<(String, S
     q.query_map([user_id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?.collect()
 }
 
+/// A user's own account, as their account page shows it.
+#[derive(Debug, Clone)]
+pub struct Account {
+    pub user: User,
+    /// 'local' (its own password here) or 'domain' (the Windows password).
+    pub source: String,
+    pub created: String,
+}
+
+pub fn account(db: &Connection, user_id: i64) -> rusqlite::Result<Option<Account>> {
+    db.query_row("SELECT id, name, is_admin, source, created FROM user WHERE id = ?1", [user_id], |r| {
+        Ok(Account { user: User { id: r.get(0)?, name: r.get(1)?, is_admin: r.get::<_, i64>(2)? != 0 }, source: r.get(3)?, created: r.get(4)? })
+    })
+    .optional()
+}
+
+/// One signed-in device (or web page) of a user. `id` is the row's id: it names the device on the
+/// account page without showing anything of its token.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Device {
+    pub id: i64,
+    pub name: String,
+    pub created: String,
+    pub last_seen: Option<String>,
+    /// The sign-in the request came with.
+    pub current: bool,
+}
+
+pub fn user_devices(db: &Connection, user_id: i64, current_token: Option<&str>) -> rusqlite::Result<Vec<Device>> {
+    let cur = current_token.map(hash_token).unwrap_or_default();
+    let mut q = db.prepare("SELECT rowid, name, created, last_seen, token_hash = ?2 FROM device WHERE user_id = ?1 ORDER BY created, rowid")?;
+    q.query_map(params![user_id, cur], |r| {
+        Ok(Device { id: r.get(0)?, name: r.get(1)?, created: r.get(2)?, last_seen: r.get(3)?, current: r.get::<_, i64>(4)? != 0 })
+    })?
+    .collect()
+}
+
+/// Signs out one of the user's own devices (never another user's).
+pub fn sign_out_device(db: &Connection, user_id: i64, device_id: i64) -> rusqlite::Result<usize> {
+    db.execute("DELETE FROM device WHERE rowid = ?1 AND user_id = ?2", params![device_id, user_id])
+}
+
+pub const DOMAIN_PASSWORD_NOTE: &str =
+    "Your password is your Windows password: change it on a Windows PC with Ctrl+Alt+Del, then Change a password.";
+
+/// The user changes their own local password: the current one first. Other devices stay signed in
+/// unless `sign_out_others`, then every device but `keep` (the page in use) is signed out. Domain
+/// accounts have no password here to change. Returns how many devices were signed out.
+pub fn change_password(
+    db: &Connection,
+    user_id: i64,
+    current: &str,
+    new: &str,
+    sign_out_others: bool,
+    keep: Option<&str>,
+) -> Result<usize, String> {
+    let row: Option<(String, String)> = db
+        .query_row("SELECT source, pw_hash FROM user WHERE id = ?1", [user_id], |r| Ok((r.get(0)?, r.get(1)?)))
+        .optional()
+        .map_err(|e| e.to_string())?;
+    let Some((source, hash)) = row else { return Err("no such account".into()) };
+    if source != "local" || hash.is_empty() {
+        return Err(DOMAIN_PASSWORD_NOTE.into());
+    }
+    if !check_password(current, &hash) {
+        return Err("That isn't your current password.".into());
+    }
+    if new.chars().count() < 8 {
+        return Err("A password needs at least 8 characters.".into());
+    }
+    let h = hash_password(new)?;
+    db.execute("UPDATE user SET pw_hash = ?2 WHERE id = ?1", params![user_id, h]).map_err(|e| e.to_string())?;
+    if !sign_out_others {
+        return Ok(0);
+    }
+    let keep = keep.map(hash_token).unwrap_or_default();
+    db.execute("DELETE FROM device WHERE user_id = ?1 AND token_hash != ?2", params![user_id, keep]).map_err(|e| e.to_string())
+}
+
+const LINK_SECONDS: i64 = 60;
+
+fn now_secs() -> i64 {
+    now().parse().unwrap_or(0)
+}
+
+/// A one-time code that opens the user's account page, signed in (from a signed-in browser).
+pub fn issue_link(db: &Connection, user_id: i64) -> Result<String, String> {
+    let mut raw = [0u8; 32];
+    rand::rng().fill_bytes(&mut raw);
+    let code = base64::Engine::encode(&base64::engine::general_purpose::URL_SAFE_NO_PAD, raw);
+    db.execute("DELETE FROM account_link WHERE created < ?1", [now_secs() - LINK_SECONDS]).map_err(|e| e.to_string())?;
+    db.execute("INSERT INTO account_link(code_hash, user_id, created) VALUES (?1, ?2, ?3)", params![hash_token(&code), user_id, now_secs()])
+        .map_err(|e| e.to_string())?;
+    Ok(code)
+}
+
+/// The user a code is for, once: the code is used up either way, and is no good after a minute.
+pub fn use_link(db: &Connection, code: &str) -> rusqlite::Result<Option<i64>> {
+    let h = hash_token(code);
+    let row: Option<(i64, i64)> =
+        db.query_row("SELECT user_id, created FROM account_link WHERE code_hash = ?1", [&h], |r| Ok((r.get(0)?, r.get(1)?))).optional()?;
+    db.execute("DELETE FROM account_link WHERE code_hash = ?1", [&h])?;
+    Ok(row.filter(|(_, created)| now_secs() - created <= LINK_SECONDS).map(|(u, _)| u))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -350,5 +462,74 @@ mod tests {
         assert_eq!(users(&db).unwrap()[0].3, "local");
         drop(db);
         let _ = std::fs::remove_file(&path);
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn change_own_password() {
+        let db = open(":memory:").unwrap();
+        let sam = add_user(&db, "sam", "old password", false).unwrap();
+        let (_, pc) = sign_in(&db, "sam", "old password", "PC01").unwrap();
+        let (_, page) = sign_in(&db, "sam", "old password", "Account page").unwrap();
+        // The current password is needed, and a new one of 8 or more.
+        assert_eq!(change_password(&db, sam.id, "not it", "new password", false, None), Err("That isn't your current password.".into()));
+        assert!(check_local(&db, "sam", "old password").unwrap().is_some());
+        assert!(change_password(&db, sam.id, "old password", "short", false, None).is_err());
+        assert_eq!(change_password(&db, sam.id, "old password", "new password", false, Some(&page)), Ok(0));
+        assert!(check_local(&db, "sam", "new password").unwrap().is_some());
+        assert_eq!(check_local(&db, "sam", "old password").unwrap(), None);
+        // Other devices stay signed in unless asked.
+        assert!(user_for_token(&db, &pc).unwrap().is_some());
+        assert_eq!(change_password(&db, sam.id, "new password", "newer password", true, Some(&page)), Ok(1));
+        assert_eq!(user_for_token(&db, &pc).unwrap(), None);
+        assert!(user_for_token(&db, &page).unwrap().is_some());
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn domain_account_has_no_password_here() {
+        let db = open(":memory:").unwrap();
+        let alice = domain_user(&db, "alice", false).unwrap();
+        assert_eq!(change_password(&db, alice.id, "", "a new password", false, None), Err(DOMAIN_PASSWORD_NOTE.into()));
+        assert_eq!(check_local(&db, "alice", "a new password").unwrap(), None);
+        // Linked (a local account first, then the domain): still the Windows password.
+        let jo = add_user(&db, "jo", "local password", false).unwrap();
+        domain_user(&db, "jo", false).unwrap();
+        assert_eq!(change_password(&db, jo.id, "local password", "a new password", false, None), Err(DOMAIN_PASSWORD_NOTE.into()));
+        assert_eq!(account(&db, jo.id).unwrap().unwrap().source, "domain");
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn sign_out_one_device() {
+        let db = open(":memory:").unwrap();
+        let sam = add_user(&db, "sam", "a long password", false).unwrap();
+        let eve = add_user(&db, "eve", "a long password", false).unwrap();
+        let (_, a) = sign_in(&db, "sam", "a long password", "Blue").unwrap();
+        let (_, b) = sign_in(&db, "sam", "a long password", "Purple").unwrap();
+        let (_, e) = sign_in(&db, "eve", "a long password", "Red").unwrap();
+        let list = user_devices(&db, sam.id, Some(&b)).unwrap();
+        assert_eq!(list.iter().map(|d| (d.name.as_str(), d.current)).collect::<Vec<_>>(), vec![("Blue", false), ("Purple", true)]);
+        // Eve can't sign out Sam's device by its id.
+        assert_eq!(sign_out_device(&db, eve.id, list[0].id).unwrap(), 0);
+        assert!(user_for_token(&db, &a).unwrap().is_some());
+        assert_eq!(sign_out_device(&db, sam.id, list[0].id).unwrap(), 1);
+        assert_eq!(user_for_token(&db, &a).unwrap(), None);
+        assert!(user_for_token(&db, &b).unwrap().is_some());
+        assert!(user_for_token(&db, &e).unwrap().is_some());
+    }
+
+    #[test]
+    #[allow(clippy::unwrap_used)]
+    fn account_links_work_once_for_a_minute() {
+        let db = open(":memory:").unwrap();
+        let sam = add_user(&db, "sam", "a long password", false).unwrap();
+        let code = issue_link(&db, sam.id).unwrap();
+        assert_eq!(use_link(&db, "not a code").unwrap(), None);
+        assert_eq!(use_link(&db, &code).unwrap(), Some(sam.id));
+        assert_eq!(use_link(&db, &code).unwrap(), None);
+        let old = issue_link(&db, sam.id).unwrap();
+        db.execute("UPDATE account_link SET created = created - 61", []).unwrap();
+        assert_eq!(use_link(&db, &old).unwrap(), None);
     }
 }

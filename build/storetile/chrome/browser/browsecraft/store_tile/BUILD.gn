@@ -1,0 +1,27 @@
+# Copyright 2026 The BrowseCraft Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# AltBrowse's "Web Store" shortcut and store choice. The browser compiles
+# browsecraft_store_tile.cc in //chrome/browser/history:impl and includes
+# browsecraft_store_choice.h from chrome_main_delegate.cc; this target tests
+# both over a real PrefService:
+#   ninja -C out/Default browsecraft_store_tile_unittests
+# A plain executable with its own main (no test fonts in the release tarball).
+executable("browsecraft_store_tile_unittests") {
+  testonly = true
+  sources = [
+    "//chrome/browser/browsecraft/browsecraft_store_choice.h",
+    "//chrome/browser/browsecraft/browsecraft_store_tile.cc",
+    "//chrome/browser/browsecraft/browsecraft_store_tile.h",
+    "browsecraft_store_tile_unittest.cc",
+    "browsecraft_store_tile_unittest_main.cc",
+  ]
+  deps = [
+    "//base",
+    "//components/pref_registry",
+    "//components/prefs",
+    "//testing/gtest",
+    "//url",
+  ]
+}

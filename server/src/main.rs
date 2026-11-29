@@ -10,6 +10,7 @@
 //! On first start with no users, BROWSECRAFT_ADMIN_USER and BROWSECRAFT_ADMIN_PASSWORD make the
 //! first (admin) user. Domain sign-in (Active Directory / Samba AD): see ldap.rs.
 
+mod account;
 mod admin;
 mod crx;
 mod extstore;

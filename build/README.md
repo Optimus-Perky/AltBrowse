@@ -80,6 +80,22 @@ removable user exception (not a policy), added from `HostContentSettingsMapFacto
 existing ones included; `browsecraft.cookie_defaults.applied` records it so it never comes back after the
 user removes it. Test: `ninja -C out/Default browsecraft_cookie_defaults_unittests` (Linux tree).
 
+`build/storetile.py` (after cookiedefaults.py, from prepare-source.sh; new files in `build/storetile/`,
+28 Nov 2026): the new tab page's "Web Store" shortcut opens the store in use, the organisation's
+(`<server>/webstore/`) or the Chrome Web Store; it used a resource address that domain substitution had
+made unreachable. The store's server, chosen at start-up: policy `ExtensionStoreUrl`, else `SyncServerUrl`,
+else the server last signed in to on chrome://browsecraft (Local State `browsecraft.store.server`; a sign-in
+takes over the store at the next start, and the sign-in page says so). Existing profiles: custom shortcuts
+still holding our earlier address get the current one (`browsecraft.store_tile.url`); the dead address is
+hidden from the saved Top Sites list. Test: `ninja -C out/Default browsecraft_store_tile_unittests`.
+
+`build/accountlink.py` (after storetile.py, from prepare-source.sh, 28 Nov 2026): "Manage account" in the profile
+menu when signed in (chrome://browsecraft has the same button): `browsecraft::OpenAccountPage` asks the server for
+a one-time address of the user's account page (`POST /api/account/link` with the device's token) and opens it, signed
+in; no password in any address. The page itself is the server's (`server/src/account.rs`): details, signed-in
+devices with per-device sign-out, sign out everywhere, change password (local accounts; domain accounts use their
+Windows password). The sign-in pages say a forgotten password is reset by an admin.
+
 ## Version
 
 From Chromium 158, BrowseCraft's own version is `v<major>.<minor>.<yymmdd>[letter]` (13 Nov

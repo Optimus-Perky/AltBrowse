@@ -1,0 +1,12 @@
+{
+ "version": "0.8.261128.3",
+ "date": "2026-11-28",
+ "chromium": "157.0.8103.81",
+ "chromium_from": "157.0.8103.81",
+ "new": [
+  "Manage account: in the profile menu (and on the AltBrowse sign-in page) when you are signed in. It opens your account on your AltBrowse server, already signed in: your details, the devices signed in to your account (sign one out, or sign out everywhere), and changing your password. With a Windows (domain) account, your password is your Windows password.",
+  "Forgotten your password? The sign-in pages now say what to do: your server's admin can set a new one for you."
+ ],
+ "fixed": [],
+ "security": null
+}

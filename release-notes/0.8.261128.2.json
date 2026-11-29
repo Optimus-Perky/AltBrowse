@@ -1,0 +1,13 @@
+{
+ "version": "0.8.261128.2",
+ "date": "2026-11-28",
+ "chromium": "157.0.8103.81",
+ "chromium_from": "157.0.8103.81",
+ "new": [
+  "The Web Store shortcut on the new tab page now opens your organisation's extension store when AltBrowse is set up with one (by Group Policy, or by signing in to your AltBrowse server), and the Chrome Web Store otherwise. After signing in to a server, restart AltBrowse once for its store to take over."
+ ],
+ "fixed": [
+  "The Web Store shortcut on the new tab page went nowhere."
+ ],
+ "security": null
+}

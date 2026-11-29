@@ -27,8 +27,10 @@
 #include "base/task/thread_pool.h"
 #include "base/time/time.h"
 #include "base/values.h"
+#include "base/command_line.h"
 #include "build/build_config.h"
 #include "chrome/browser/browser_process.h"
+#include "chrome/browser/browsecraft/browsecraft_store_choice.h"
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/profiles/profile_attributes_entry.h"
 #include "chrome/browser/profiles/profile_attributes_storage.h"
@@ -220,6 +222,12 @@ void ApplySignIn(Profile* profile,
   prefs->SetString(sp::kBrowseCraftSyncDisplayName,
                    display_name.empty() ? user : display_name);
   prefs->SetString(sp::kBrowseCraftSyncLastServer, server);
+  // The extension store follows the server from the next start (unless a
+  // policy names one): browsecraft_store_choice.h.
+  if (g_browser_process && g_browser_process->local_state()) {
+    g_browser_process->local_state()->SetString(
+        browsecraft::store::kSignedInServerPref, server);
+  }
   prefs->SetBoolean(sp::kBrowseCraftAutoSignInOff, false);
   prefs->SetBoolean(sp::kEnableLocalSyncBackend, true);
   prefs->SetString(sp::kBrowseCraftSyncToken, token);
@@ -322,6 +330,62 @@ class SignInRequest {
   const base::FilePath profile_path_;
   const std::string server_;
   SignInCallback callback_;
+  std::unique_ptr<network::SimpleURLLoader> loader_;
+};
+
+// "Manage account": asks the server for a one-time address of the user's
+// account page (POST /api/account/link with the device's token) and opens it,
+// so the page opens signed in with no password in any address. Falls back to
+// the page's own sign-in. Deletes itself.
+class AccountLinkRequest {
+ public:
+  static void Start(Profile* profile,
+                    const std::string& server,
+                    const std::string& token) {
+    auto* r = new AccountLinkRequest(profile->GetPath(), server);
+    auto request = std::make_unique<network::ResourceRequest>();
+    request->url = GURL(server + "/api/account/link");
+    request->method = "POST";
+    request->credentials_mode = network::mojom::CredentialsMode::kOmit;
+    request->headers.SetHeader("Authorization", "Bearer " + token);
+    r->loader_ = network::SimpleURLLoader::Create(std::move(request),
+                                                  kTrafficAnnotation);
+    r->loader_->SetTimeoutDuration(base::Seconds(15));
+    r->loader_->DownloadToString(
+        profile->GetDefaultStoragePartition()
+            ->GetURLLoaderFactoryForBrowserProcess()
+            .get(),
+        base::BindOnce(&AccountLinkRequest::Done, base::Unretained(r)),
+        1 << 12);
+  }
+
+ private:
+  AccountLinkRequest(base::FilePath path, std::string server)
+      : path_(std::move(path)), server_(std::move(server)) {}
+
+  void Done(std::optional<std::string> body) {
+    std::unique_ptr<AccountLinkRequest> self(this);
+    Profile* profile = ProfileAt(path_);
+    if (!profile) {
+      return;
+    }
+    std::optional<base::DictValue> reply =
+        body ? base::JSONReader::ReadDict(*body, base::JSON_PARSE_RFC)
+             : std::nullopt;
+    const std::string* path = reply ? reply->FindString("path") : nullptr;
+    // Only the account page's own one-time address, on the same server.
+    if (path && base::StartsWith(*path, "/account/open?code=") &&
+        path->find_first_of("#\\ ") == std::string::npos) {
+      ShowSingletonTab(profile, GURL(server_ + *path));
+      return;
+    }
+    LOG(WARNING) << "AltBrowse: no account link from " << server_
+                 << "; opening its sign-in";
+    ShowSingletonTab(profile, GURL(server_ + "/account"));
+  }
+
+  const base::FilePath path_;
+  const std::string server_;
   std::unique_ptr<network::SimpleURLLoader> loader_;
 };
 
@@ -713,6 +777,33 @@ void SignOut(Profile* profile) {
   prefs->ClearPref(sp::kBrowseCraftSyncDisplayName);
   prefs->ClearPref(sp::kBrowseCraftPhotoSha);
   prefs->SetBoolean(sp::kBrowseCraftAutoSignInOff, true);
+  // Signed out of the store's server: the Chrome Web Store from the next start.
+  if (g_browser_process && g_browser_process->local_state() &&
+      g_browser_process->local_state()->GetString(
+          browsecraft::store::kSignedInServerPref) ==
+          browsecraft::store::NormaliseServer(server)) {
+    g_browser_process->local_state()->ClearPref(
+        browsecraft::store::kSignedInServerPref);
+  }
+}
+
+std::string StoreNotice(Profile* profile) {
+  if (!IsSignedIn(profile) || !PolicyServerUrl().empty()) {
+    return std::string();  // a policy chooses the store
+  }
+  const std::string server =
+      browsecraft::store::NormaliseServer(SignedInServer(profile));
+  if (server.empty()) {
+    return std::string();
+  }
+  const std::string in_use =
+      base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
+          "apps-gallery-url");
+  if (in_use == browsecraft::store::StorePageUrl(server)) {
+    return std::string();
+  }
+  return "Restart AltBrowse to use this server's extension store (the Web "
+         "Store shortcut on the new tab page opens it from then on).";
 }
 
 void MaybeSignInAutomatically(Profile* profile) {
@@ -743,6 +834,21 @@ void MaybeSignInAutomatically(Profile* profile) {
 void ShowSignIn(Profile* profile) {
   ShowSingletonTab(profile,
                    GURL(std::string(kSignInPage) + "#" + kSignInRef));
+}
+
+void OpenAccountPage(Profile* profile) {
+  if (!IsSignedIn(profile)) {
+    ShowSignIn(profile);
+    return;
+  }
+  const std::string server =
+      browsecraft::store::NormaliseServer(SignedInServer(profile));
+  if (server.empty()) {
+    ShowSignIn(profile);
+    return;
+  }
+  AccountLinkRequest::Start(
+      profile, server, profile->GetPrefs()->GetString(sp::kBrowseCraftSyncToken));
 }
 
 bool IsOwnPhotoUrl(const std::string& picture_url) {

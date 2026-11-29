@@ -42,7 +42,9 @@ constexpr char kPage[] = R"(<!doctype html>
   <section id="signed-in" hidden>
     <p class="who"><b id="who-name"></b><span id="who-user"></span></p>
     <p>Signed in to <b id="who-server"></b>. Sync is on.</p>
+    <p id="store-notice" class="note" hidden></p>
     <div class="buttons">
+      <button id="manage-account">Manage account</button>
       <button id="sign-out" class="plain">Sign out</button>
     </div>
   </section>
@@ -63,6 +65,8 @@ constexpr char kPage[] = R"(<!doctype html>
       <div class="buttons"><button id="sign-in" type="submit"
         class="plain">Sign in</button></div>
     </form>
+    <p class="note">Forgotten your password? Your server's admin can set a new
+    one for you. With a Windows (domain) account, it is your Windows password.</p>
   </section>
   <p id="error" class="error" hidden></p>
   <p class="foot"><a href="chrome://settings/manageProfile">Profile name
@@ -128,6 +132,8 @@ function show(status) {
     $('who-user').textContent =
         status.displayName === status.user ? '' : status.user;
     $('who-server').textContent = status.server;
+    $('store-notice').textContent = status.storeNotice || '';
+    $('store-notice').hidden = !status.storeNotice;
   } else if (!$('server').value) {
     $('server').value = status.suggestedServer;
   }
@@ -167,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   $('sign-in-windows').addEventListener('click', signInWindows);
   $('sign-out').addEventListener('click', () => chrome.send('signOut'));
+  $('manage-account').addEventListener('click', () => chrome.send('manageAccount'));
   chrome.send('getStatus');
 });
 )";
@@ -206,6 +213,10 @@ class BrowseCraftHandler : public content::WebUIMessageHandler {
     web_ui()->RegisterMessageCallback(
         "signOut", base::BindRepeating(&BrowseCraftHandler::SignOut,
                                        base::Unretained(this)));
+    web_ui()->RegisterMessageCallback(
+        "manageAccount",
+        base::BindRepeating(&BrowseCraftHandler::ManageAccount,
+                            base::Unretained(this)));
   }
 
   void OnJavascriptAllowed() override {
@@ -226,6 +237,7 @@ class BrowseCraftHandler : public content::WebUIMessageHandler {
     d.Set("user", browsecraft::SignedInUser(profile_));
     d.Set("displayName", browsecraft::SignedInDisplayName(profile_));
     d.Set("suggestedServer", browsecraft::SuggestedServer(profile_));
+    d.Set("storeNotice", browsecraft::StoreNotice(profile_));
     return d;
   }
 
@@ -277,6 +289,10 @@ class BrowseCraftHandler : public content::WebUIMessageHandler {
     AllowJavascript();
     browsecraft::SignOut(profile_);
     PushStatus();
+  }
+
+  void ManageAccount(const base::ListValue& args) {
+    browsecraft::OpenAccountPage(profile_);
   }
 
   raw_ptr<Profile> profile_;

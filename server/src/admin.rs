@@ -61,10 +61,14 @@ pub async fn home(State(app): State<App>, h: HeaderMap) -> Response {
     }
     page(
         "Welcome",
-        "<h1>AltBrowse sync server</h1><div class=card><p>This server keeps AltBrowse browsers in step: bookmarks, passwords, history, open tabs, extensions and settings.</p>\
+        &format!(
+            "<h1>AltBrowse sync server</h1><div class=card><p>This server keeps AltBrowse browsers in step: bookmarks, passwords, history, open tabs, extensions and settings.</p>\
 <p>In AltBrowse, go to <b>chrome://browsecraft</b> and sign in with this server's address and your user name.</p></div>\
 <div class=card><h3>Admin</h3><form method=post action=/admin/sign-in><label>User name<input type=text name=user autocomplete=username></label>\
-<label>Password<input type=password name=password autocomplete=current-password></label><button>Sign in</button></form></div>",
+<label>Password<input type=password name=password autocomplete=current-password></label><button>Sign in</button></form>{}</div>\
+<div class=card><h3>Your account</h3><p>See your account and the devices signed in to it, or change your password: <a href=/account>your account</a>.</p></div>",
+            crate::account::forgotten_note(app.ldap.is_some())
+        ),
     )
 }
 

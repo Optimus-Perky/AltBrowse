@@ -41,6 +41,11 @@ std::string SignedInDisplayName(Profile* profile);
 // the last one used.
 std::string SuggestedServer(Profile* profile);
 
+// AltBrowse: a note for the sign-in page when the extension store will change
+// at the next start to the server this profile is signed in to (the store is
+// chosen at start-up: browsecraft_store_choice.h). Empty when nothing changes.
+std::string StoreNotice(Profile* profile);
+
 // Sign-in result, for the page and the automatic sign-in.
 using SignInCallback =
     base::OnceCallback<void(bool ok, const std::string& error)>;
@@ -70,6 +75,12 @@ void MaybeSignInAutomatically(Profile* profile);
 // The profile menu's Sign in button: the sign-in page, which tries the
 // Windows account first.
 void ShowSignIn(Profile* profile);
+
+// AltBrowse: "Manage account" (profile menu, chrome://browsecraft): the
+// signed-in user's account page on their server, opened signed in through a
+// one-time address the server gives for the device's token. Not signed in: the
+// sign-in page.
+void OpenAccountPage(Profile* profile);
 
 // Makes `encoded` (an image file's bytes, decoded safely out of process) the
 // profile's picture. `done` gets whether it worked.

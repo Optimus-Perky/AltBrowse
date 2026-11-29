@@ -94,7 +94,7 @@ fn unescape(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-fn query_pairs(q: &str) -> Vec<(String, String)> {
+pub(crate) fn query_pairs(q: &str) -> Vec<(String, String)> {
     q.split('&').filter(|p| !p.is_empty()).map(|p| {
         let (k, v) = p.split_once('=').unwrap_or((p, ""));
         (unescape(k), unescape(v))
@@ -215,6 +215,23 @@ async fn store_user(app: &App, h: &HeaderMap) -> Option<store::User> {
     with_db(app, move |db| store::user_for_token(db, &t)).await.ok()?.ok()?
 }
 
+// The web pages' sign-in (the store's and the account page's, account.rs): one cookie.
+pub(crate) fn web_token(h: &HeaderMap) -> Option<String> {
+    store_cookie(h)
+}
+
+pub(crate) async fn web_user(app: &App, h: &HeaderMap) -> Option<store::User> {
+    store_user(app, h).await
+}
+
+pub(crate) fn web_cookie(token: &str, h: &HeaderMap) -> String {
+    format!("{STORE_COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{}", if behind_https(h) { "; Secure" } else { "" })
+}
+
+pub(crate) fn clear_web_cookie() -> String {
+    format!("{STORE_COOKIE}=; Path=/; Max-Age=0")
+}
+
 #[derive(Deserialize)]
 struct Creds {
     user: String,
@@ -234,10 +251,7 @@ async fn store_elsewhere(Path(rest): Path<String>) -> Response {
 async fn store_sign_in(State(app): State<App>, h: HeaderMap, Form(f): Form<Creds>) -> Response {
     match crate::web::authenticate(&app, f.user, f.password, "Extension store".into()).await {
         Ok(Ok((_, token))) => (
-            [(
-                header::SET_COOKIE,
-                format!("{STORE_COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000{}", if behind_https(&h) { "; Secure" } else { "" }),
-            )],
+            [(header::SET_COOKIE, web_cookie(&token, &h))],
             Redirect::to("/webstore"),
         )
             .into_response(),
@@ -336,11 +350,12 @@ async fn store_page(State(app): State<App>, h: HeaderMap, RawQuery(raw): RawQuer
             esc(&q),
             if note.is_empty() { String::new() } else { format!("<p class=ok>{}</p>", esc(&note)) }
         )),
-        None => body.push_str(
+        None => body.push_str(&format!(
             "<div class=card><form method=post action=/webstore/sign-in><p>Sign in to see the extensions your organisation offers you.</p>\
              <label>User<input type=text name=user autocomplete=username></label><label>Password<input type=password name=password autocomplete=current-password></label>\
-             <button>Sign in</button></form></div>",
-        ),
+             <button>Sign in</button></form>{}</div>",
+            crate::account::forgotten_note(app.ldap.is_some())
+        )),
     }
     let needle = q.to_lowercase();
     let mut shown = 0;

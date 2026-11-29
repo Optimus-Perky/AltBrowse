@@ -43,6 +43,7 @@ fn router_for(app: App) -> Router {
         .route("/api/me", get(me))
         .route("/api/photo", get(get_photo).put(put_photo))
         .merge(crate::storeweb::routes())
+        .merge(crate::account::routes())
         .fallback(command)
         .layer(DefaultBodyLimit::max(64 << 20))
         .with_state(app)
@@ -89,7 +90,7 @@ fn bearer(h: &HeaderMap) -> Option<String> {
 }
 
 #[allow(clippy::result_large_err)]
-async fn signed_in(app: &App, h: &HeaderMap) -> Result<store::User, Response> {
+pub(crate) async fn signed_in(app: &App, h: &HeaderMap) -> Result<store::User, Response> {
     let Some(token) = bearer(h) else { return Err((StatusCode::UNAUTHORIZED, "sign in first").into_response()) };
     match with_db(app, move |db| store::user_for_token(db, &token)).await? {
         Ok(Some(u)) => Ok(u),
