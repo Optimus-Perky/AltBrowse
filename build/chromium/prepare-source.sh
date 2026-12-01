@@ -101,7 +101,7 @@ for h in webstore extstore profile identity updatecheck cookiedefaults storetile
   mark "hook-$h"
 done
 
-# 5b. Name and icons (build/branding: make-branding.sh needs resvg, RESVG=path)
+# 5b. Name and icons (build/branding: make-branding.sh from build/branding/icon, needs ImageMagick convert)
 if ! done_ branding; then
   [ -d "$REPO/build/branding/out" ] || RESVG=${RESVG:-resvg} sh "$REPO/build/branding/make-branding.sh" > "$T/branding.log"
   sh "$REPO/build/branding/rebrand.sh" "$SRC"

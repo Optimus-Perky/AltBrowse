@@ -1,0 +1,10 @@
+{
+ "version": "1.0.261201a",
+ "date": "2026-12-01",
+ "chromium": "158.0.8127.90",
+ "new": [
+  "A new icon: AltBrowse now has its own icon in the Alt family, a cream globe with \"AB\" on a plum tile. It shows on the taskbar, the Start menu and desktop shortcuts, the installer, Settings > Apps and the About page. The small sizes are drawn by hand so they stay sharp. On Linux, install-desktop-entry.sh now installs the icon at every size."
+ ],
+ "fixed": [],
+ "security": null
+}

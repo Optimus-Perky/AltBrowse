@@ -54,6 +54,9 @@ every minute (Google's servers push them; yours does not need to).
 BSD-3-Clause, like Chromium. The server's protocol handling is ported from Chromium's
 `components/sync/engine/loopback_server` (Copyright The Chromium Authors).
 
+The AltBrowse icon is not: `build/branding/icon/`, `assets/browsecraft.ico` and `assets/browsecraft-logo-256.png`
+are © Diff Lock Labs Ltd, all rights reserved (a brand asset; see `build/branding/icon/README.md`).
+
 ## Windows installer
 
 `packaging/windows/build-installer.sh <altbrowse-…-windows-x64….zip>` makes **AltBrowse-<version>-x64.exe**,

@@ -21,6 +21,14 @@ for f in chrome resources.pak icudtl.dat v8_context_snapshot.bin locales; do
   [ -e "$R/$f" ] || { echo "the package has no $f" >&2; exit 1; }
 done
 cp "$SRC/chrome/app/theme/chromium/linux/product_logo_256.png" "$R/altbrowse.png"
+# The icon at every hicolor size (1 Dec 2026: 16-32 the hand-drawn small sizes, 48 and up the pack's), so menus
+# and panels get a sharp small icon instead of the 256 scaled down. © Diff Lock Labs Ltd (icon/README.md).
+ICON=$(cd "$(dirname "$0")/../branding/icon" && pwd)
+for n in 16 22 24 32 48 64 128 256 512; do
+  mkdir -p "$R/icons/hicolor/${n}x${n}/apps" && cp "$ICON/AltBrowse_$n.png" "$R/icons/hicolor/${n}x${n}/apps/altbrowse.png"
+done
+mkdir -p "$R/icons/hicolor/scalable/apps" && cp "$ICON/AltBrowse.svg" "$R/icons/hicolor/scalable/apps/altbrowse.svg"
+cp "$ICON/README.md" "$R/icons/ICON-LICENCE.md"
 cat > "$R/install-desktop-entry.sh" <<"EOS"
 #!/bin/sh
 # Adds AltBrowse to your desktop menu, run from wherever you unpacked it. The entry keeps its
@@ -28,6 +36,15 @@ cat > "$R/install-desktop-entry.sh" <<"EOS"
 # The profile stays in ~/.config/browsecraft.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$HOME/.local/share/applications"
+# The icon in the user's hicolor theme (every size), so the menu and the panel pick a sharp one.
+if [ -d "$HERE/icons/hicolor" ]; then
+  mkdir -p "$HOME/.local/share/icons" && cp -r "$HERE/icons/hicolor" "$HOME/.local/share/icons/"
+  touch "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
+  command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
+  ICON=altbrowse
+else
+  ICON="$HERE/altbrowse.png"
+fi
 cat > "$HOME/.local/share/applications/browsecraft.desktop" <<EOD
 [Desktop Entry]
 Type=Application
@@ -35,7 +52,7 @@ Name=AltBrowse
 GenericName=Web Browser
 Comment=Your own browser, synced to your own server
 Exec="$HERE/chrome" %U
-Icon=$HERE/altbrowse.png
+Icon=$ICON
 Terminal=false
 Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
