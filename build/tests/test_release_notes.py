@@ -151,5 +151,56 @@ class ReleaseNotes(unittest.TestCase):
         self.assertTrue(latest_json.security("0.8.261113.2", "0.8.261021.1")["update"])
 
 
+
+class DraftHold(unittest.TestCase):
+    """Which commits make an automatic build's notes a draft (held for a person): browser changes only."""
+
+    def setUp(self):
+        import subprocess
+        self.run_git = lambda *a: subprocess.run(["git", "-C", self.repo, *a], check=True, capture_output=True, text=True)
+        self.repo = tempfile.mkdtemp()
+        self.run_git("init", "-q")
+        self.run_git("config", "user.email", "test@example.org")
+        self.run_git("config", "user.name", "Test")
+        self.commit("start", "build/builds.log")
+        sys.modules.pop("release_notes", None)
+        import release_notes
+        self.rn = release_notes
+
+    def tearDown(self):
+        shutil.rmtree(self.repo)
+
+    def commit(self, subject, *paths):
+        for p in paths:
+            f = os.path.join(self.repo, p)
+            os.makedirs(os.path.dirname(f), exist_ok=True)
+            with open(f, "a") as fh:
+                fh.write(subject + "\n")
+            self.run_git("add", p)
+        self.run_git("commit", "-q", "-m", subject)
+
+    def test_test_only_commits_never_hold(self):
+        self.commit("store tile test: an example host", "build/storetile/chrome/browser/browsecraft/store_tile/browsecraft_store_tile_unittest.cc")
+        self.commit("its own main", "build/cookiedefaults/chrome/browser/browsecraft/cookie_defaults/browsecraft_cookie_defaults_unittest_main.cc")
+        self.commit("a test of the build scripts", "build/tests/test_version.py")
+        self.commit("a smoke test", "autobuild/smoke/win_store_smoke.py")
+        self.commit("the notes renderer", "build/release_notes.py")
+        self.assertEqual(self.rn.review_subjects("HEAD~5..HEAD", self.repo), [])
+
+    def test_browser_changes_still_hold(self):
+        # Controls: the same kinds of folders, but code the browser is built from.
+        self.commit("the store tile itself", "build/storetile/chrome/browser/browsecraft/browsecraft_store_tile.cc")
+        self.commit("a hook", "build/storetile.py")
+        self.commit("a patch", "patches/browsecraft/x.patch")
+        self.commit("the installer", "packaging/windows/x.wxs")
+        self.commit("a test and the code together",
+                    "build/storetile/chrome/browser/browsecraft/store_tile/browsecraft_store_tile_unittest.cc",
+                    "build/storetile/chrome/browser/browsecraft/browsecraft_store_choice.h")
+        self.commit("a header named like a test", "build/x/browsecraft_unittest_helpers.h")
+        self.assertEqual(self.rn.review_subjects("HEAD~6..HEAD", self.repo),
+                         ["a header named like a test", "a test and the code together", "the installer", "a patch", "a hook",
+                          "the store tile itself"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

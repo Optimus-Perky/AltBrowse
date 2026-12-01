@@ -276,6 +276,18 @@ def site(out_dir, version, template):
 # ---------------------------------------------------------------- drafts for the autobuild
 OWN_PATHS = ("build/", "patches/", "packaging/")
 NOT_OURS = ("build/builds.log", "build/release_notes.py")   # the notes renderer: how the site shows notes, not a browser change
+# Tests only (29 Nov 2026): a fix to a test never changes the browser, so it never holds a point release. Git
+# pathspec globs: the build scripts' own tests, and Chromium-side unit tests (*_unittest.cc, *_unittest_main.cc)
+# wherever a hook keeps them. (The smoke tests are in autobuild/, outside OWN_PATHS: never counted.)
+TEST_ONLY = ("build/tests/**", "**/*_unittest*.cc")
+
+
+def review_subjects(git_range, repo=REPO):
+    """Subjects of the commits in `git_range` that change the browser (OWN_PATHS, less NOT_OURS and TEST_ONLY)."""
+    log = subprocess.run(["git", "-C", repo, "log", "--format=%s", git_range, "--",
+                          *OWN_PATHS, *(f":!{p}" for p in NOT_OURS), *(f":(exclude,glob){p}" for p in TEST_ONLY)],
+                         capture_output=True, text=True, check=True).stdout.split("\n")
+    return [s for s in log if s and not s.startswith(("Merge ", "autobuild:", "builds.log"))]
 
 
 def draft(version, chromium, previous, git_range=""):
@@ -286,10 +298,7 @@ def draft(version, chromium, previous, git_range=""):
         del e["chromium_from"]
     subjects = []
     if git_range:
-        log = subprocess.run(["git", "-C", REPO, "log", "--format=%s", git_range, "--",
-                              *OWN_PATHS, *(f":!{p}" for p in NOT_OURS)],
-                             capture_output=True, text=True).stdout.split("\n")
-        subjects = [s for s in log if s and not s.startswith(("Merge ", "autobuild:", "builds.log"))]
+        subjects = review_subjects(git_range)
     if e.get("chromium_from") and e["chromium_from"] != chromium:
         e["new"].append(f"Chromium updated to {chromium}.")
     if subjects:   # our own changes: a person writes these for users

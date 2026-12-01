@@ -1,0 +1,18 @@
+AltBrowse: Chromium 158's Private AI client (Gemini requests through Google's
+IP-protection proxy, proxy.g2.fastly-masque.net, with tokens from Google's
+phosphor token server) is on by default. Its Google addresses are already
+domain-substituted, but the proxy is not a Google domain, so the feature is
+switched off at the source: no private AI client, no proxy connection.
+CreatePrivateAiFetcher() returns nullptr when it is off (handled by callers).
+
+--- a/components/private_ai/features.cc
++++ b/components/private_ai/features.cc
+@@ -11,7 +11,7 @@
+ 
+ namespace private_ai {
+ 
+-BASE_FEATURE(kPrivateAi, base::FEATURE_ENABLED_BY_DEFAULT);
++BASE_FEATURE(kPrivateAi, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ BASE_FEATURE(kPrivateAiServerAttestation, base::FEATURE_ENABLED_BY_DEFAULT);
+ 
