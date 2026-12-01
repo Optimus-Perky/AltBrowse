@@ -1,0 +1,62 @@
+AltBrowse: a profile's "Google Profile.ico" (the icon Windows shows for the browser's window on the
+taskbar, through the profile's implicit app shortcut) is written once from the app icon and only
+rewritten when kCurrentProfileIconVersion goes up. AltBrowse's own icon changes (1 Dec 2026: the
+eye logo -> the Alt suite icon) left every upgraded profile on the old icon. The profile now also
+records which app icon its .ico was made from (browsecraft.profile_icon_id = altbrowse::kAppIconId,
+an id of chromium.ico written into altbrowse_app_icon_id.h by build/branding/rebrand.sh); when it
+differs, or is not recorded yet, the icon is regenerated on the profile's next start, as for a
+version bump (Chromium then tells the shell, so the taskbar updates).
+
+--- a/chrome/browser/profiles/profile.cc
++++ b/chrome/browser/profiles/profile.cc
+@@ -4,6 +4,8 @@
+ 
+ #include "chrome/browser/profiles/profile.h"
+ 
++#include "chrome/browser/profiles/altbrowse_app_icon_id.h"
++
+ #include <sstream>
+ #include <string>
+ 
+@@ -379,6 +381,7 @@
+   registry->RegisterStringPref(prefs::kPreinstalledExtensions, "install");
+   registry->RegisterIntegerPref(prefs::kProfileIconVersion, 0);
+   registry->RegisterBooleanPref(prefs::kProfileIconWin11Format, false);
++  registry->RegisterStringPref(altbrowse::kProfileIconIdPref, std::string());
+   registry->RegisterBooleanPref(prefs::kAllowDinosaurEasterEgg, true);
+ #if BUILDFLAG(IS_CHROMEOS)
+   registry->RegisterBooleanPref(chromeos::prefs::kCaptivePortalSignin, false);
+--- a/chrome/browser/profiles/profile_shortcut_manager_win.cc
++++ b/chrome/browser/profiles/profile_shortcut_manager_win.cc
+@@ -34,6 +34,7 @@
+ #include "chrome/browser/policy/policy_path_parser.h"
+ #include "chrome/browser/profiles/profile_attributes_entry.h"
+ #include "chrome/browser/profiles/profile_attributes_storage.h"
++#include "chrome/browser/profiles/altbrowse_app_icon_id.h"
+ #include "chrome/browser/profiles/profile_avatar_icon_util.h"
+ #include "chrome/browser/profiles/profile_manager.h"
+ #include "chrome/browser/shell_integration_win.h"
+@@ -98,6 +99,9 @@
+     profile->GetPrefs()->SetBoolean(
+         prefs::kProfileIconWin11Format,
+         base::win::GetVersion() >= base::win::Version::WIN11);
++    // AltBrowse: the icon was made from this app icon.
++    profile->GetPrefs()->SetString(altbrowse::kProfileIconIdPref,
++                                   altbrowse::kAppIconId);
+   }
+ }
+ 
+@@ -1052,7 +1056,12 @@
+   if ((base::win::GetVersion() >= base::win::Version::WIN11 &&
+        !profile->GetPrefs()->GetBoolean(prefs::kProfileIconWin11Format)) ||
+       (profile->GetPrefs()->GetInteger(prefs::kProfileIconVersion) <
+-       kCurrentProfileIconVersion)) {
++       kCurrentProfileIconVersion) ||
++      // AltBrowse: also when the app icon changed since the profile's icon was
++      // made (an upgrade never rewrites "Google Profile.ico" otherwise, and the
++      // taskbar shows the window with it), and for profiles with no record yet.
++      profile->GetPrefs()->GetString(altbrowse::kProfileIconIdPref) !=
++          altbrowse::kAppIconId) {
+     const base::FilePath profile_path = profile->GetPath();
+     // Ensure the profile's icon file has been created.
+     CreateOrUpdateProfileIcon(profile_path);

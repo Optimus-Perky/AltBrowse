@@ -1,0 +1,10 @@
+{
+ "version": "1.0.261201b",
+ "date": "2026-12-01",
+ "chromium": "158.0.8127.90",
+ "new": [],
+ "fixed": [
+  "Windows taskbar: after an update that changes AltBrowse's icon, the open browser window now shows the new icon. Before, each profile kept the icon it was first given (the old eye logo), or showed a blank icon if that file was missing. AltBrowse now redraws a profile's icon on its first start after the icon changes."
+ ],
+ "security": null
+}
