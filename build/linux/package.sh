@@ -22,7 +22,7 @@ for f in chrome resources.pak icudtl.dat v8_context_snapshot.bin locales; do
 done
 cp "$SRC/chrome/app/theme/chromium/linux/product_logo_256.png" "$R/altbrowse.png"
 # The icon at every hicolor size (1 Dec 2026: 16-32 the hand-drawn small sizes, 48 and up the pack's), so menus
-# and panels get a sharp small icon instead of the 256 scaled down. © Diff Lock Labs Ltd (icon/README.md).
+# and panels get a sharp small icon instead of the 256 scaled down. © Dot Diff Lock Labs Ltd (icon/README.md).
 ICON=$(cd "$(dirname "$0")/../branding/icon" && pwd)
 for n in 16 22 24 32 48 64 128 256 512; do
   mkdir -p "$R/icons/hicolor/${n}x${n}/apps" && cp "$ICON/AltBrowse_$n.png" "$R/icons/hicolor/${n}x${n}/apps/altbrowse.png"

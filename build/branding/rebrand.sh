@@ -10,7 +10,7 @@ SRC=${1:?usage: rebrand.sh /path/to/chromium/src}
 HERE=$(cd "$(dirname "$0")" && pwd)
 cp -r "$HERE/out/." "$SRC/"
 cat > "$SRC/chrome/app/theme/chromium/BRANDING" <<'B'
-COMPANY_FULLNAME=The AltBrowse Authors
+COMPANY_FULLNAME=Dot Diff Lock Labs Ltd
 COMPANY_SHORTNAME=AltBrowse
 PRODUCT_FULLNAME=AltBrowse
 PRODUCT_SHORTNAME=AltBrowse

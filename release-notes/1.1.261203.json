@@ -1,0 +1,1403 @@
+{
+ "version": "1.1.261203",
+ "date": "2026-12-03",
+ "chromium": "158.0.8127.109",
+ "chromium_from": "158.0.8127.90",
+ "new": [
+  "Security update: Chromium updated to 158.0.8127.109, with 229 security fixes from Google, 21 of them critical (none known to be exploited). Update soon.",
+  "AltBrowse is made by Dot Diff Lock Labs Ltd: the name now shows as the publisher in Settings > Apps and in the program's file properties. Nothing else changes, and the update installs over the version you have."
+ ],
+ "fixed": [],
+ "security": {
+  "source": "chrome-releases",
+  "fixes": 229,
+  "highest": "critical",
+  "in_the_wild": false,
+  "scope": "range",
+  "releases": [
+   {
+    "chromium": "158.0.8127.107",
+    "date": "2026-12-01",
+    "notes": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html",
+    "fixes": 229,
+    "items": [
+     {
+      "cve": "CVE-2026-141751",
+      "severity": "critical",
+      "title": "Use after free in Writing Assistance",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141729",
+      "severity": "critical",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141885",
+      "severity": "critical",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141809",
+      "severity": "critical",
+      "title": "Improper input validation in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141857",
+      "severity": "critical",
+      "title": "Use after free in Web Authentication (Passkeys & Security Keys)",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141692",
+      "severity": "critical",
+      "title": "Out of bounds write in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141691",
+      "severity": "critical",
+      "title": "Use after free in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141690",
+      "severity": "critical",
+      "title": "Use after free in Editing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141887",
+      "severity": "critical",
+      "title": "Improper state validation in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141687",
+      "severity": "critical",
+      "title": "Use after free in SVG",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141877",
+      "severity": "critical",
+      "title": "Integer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141728",
+      "severity": "critical",
+      "title": "Use after free in Animation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141840",
+      "severity": "critical",
+      "title": "Use after free in Auth",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141839",
+      "severity": "critical",
+      "title": "Use after free in IndexedDB",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141683",
+      "severity": "critical",
+      "title": "Use after free in Canvas",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141847",
+      "severity": "critical",
+      "title": "Use after free in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141896",
+      "severity": "critical",
+      "title": "Use after free in Fonts",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141903",
+      "severity": "critical",
+      "title": "Use after free in Layout",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141764",
+      "severity": "critical",
+      "title": "Out of bounds read in Blink",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141711",
+      "severity": "critical",
+      "title": "Use after free in Navigation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141722",
+      "severity": "critical",
+      "title": "Use after free in Preload",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141848",
+      "severity": "high",
+      "title": "Use after free in WebXR",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141872",
+      "severity": "high",
+      "title": "Buffer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141900",
+      "severity": "high",
+      "title": "Out of bounds read in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141810",
+      "severity": "high",
+      "title": "Incorrect reference resolution in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141762",
+      "severity": "high",
+      "title": "Incorrect authorization in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141805",
+      "severity": "high",
+      "title": "Use after free in Selection",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141787",
+      "severity": "high",
+      "title": "Out of bounds read in WebGL",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141763",
+      "severity": "high",
+      "title": "Uninitialized resource in WebGL",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141831",
+      "severity": "high",
+      "title": "Type confusion in Accessibility",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141733",
+      "severity": "high",
+      "title": "Buffer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141686",
+      "severity": "high",
+      "title": "Buffer overflow in Chromecast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141718",
+      "severity": "high",
+      "title": "Use after free in ServiceWorker",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141811",
+      "severity": "high",
+      "title": "Missing authorization in Notifications",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141707",
+      "severity": "high",
+      "title": "Use after free in Blink AI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141725",
+      "severity": "high",
+      "title": "Use after free in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141819",
+      "severity": "high",
+      "title": "Use after free in ServiceWorker",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141875",
+      "severity": "high",
+      "title": "Use after free in Layout",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141743",
+      "severity": "high",
+      "title": "Use after free in WebGPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141856",
+      "severity": "high",
+      "title": "Use after free in XR",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141841",
+      "severity": "high",
+      "title": "Out of bounds write in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141826",
+      "severity": "high",
+      "title": "Race condition in Actor",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141808",
+      "severity": "high",
+      "title": "Use after free in WebXR",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141698",
+      "severity": "high",
+      "title": "Use after free in Track",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141851",
+      "severity": "high",
+      "title": "Information leak in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141782",
+      "severity": "high",
+      "title": "Use after free in Bluetooth",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141859",
+      "severity": "high",
+      "title": "Use after free in FedCM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141732",
+      "severity": "high",
+      "title": "Use after free in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141807",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141871",
+      "severity": "high",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141799",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141835",
+      "severity": "high",
+      "title": "Buffer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141771",
+      "severity": "high",
+      "title": "Out of bounds read in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141775",
+      "severity": "high",
+      "title": "Buffer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141760",
+      "severity": "high",
+      "title": "Out of bounds write in Loader",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141849",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141884",
+      "severity": "high",
+      "title": "Use after free in FedCM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141715",
+      "severity": "high",
+      "title": "Type confusion in Bindings",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141783",
+      "severity": "high",
+      "title": "Use after free in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141714",
+      "severity": "high",
+      "title": "Use after free in FedCM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141827",
+      "severity": "high",
+      "title": "Uninitialized resource in Viz",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141769",
+      "severity": "high",
+      "title": "Race condition in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141726",
+      "severity": "high",
+      "title": "Out of bounds read in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141766",
+      "severity": "high",
+      "title": "Use after free in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141836",
+      "severity": "high",
+      "title": "Use after free in Object",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141883",
+      "severity": "high",
+      "title": "Use after free in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141858",
+      "severity": "high",
+      "title": "Use after free in WebRTC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141781",
+      "severity": "high",
+      "title": "Out of bounds write in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141855",
+      "severity": "high",
+      "title": "Integer overflow in WebAudio",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141829",
+      "severity": "high",
+      "title": "Use after free in Compositing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141738",
+      "severity": "high",
+      "title": "Use after free in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141834",
+      "severity": "high",
+      "title": "Buffer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141794",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141785",
+      "severity": "high",
+      "title": "Use after free in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141866",
+      "severity": "high",
+      "title": "Security issue in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141716",
+      "severity": "high",
+      "title": "Memory corruption in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141818",
+      "severity": "high",
+      "title": "Missing authorization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141815",
+      "severity": "high",
+      "title": "Out of bounds read in Compositing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141853",
+      "severity": "high",
+      "title": "Uninitialized resource in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141713",
+      "severity": "high",
+      "title": "Improper resource exposure in Focus",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141880",
+      "severity": "high",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141704",
+      "severity": "high",
+      "title": "Out of bounds read in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141844",
+      "severity": "high",
+      "title": "Use after free in QUIC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141754",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141899",
+      "severity": "high",
+      "title": "Buffer overflow in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141720",
+      "severity": "high",
+      "title": "Use after free in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141814",
+      "severity": "high",
+      "title": "Buffer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141739",
+      "severity": "high",
+      "title": "Missing authorization in ServiceWorker",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141888",
+      "severity": "high",
+      "title": "Use after free in ServiceWorker",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141740",
+      "severity": "high",
+      "title": "Incorrect reference resolution in Cache",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141893",
+      "severity": "high",
+      "title": "Race condition in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141721",
+      "severity": "high",
+      "title": "Use after free in Loader",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141727",
+      "severity": "high",
+      "title": "Use after free in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141879",
+      "severity": "high",
+      "title": "Use after free in GarbageCollection",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141724",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141797",
+      "severity": "high",
+      "title": "Use after free in Editing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141892",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141736",
+      "severity": "high",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141864",
+      "severity": "high",
+      "title": "Origin validation error in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141881",
+      "severity": "high",
+      "title": "Use after free in Animation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141822",
+      "severity": "high",
+      "title": "Out of bounds read in Cache",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141749",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141796",
+      "severity": "high",
+      "title": "Use after free in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141752",
+      "severity": "high",
+      "title": "Use after free in Forms",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141717",
+      "severity": "high",
+      "title": "Use after free in Forms",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141753",
+      "severity": "high",
+      "title": "Out of bounds write in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141755",
+      "severity": "high",
+      "title": "Type confusion in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141816",
+      "severity": "high",
+      "title": "Race condition in Loader",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141906",
+      "severity": "high",
+      "title": "Out of bounds read in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141802",
+      "severity": "high",
+      "title": "Missing authorization in Workers",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141788",
+      "severity": "high",
+      "title": "Out of bounds read in Storage",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141895",
+      "severity": "high",
+      "title": "Code injection in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141776",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141889",
+      "severity": "high",
+      "title": "Use after free in Plugins",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141801",
+      "severity": "high",
+      "title": "Use after free in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141833",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141741",
+      "severity": "high",
+      "title": "Out of bounds write in Tint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141745",
+      "severity": "high",
+      "title": "Incorrect authorization in StreamsAPI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141803",
+      "severity": "high",
+      "title": "Out of bounds write in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141746",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141747",
+      "severity": "high",
+      "title": "Use after free in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141731",
+      "severity": "high",
+      "title": "Inappropriate implementation in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141734",
+      "severity": "high",
+      "title": "Incomplete cleanup in CacheStorage",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141843",
+      "severity": "high",
+      "title": "Use after free in PDF",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141861",
+      "severity": "high",
+      "title": "Use after free in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141712",
+      "severity": "high",
+      "title": "Use after free in Accessibility",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141882",
+      "severity": "high",
+      "title": "Use after free in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141902",
+      "severity": "high",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141772",
+      "severity": "high",
+      "title": "Use after free in Prerender",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141786",
+      "severity": "high",
+      "title": "Use after free in ServiceWorker",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141904",
+      "severity": "high",
+      "title": "Improper input validation in Navigation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141701",
+      "severity": "high",
+      "title": "Use after free in Chromoting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141688",
+      "severity": "high",
+      "title": "Out of bounds read in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141780",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141689",
+      "severity": "high",
+      "title": "Buffer overflow in IndexedDB",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141837",
+      "severity": "high",
+      "title": "Use after free in PictureInPicture",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141823",
+      "severity": "high",
+      "title": "Use after free in Accessibility",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141908",
+      "severity": "high",
+      "title": "Use after free in FedCM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141779",
+      "severity": "high",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141681",
+      "severity": "high",
+      "title": "Concurrent execution using shared resource with improper synchronization in Loader",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141784",
+      "severity": "high",
+      "title": "Integer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141684",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141868",
+      "severity": "high",
+      "title": "Use after free in History",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141860",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141817",
+      "severity": "high",
+      "title": "Use after free in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141845",
+      "severity": "high",
+      "title": "Race condition in Editing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141723",
+      "severity": "high",
+      "title": "Improper state validation in Script",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141756",
+      "severity": "high",
+      "title": "Privilege elevation in Bindings",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141757",
+      "severity": "high",
+      "title": "Use after free in Blink",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141870",
+      "severity": "high",
+      "title": "Use after free in Cast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141774",
+      "severity": "high",
+      "title": "Use after free in Safebrowsing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141894",
+      "severity": "high",
+      "title": "Missing authorization in Workers",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141778",
+      "severity": "high",
+      "title": "Use after free in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141758",
+      "severity": "high",
+      "title": "Use after free in Blink",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141748",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141832",
+      "severity": "high",
+      "title": "Uninitialized resource in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141789",
+      "severity": "high",
+      "title": "Out of bounds write in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141791",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141792",
+      "severity": "high",
+      "title": "Out of bounds read in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141793",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141795",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141798",
+      "severity": "high",
+      "title": "Buffer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141693",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141695",
+      "severity": "high",
+      "title": "Out of bounds read in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141697",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141873",
+      "severity": "high",
+      "title": "Use after free in Blink",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141700",
+      "severity": "high",
+      "title": "Use after free in Linux Toolkit Theming",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141706",
+      "severity": "high",
+      "title": "Information leak in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141699",
+      "severity": "high",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141680",
+      "severity": "high",
+      "title": "Incorrect authorization in SiteIsolation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141750",
+      "severity": "high",
+      "title": "Use after free in Services",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141874",
+      "severity": "high",
+      "title": "Use after free in Views",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141777",
+      "severity": "high",
+      "title": "Out of bounds write in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141765",
+      "severity": "high",
+      "title": "Use after free in Forms",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141710",
+      "severity": "high",
+      "title": "Use after free in SurfaceCapture",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141898",
+      "severity": "high",
+      "title": "Use after free in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141744",
+      "severity": "high",
+      "title": "Out of bounds read in Video",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141901",
+      "severity": "high",
+      "title": "Improper state validation in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141890",
+      "severity": "high",
+      "title": "Integer overflow in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141863",
+      "severity": "high",
+      "title": "Concurrent execution using shared resource with improper synchronization in CSS",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141804",
+      "severity": "high",
+      "title": "Use after free in Mobile",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141825",
+      "severity": "high",
+      "title": "Out of bounds write in Tint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141682",
+      "severity": "high",
+      "title": "Type confusion in Sources",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141867",
+      "severity": "high",
+      "title": "Type confusion in Turbolev",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141702",
+      "severity": "high",
+      "title": "Use after free in PageInfo",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141854",
+      "severity": "high",
+      "title": "Incorrect authorization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141737",
+      "severity": "high",
+      "title": "Out of bounds read in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141869",
+      "severity": "high",
+      "title": "Use after free in Ozone",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141838",
+      "severity": "high",
+      "title": "Type confusion in Sources",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141813",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141708",
+      "severity": "high",
+      "title": "Use after free in Encrypted",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141709",
+      "severity": "high",
+      "title": "Use after free in Inline",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141719",
+      "severity": "high",
+      "title": "Use after free in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141705",
+      "severity": "high",
+      "title": "Use after free in Selection",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141897",
+      "severity": "high",
+      "title": "Use after free in Encrypted",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141790",
+      "severity": "high",
+      "title": "Use after free in History",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141685",
+      "severity": "high",
+      "title": "Use after free in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141742",
+      "severity": "high",
+      "title": "Use after free in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141694",
+      "severity": "high",
+      "title": "Incorrect authorization in WebUI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141850",
+      "severity": "high",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141830",
+      "severity": "high",
+      "title": "Use after free in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141862",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141907",
+      "severity": "high",
+      "title": "Out of bounds read in Internationalization",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141820",
+      "severity": "medium",
+      "title": "Use after free in WebCodecs",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141759",
+      "severity": "medium",
+      "title": "Buffer overflow in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141703",
+      "severity": "medium",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141761",
+      "severity": "medium",
+      "title": "Buffer overflow in WebCodecs",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141876",
+      "severity": "medium",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141767",
+      "severity": "medium",
+      "title": "Out of bounds write in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141821",
+      "severity": "medium",
+      "title": "Race condition in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141768",
+      "severity": "medium",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141905",
+      "severity": "medium",
+      "title": "Concurrent execution using shared resource with improper synchronization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141730",
+      "severity": "medium",
+      "title": "Race condition in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141828",
+      "severity": "medium",
+      "title": "Out of bounds read in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141846",
+      "severity": "medium",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141865",
+      "severity": "medium",
+      "title": "Out of bounds write in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141812",
+      "severity": "medium",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141886",
+      "severity": "medium",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141852",
+      "severity": "medium",
+      "title": "Integer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141735",
+      "severity": "medium",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141891",
+      "severity": "medium",
+      "title": "Information leak in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141773",
+      "severity": "medium",
+      "title": "Out of bounds write in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141696",
+      "severity": "medium",
+      "title": "Missing authorization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141770",
+      "severity": "medium",
+      "title": "Concurrent execution using shared resource with improper synchronization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141806",
+      "severity": "low",
+      "title": "Incorrect authorization in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141800",
+      "severity": "low",
+      "title": "Incorrect authorization in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141842",
+      "severity": "low",
+      "title": "Incorrect authorization in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141824",
+      "severity": "low",
+      "title": "Uninitialized resource in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-141878",
+      "severity": "low",
+      "title": "Incomplete cleanup in Build",
+      "in_the_wild": false
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-03"
+ }
+}

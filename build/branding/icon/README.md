@@ -1,6 +1,6 @@
 # AltBrowse icon
 
-**© Diff Lock Labs Ltd, all rights reserved.** These files are a brand asset of Diff Lock Labs Ltd. They are
+**© Dot Diff Lock Labs Ltd, all rights reserved.** These files are a brand asset of Dot Diff Lock Labs Ltd. They are
 NOT covered by this repository's code licence (BSD-3-Clause): you may build AltBrowse from this source, but you
 may not reuse the icon for anything else. A fork that is not AltBrowse should replace it.
 

@@ -117,7 +117,7 @@ reads the version from it, makes `BrowseCraft-v<version>.exe` and records it in 
 `build/updatecheck.py` (after identity.py; new files in `build/updatecheck/`):
 
 - **Check**: about 30 s after start-up, then every 24 h, a plain GET of
-  `https://altcraft.perkin.me.uk/browsecraft/latest.json` (no cookies, no identifiers; 64 KB at
+  `https://altwork.perkin.me.uk/browsecraft/latest.json` (no cookies, no identifiers; 64 KB at
   most). A file that does not check out (`browsecraft_update_logic.cc`: schema, product, version,
   https or same-origin URLs, value ranges, printable text) is ignored and never shown.
 - **Shown**: a newer, not skipped version is an item in the app menu and a line on Settings >

@@ -38,7 +38,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 # BROWSECRAFT_RELEASE_NOTES: another checkout's notes (the autobuild publishes from its clone).
 NOTES = os.environ.get("BROWSECRAFT_RELEASE_NOTES") or os.path.join(REPO, "release-notes")
-CHANGES_URL = "https://altcraft.perkin.me.uk/browsecraft/changes/"
+CHANGES_URL = "https://altwork.perkin.me.uk/browsecraft/changes/"
 HEADER = "chrome/browser/browsecraft/browsecraft_release_notes.h"
 BUNDLE_MAJORS = 1      # bundle every entry of the running Chromium major...
 BUNDLE_LAST = 6        # ...and at least the last few versions before it
@@ -249,7 +249,7 @@ def site(out_dir, version, template):
     t = open(template).read()
     head, rest = t.split('<main class="wrap">', 1)
     foot = rest.split("</main>", 1)[1]
-    head = re.sub(r"<title>[^<]*</title>", "<title>AltBrowse change history - AltCraft</title>", head)
+    head = re.sub(r"<title>[^<]*</title>", "<title>AltBrowse change history - AltWork</title>", head)
     head = re.sub(r'<meta name="description" content="[^"]*">',
                   '<meta name="description" content="Every AltBrowse (formerly BrowseCraft) version: what is new, what was '
                   'fixed and the security fixes applied.">', head)

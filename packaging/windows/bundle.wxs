@@ -11,10 +11,10 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
      xmlns:bal="http://schemas.microsoft.com/wix/BalExtension"
      xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
-  <Bundle Name="AltBrowse" Version="$(var.Version)" Manufacturer="AltBrowse"
+  <Bundle Name="AltBrowse" Version="$(var.Version)" Manufacturer="Dot Diff Lock Labs Ltd"
           UpgradeCode="a85c1e37-2f90-4b6d-9d43-7e01b6f8c252"
           IconSourceFile="$(var.BuildDir)/browsecraft.ico"
-          AboutUrl="https://altcraft.perkin.me.uk/browsecraft"
+          AboutUrl="https://altwork.perkin.me.uk/altbrowse/"
           Copyright="AltBrowse: Chromium and ungoogled-chromium (BSD) with AltBrowse's changes.">
     <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.HyperlinkLicense">
       <bal:WixStandardBootstrapperApplication LicenseUrl="" LogoFile="$(var.BuildDir)/logo.png"

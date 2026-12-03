@@ -55,7 +55,7 @@ BSD-3-Clause, like Chromium. The server's protocol handling is ported from Chrom
 `components/sync/engine/loopback_server` (Copyright The Chromium Authors).
 
 The AltBrowse icon is not: `build/branding/icon/`, `assets/browsecraft.ico` and `assets/browsecraft-logo-256.png`
-are © Diff Lock Labs Ltd, all rights reserved (a brand asset; see `build/branding/icon/README.md`).
+are © Dot Diff Lock Labs Ltd, all rights reserved (a brand asset; see `build/branding/icon/README.md`).
 
 ## Windows installer
 

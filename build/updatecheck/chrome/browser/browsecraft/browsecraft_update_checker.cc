@@ -46,7 +46,7 @@ namespace browsecraft::update {
 namespace {
 
 constexpr char kDefaultUrl[] =
-    "https://altcraft.perkin.me.uk/browsecraft/latest.json";
+    "https://altwork.perkin.me.uk/browsecraft/latest.json";
 constexpr char kSwitchDisable[] = "disable-browsecraft-update-check";
 constexpr char kSwitchUrl[] = "browsecraft-update-url";
 // For tests: seconds before the first check and between checks, and "today".

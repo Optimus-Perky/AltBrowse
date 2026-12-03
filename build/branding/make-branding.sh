@@ -1,6 +1,6 @@
 #!/bin/sh
 # Makes AltBrowse's icons in Chromium's layout (out/<path in the Chromium tree>) from icon/ (since 1 Dec 2026:
-# the Alt suite icon, © Diff Lock Labs Ltd, see icon/README.md): 16/22/24/32 px are the hand-drawn small sizes,
+# the Alt suite icon, © Dot Diff Lock Labs Ltd, see icon/README.md): 16/22/24/32 px are the hand-drawn small sizes,
 # 48 px and up the pack's own files, copied as they are; only the Windows tile sizes (176, 600) and the About
 # page's 2x logo (44) are resized, from the 1024 art. Needs ImageMagick's convert (CONVERT="docker run ...
 # convert" works). RESVG is no longer needed.
