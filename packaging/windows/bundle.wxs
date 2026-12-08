@@ -11,14 +11,17 @@
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
      xmlns:bal="http://schemas.microsoft.com/wix/BalExtension"
      xmlns:util="http://schemas.microsoft.com/wix/UtilExtension">
-  <Bundle Name="AltBrowse" Version="$(var.Version)" Manufacturer="Dot Diff Lock Labs Ltd"
+  <Bundle Name="AltBrowse" Version="$(var.Version)" Manufacturer="$(var.Publisher)"
           UpgradeCode="a85c1e37-2f90-4b6d-9d43-7e01b6f8c252"
           IconSourceFile="$(var.BuildDir)/browsecraft.ico"
-          AboutUrl="https://altwork.perkin.me.uk/altbrowse/"
+          AboutUrl="https://altholm.com/altbrowse/"
           Copyright="AltBrowse: Chromium and ungoogled-chromium (BSD) with AltBrowse's changes.">
     <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.HyperlinkLicense">
       <bal:WixStandardBootstrapperApplication LicenseUrl="" LogoFile="$(var.BuildDir)/logo.png"
+          ThemeFile="$(var.BuildDir)/AltBrowseTheme.xml"
           SuppressOptionsUI="no" LaunchTarget="[InstallFolder]\chrome.exe" />
+      <!-- AltHolm, the parent brand (3 Dec 2026): its icon-only mark, top left in AltBrowseTheme.xml (our own theme). -->
+      <Payload Name="altholm-mark.png" SourceFile="$(var.BuildDir)/altholm-mark-installer.png" />
     </BootstrapperApplicationRef>
 
     <!-- Program Files, unless it is already installed somewhere. A registry search that finds

@@ -2,9 +2,11 @@
 
 > Renamed **AltBrowse** on 20 Nov 2026 (was BrowseCraft). Older entries below keep the old name; paths, ids and settings that kept it are listed in the top README ("The rename").
 
-**The AltBrowse icon (since 1 Dec 2026): `browsecraft.ico`, `browsecraft-logo-256.png` and everything in
-`build/branding/icon/` are © Dot Diff Lock Labs Ltd, all rights reserved: a brand asset, not covered by the code's
-licence (see `build/branding/icon/README.md`).** The rest of this folder (the earlier eye logo and the logo
+**The AltBrowse icons (since 1 Dec 2026; two styles since 3 Dec 2026): `browsecraft.ico`, `browsecraft-logo-256.png`
+(the installer's and the Programs entry's icon: the Bold style, copies of `build/branding/icon-bold/AltBrowse-bold.ico`
+and `AltBrowse-bold_256.png`), `altholm-mark-installer.png` (the AltHolm icon-only mark, 28 px, top left in the installer window) and
+everything in `build/branding/icon/` and `build/branding/icon-bold/` are © Dot Diff Lock Labs, all rights
+reserved: brand assets, not covered by the code's licence (see `build/branding/icon/README.md`).** The rest of this folder (the earlier eye logo and the logo
 options, retired) is described below.
 
 All original (drawn for BrowseCraft, 2026), except:

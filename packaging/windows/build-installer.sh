@@ -33,8 +33,9 @@ SSH="ssh -i $WIX_KEY -o StrictHostKeyChecking=no -o BatchMode=yes $WIX_USER@$WIX
 SCP="scp -q -i $WIX_KEY -o StrictHostKeyChecking=no"
 
 $SSH "powershell -NoProfile -Command \"Remove-Item C:\bcbuild -Recurse -Force -EA 0; New-Item -ItemType Directory -Path C:\bcbuild\obj -Force | Out-Null\"" >/dev/null
-$SCP "$ZIP" assets/browsecraft.ico assets/browsecraft-logo-256.png packaging/windows/browsecraft.wxs packaging/windows/bundle.wxs \
-     packaging/windows/wixbuild.ps1 packaging/windows/Update-Widevine.ps1 "$WIX_USER@$WIX_HOST:C:/bcbuild/"
+$SCP "$ZIP" assets/browsecraft.ico assets/browsecraft-logo-256.png assets/altholm-mark-installer.png packaging/windows/AltBrowseTheme.xml \
+     packaging/windows/browsecraft.wxs packaging/windows/bundle.wxs \
+     packaging/windows/wixbuild.ps1 packaging/windows/Update-Widevine.ps1 build/branding/PUBLISHER "$WIX_USER@$WIX_HOST:C:/bcbuild/"
 $SSH "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\bcbuild\\wixbuild.ps1 -Version $VERSION -BrowseCraftVersion $BCVER"
 mkdir -p "$OUT"
 $SCP "$WIX_USER@$WIX_HOST:C:/bcbuild/AltBrowse.exe" "$OUT/$EXE"

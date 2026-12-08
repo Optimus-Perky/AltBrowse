@@ -6,7 +6,9 @@ assets/logo-options/round3/*.geojson
 *.png
 !assets/logo-options/**/*.png
 !assets/browsecraft-logo-256.png
+!assets/altholm-mark-installer.png
 !build/branding/icon/*.png
+!build/branding/icon-bold/*.png
 build/branding/out/
 build/branding/work/
 build/branding/resvg

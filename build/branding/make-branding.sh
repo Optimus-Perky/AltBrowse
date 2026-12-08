@@ -1,6 +1,7 @@
 #!/bin/sh
-# Makes AltBrowse's icons in Chromium's layout (out/<path in the Chromium tree>) from icon/ (since 1 Dec 2026:
-# the Alt suite icon, © Dot Diff Lock Labs Ltd, see icon/README.md): 16/22/24/32 px are the hand-drawn small sizes,
+# Makes AltBrowse's icons in Chromium's layout (out/<path in the Chromium tree>) from icon/ (Classic) and icon-bold/ (Bold,
+# 3 Dec 2026: chromium.ico + tiles; see build/iconstyle.py) (Classic since 1 Dec 2026:
+# the Alt suite icon, © Dot Diff Lock Labs, see icon/README.md): 16/22/24/32 px are the hand-drawn small sizes,
 # 48 px and up the pack's own files, copied as they are; only the Windows tile sizes (176, 600) and the About
 # page's 2x logo (44) are resized, from the 1024 art. Needs ImageMagick's convert (CONVERT="docker run ...
 # convert" works). RESVG is no longer needed.
@@ -22,13 +23,19 @@ put $I/AltBrowse_16.png $T/default_100_percent/chromium/linux/product_logo_16.pn
 put $I/AltBrowse_32.png $T/default_100_percent/chromium/linux/product_logo_32.png
 put $I/AltBrowse_32.png $T/default_200_percent/chromium/product_logo_16.png
 put $I/AltBrowse_64.png $T/default_200_percent/chromium/product_logo_32.png
-$CONVERT $I/AltBrowse_1024.png -filter Lanczos -resize 600x600 PNG32:work/f600.png && put work/f600.png $T/chromium/win/tiles/Logo.png
-$CONVERT $I/AltBrowse_1024.png -filter Lanczos -resize 176x176 PNG32:work/f176.png && put work/f176.png $T/chromium/win/tiles/SmallLogo.png
+# Start menu tiles: the Bold icon (shortcut side, 3 Dec 2026).
+$CONVERT icon-bold/AltBrowse-bold_1024.png -filter Lanczos -resize 600x600 PNG32:work/f600.png && put work/f600.png $T/chromium/win/tiles/Logo.png
+$CONVERT icon-bold/AltBrowse-bold_1024.png -filter Lanczos -resize 176x176 PNG32:work/f176.png && put work/f176.png $T/chromium/win/tiles/SmallLogo.png
 cp $I/AltBrowse.svg out/$T/chromium/product_logo.svg
 cp $I/AltBrowse.svg out/$T/chromium/product_logo_animation.svg
 $CONVERT $I/AltBrowse_22.png -colorspace Gray PNG32:work/mono22.png && put work/mono22.png $T/chromium/product_logo_22_mono.png
 $CONVERT $I/AltBrowse_32.png out/$T/chromium/linux/product_logo_32.xpm
-for ico in chromium app_list chromium_doc chromium_pdf; do put $I/AltBrowse.ico $T/chromium/win/$ico.ico; done
+# Both styles inside chrome.exe / chrome.dll (3 Dec 2026, build/iconstyle.py): chromium.ico (IDR_MAINFRAME, the
+# exe's first icon, what Explorer and the installer's shortcuts show) = Bold; altbrowse_classic.ico (exe index 7,
+# chrome.dll IDR_ALTBROWSE_CLASSIC; the in-app default) = Classic. The other Windows icons stay Classic.
+put icon-bold/AltBrowse-bold.ico $T/chromium/win/chromium.ico
+put $I/AltBrowse.ico $T/chromium/win/altbrowse_classic.ico
+for ico in app_list chromium_doc chromium_pdf; do put $I/AltBrowse.ico $T/chromium/win/$ico.ico; done
 # The logo with the name beside it (About page), at 1x and 2x, dark and white text.
 $CONVERT $I/AltBrowse_1024.png -filter Lanczos -resize 44x44 PNG32:work/f44.png
 for scale in 1 2; do

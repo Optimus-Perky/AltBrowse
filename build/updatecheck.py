@@ -44,7 +44,7 @@ NOTES_PLACEHOLDER = (
     "#ifndef CHROME_BROWSER_BROWSECRAFT_BROWSECRAFT_RELEASE_NOTES_H_\n"
     "#define CHROME_BROWSER_BROWSECRAFT_BROWSECRAFT_RELEASE_NOTES_H_\n"
     "namespace browsecraft::notes {\nstruct Note {\n  const char* version;\n  const char* chromium;\n  const char* html;\n};\n"
-    "inline constexpr char kChangesUrl[] = \"https://altwork.perkin.me.uk/browsecraft/changes/\";\n"
+    "inline constexpr char kChangesUrl[] = \"https://altholm.com/browsecraft/changes/\";\n"
     "inline constexpr Note kNotes[] = {{\"\", \"\", \"\"}};\n}  // namespace browsecraft::notes\n#endif\n")
 
 EDITS = {

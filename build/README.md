@@ -29,7 +29,7 @@ Run, in the `chromium-builder` image (uid 1000), memory-capped and on one socket
     cp -a --reflink=always <tree>/src <linux tree>/src; linux-build.sh <repo> <linux tree>
     version.py stamp <src> <version>                                 in each tree, before building
 
-`autobuild/` does all of this unattended (see its README).
+Our build host runs these steps unattended (that automation is not part of the published source).
 
 ## BrowseCraft patches (in order, after ungoogled-chromium's; `patches/series`)
 
@@ -96,6 +96,26 @@ in; no password in any address. The page itself is the server's (`server/src/acc
 devices with per-device sign-out, sign out everywhere, change password (local accounts; domain accounts use their
 Windows password). The sign-in pages say a forgotten password is reset by an admin.
 
+`build/helplinks.py` (after accountlink.py, from prepare-source.sh, 3 Dec 2026): help links go to AltBrowse's own
+help pages instead of Google's help centre, which domain substitution leaves dead. Covered: the Help menu, F1 and About,
+chrome://management, and the "Learn more" links for sync, passwords and autofill, privacy and site settings (device
+choosers included), connection security, downloads, extensions, crashed tabs, redirect loops, reset, performance, web
+apps and tab groups, plus the "unsupported operating system" bar (product page #requirements). Settings > About's
+"Chromium" link goes back to https://www.chromium.org/, and the certificate warning's "Learn more" opens the built-in
+chrome://connection-help. Links for Google-only features are left alone. The site's address is one variable (`SITE`);
+the pages live on the site, not in this repository, so keep them in step with the browser.
+
+`build/iconstyle.py` (after helplinks.py, from prepare-source.sh, 3 Dec 2026): two icon styles, both inside
+chrome.exe (Bold = its first icon, IDR_MAINFRAME, from `branding/icon-bold/`; Classic = index 7, IDR_X010_ALT_CLASSIC,
+from `branding/icon/`; chrome.dll carries both too, IDR_ALTBROWSE_CLASSIC = 260, for window icons). Shortcuts are
+always Bold (chrome.exe's first icon; no in-app switch, so nothing needs admin rights). Local State pref
+`browsecraft.icon_style.window` (default Classic) on Settings > Appearance (Windows), read once per run: window and
+tray icons, the jump list, taskbar pins (one profile), and the window's relaunch icon (one profile: chrome.exe,<index>;
+more: Chromium's badged per-profile .ico, regenerated on a style change). Also "Part of AltHolm" with the AltHolm mark on Settings > About
+(inline SVG). Tested on a Windows test PC before each release. The installer: Bold icon, "Part of AltHolm" with the AltHolm mark in its window
+(`packaging/windows/AltBrowseTheme.xml`, our own theme for WiX's standard bootstrapper, AltHolm top left). Linux: the menu entry gets Bold,
+`install-desktop-entry.sh --classic` the Classic one; the window keeps the Classic product logos.
+
 ## Version
 
 From Chromium 158, BrowseCraft's own version is `v<major>.<minor>.<yymmdd>[letter]` (13 Nov
@@ -117,7 +137,7 @@ reads the version from it, makes `BrowseCraft-v<version>.exe` and records it in 
 `build/updatecheck.py` (after identity.py; new files in `build/updatecheck/`):
 
 - **Check**: about 30 s after start-up, then every 24 h, a plain GET of
-  `https://altwork.perkin.me.uk/browsecraft/latest.json` (no cookies, no identifiers; 64 KB at
+  `https://altholm.com/browsecraft/latest.json` (no cookies, no identifiers; 64 KB at
   most). A file that does not check out (`browsecraft_update_logic.cc`: schema, product, version,
   https or same-origin URLs, value ranges, printable text) is ignored and never shown.
 - **Shown**: a newer, not skipped version is an item in the app menu and a line on Settings >

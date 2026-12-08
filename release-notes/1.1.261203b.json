@@ -1,0 +1,12 @@
+{
+ "version": "1.1.261203b",
+ "date": "2026-12-04",
+ "chromium": "158.0.8127.109",
+ "new": [
+  "Help links now open AltBrowse's own help pages instead of Google's help centre, which AltBrowse can't reach: the Help menu, \"Learn more\" on the page that says the browser is managed, the padlock, downloads, extensions, and the password, sync and privacy settings. The certificate warning's \"Learn more\" opens the built-in connection help, and Settings > About links to chromium.org.",
+  "Two AltBrowse icons: the new Bold icon on the desktop and Start menu shortcuts, and the Classic globe icon in the browser's windows and on the taskbar. Prefer Bold in the windows too? Settings > Appearance (Windows) switches it. Both icons are inside AltBrowse itself, so right-click a shortcut > Properties > Change Icon lists them too.",
+  "Settings > About shows AltHolm, the family of apps AltBrowse belongs to. The installer shows it too."
+ ],
+ "fixed": [],
+ "security": null
+}

@@ -20,30 +20,36 @@ done
 for f in chrome resources.pak icudtl.dat v8_context_snapshot.bin locales; do
   [ -e "$R/$f" ] || { echo "the package has no $f" >&2; exit 1; }
 done
-cp "$SRC/chrome/app/theme/chromium/linux/product_logo_256.png" "$R/altbrowse.png"
-# The icon at every hicolor size (1 Dec 2026: 16-32 the hand-drawn small sizes, 48 and up the pack's), so menus
-# and panels get a sharp small icon instead of the 256 scaled down. © Dot Diff Lock Labs Ltd (icon/README.md).
+# Two icon styles (3 Dec 2026): the menu/desktop entry gets Bold (altbrowse), the window keeps Classic (the
+# product logos built in); Classic is also installed as altbrowse-classic (install-desktop-entry.sh --classic).
+# Every hicolor size, so menus and panels get a sharp small icon. © Dot Diff Lock Labs (icon/README.md).
+BOLD=$(cd "$(dirname "$0")/../branding/icon-bold" && pwd)
 ICON=$(cd "$(dirname "$0")/../branding/icon" && pwd)
+cp "$BOLD/AltBrowse-bold_256.png" "$R/altbrowse.png"
+cp "$ICON/AltBrowse_256.png" "$R/altbrowse-classic.png"
 for n in 16 22 24 32 48 64 128 256 512; do
-  mkdir -p "$R/icons/hicolor/${n}x${n}/apps" && cp "$ICON/AltBrowse_$n.png" "$R/icons/hicolor/${n}x${n}/apps/altbrowse.png"
+  mkdir -p "$R/icons/hicolor/${n}x${n}/apps" && cp "$BOLD/AltBrowse-bold_$n.png" "$R/icons/hicolor/${n}x${n}/apps/altbrowse.png"
+  cp "$ICON/AltBrowse_$n.png" "$R/icons/hicolor/${n}x${n}/apps/altbrowse-classic.png"
 done
-mkdir -p "$R/icons/hicolor/scalable/apps" && cp "$ICON/AltBrowse.svg" "$R/icons/hicolor/scalable/apps/altbrowse.svg"
+mkdir -p "$R/icons/hicolor/scalable/apps" && cp "$BOLD/AltBrowse-bold.svg" "$R/icons/hicolor/scalable/apps/altbrowse.svg"
+cp "$ICON/AltBrowse.svg" "$R/icons/hicolor/scalable/apps/altbrowse-classic.svg"
 cp "$ICON/README.md" "$R/icons/ICON-LICENCE.md"
 cat > "$R/install-desktop-entry.sh" <<"EOS"
 #!/bin/sh
 # Adds AltBrowse to your desktop menu, run from wherever you unpacked it. The entry keeps its
 # old file name (browsecraft.desktop, from before the rename), so it replaces a BrowseCraft one.
-# The profile stays in ~/.config/browsecraft.
+# The profile stays in ~/.config/browsecraft. --classic: the menu entry gets the Classic icon (default: Bold).
 HERE="$(cd "$(dirname "$0")" && pwd)"
+STYLE=altbrowse; [ "${1:-}" = --classic ] && STYLE=altbrowse-classic
 mkdir -p "$HOME/.local/share/applications"
 # The icon in the user's hicolor theme (every size), so the menu and the panel pick a sharp one.
 if [ -d "$HERE/icons/hicolor" ]; then
   mkdir -p "$HOME/.local/share/icons" && cp -r "$HERE/icons/hicolor" "$HOME/.local/share/icons/"
   touch "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
   command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
-  ICON=altbrowse
+  ICON=$STYLE
 else
-  ICON="$HERE/altbrowse.png"
+  ICON="$HERE/$STYLE.png"
 fi
 cat > "$HOME/.local/share/applications/browsecraft.desktop" <<EOD
 [Desktop Entry]

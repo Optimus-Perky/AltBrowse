@@ -52,7 +52,7 @@ struct Security {
   std::vector<std::string> references;
 };
 
-// latest.json, schema 1 (written by autobuild/publish/latest_json.py).
+// latest.json, schema 1 (written by the release scripts).
 struct UpdateInfo {
   std::string version;   // BrowseCraft, no "v"
   std::string chromium;  // e.g. 157.0.8103.50

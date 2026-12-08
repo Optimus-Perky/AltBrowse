@@ -5,7 +5,7 @@
  "chromium_from": "158.0.8127.90",
  "new": [
   "Security update: Chromium updated to 158.0.8127.109, with 229 security fixes from Google, 21 of them critical (none known to be exploited). Update soon.",
-  "AltBrowse is made by Dot Diff Lock Labs Ltd: the name now shows as the publisher in Settings > Apps and in the program's file properties. Nothing else changes, and the update installs over the version you have."
+  "AltBrowse is made by Dot Diff Lock Labs: the name now shows as the publisher in Settings > Apps and in the program's file properties. Nothing else changes, and the update installs over the version you have."
  ],
  "fixed": [],
  "security": {

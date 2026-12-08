@@ -19,7 +19,7 @@
 #      BrowseCraft's patches/series
 #   4. domain substitution (core lists)
 #   5. BrowseCraft hooks that need the real addresses back: webstore.py, extstore.py,
-#      profile.py, identity.py, updatecheck.py, cookiedefaults.py, storetile.py, accountlink.py (in that order; they must run after 4); then the BrowseCraft
+#      profile.py, identity.py, updatecheck.py, cookiedefaults.py, storetile.py, accountlink.py, helplinks.py, iconstyle.py (in that order; they must run after 4); then the BrowseCraft
 #      name and icons (build/branding)
 #   6. tool downloads: put back the real addresses of Chromium's toolchain buckets
 #      (portablelinux fix_tool_downloading, ungoogled-chromium issue 1846)
@@ -95,7 +95,7 @@ if ! done_ domsub; then
 fi
 
 # 5. BrowseCraft hooks
-for h in webstore extstore profile identity updatecheck cookiedefaults storetile accountlink; do
+for h in webstore extstore profile identity updatecheck cookiedefaults storetile accountlink helplinks iconstyle; do
   done_ "hook-$h" && continue
   (cd "$SRC" && python3 "$REPO/build/$h.py")
   mark "hook-$h"
