@@ -1,0 +1,20 @@
+{
+ "version": "2.0.261208",
+ "date": "2026-12-08",
+ "chromium": "159.0.8154.58",
+ "chromium_from": "158.0.8127.109",
+ "new": [
+  "AltBrowse 2.0: now built on Chromium 159, the current version. Version numbers start with the Chromium version they are built on: 2.x is Chromium 159.",
+  "Bookmarks: dragging a folder into itself or one of its own subfolders is still simply ignored. Chromium 159 would stop the browser there; AltBrowse leaves the folder where it was."
+ ],
+ "fixed": [],
+ "security": {
+  "source": "unavailable",
+  "fixes": 0,
+  "highest": "unknown",
+  "in_the_wild": false,
+  "scope": "range",
+  "releases": [],
+  "checked": "2026-12-08"
+ }
+}

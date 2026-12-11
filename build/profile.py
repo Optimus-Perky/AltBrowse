@@ -294,21 +294,22 @@ void ProfileMenuView::OnYourSavedInfoSettingsButtonClicked() {
   }
 """),
     ],
+    # 159 indents the page's template two more spaces (each section in <div class="content">).
     "chrome/browser/resources/settings/people_page/manage_profile.html.ts": [
-        ("""        @selected-avatar-changed="${this.onSelectedAvatarChanged_}"
-        ignore-modified-key-events>
-    </cr-profile-avatar-selector>
+        ("""          @selected-avatar-changed="${this.onSelectedAvatarChanged_}"
+          ignore-modified-key-events>
+      </cr-profile-avatar-selector>
 """,
-         """        @selected-avatar-changed="${this.onSelectedAvatarChanged_}"
-        ignore-modified-key-events>
-    </cr-profile-avatar-selector>
-    <div id="photoRow">
-      <cr-button id="uploadPhoto" @click="${this.onUploadPhotoClick_}">
-        Upload a photo&hellip;
-      </cr-button>
-      <input id="photoFile" type="file" accept="image/*" hidden
-          @change="${this.onPhotoFileChange_}">
-    </div>
+         """          @selected-avatar-changed="${this.onSelectedAvatarChanged_}"
+          ignore-modified-key-events>
+      </cr-profile-avatar-selector>
+      <div id="photoRow">
+        <cr-button id="uploadPhoto" @click="${this.onUploadPhotoClick_}">
+          Upload a photo&hellip;
+        </cr-button>
+        <input id="photoFile" type="file" accept="image/*" hidden
+            @change="${this.onPhotoFileChange_}">
+      </div>
 """),
     ],
     "chrome/browser/resources/settings/people_page/manage_profile.ts": [

@@ -27,16 +27,17 @@
      index_to_add_at++;
 --- a/components/bookmarks/browser/bookmark_model.cc
 +++ b/components/bookmarks/browser/bookmark_model.cc
-@@ -574,6 +574,12 @@
+@@ -573,6 +573,13 @@
+   DCHECK(IsValidIndex(new_parent, index, true));
    DCHECK(!is_root_node(new_parent));
    DCHECK(!is_permanent_node(node));
-   DCHECK(!new_parent->HasAncestor(node));
 +  // BrowseCraft: never move a folder into itself or one of its own subfolders.
-+  // The check above is debug-only; in a release build the move makes a loop in
-+  // the tree and the browser hangs walking it.
++  // Chromium's check below stops the browser (a CHECK since 159; before that a
++  // release build made a loop in the tree and hung walking it); the move is
++  // simply not done instead.
 +  if (new_parent->HasAncestor(node)) {
 +    return;
 +  }
+   CHECK(!new_parent->HasAncestor(node));
  
    SCOPED_CRASH_KEY_NUMBER("BookmarkModelMove", "newParentType",
-                           new_parent->type());

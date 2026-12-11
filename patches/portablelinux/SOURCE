@@ -26,3 +26,6 @@ Left out:
                                              toolchain (which AltBrowse uses) builds the vendored crate
 Gone since 157: chromium-154-use-system-tsc and chromium-156-revert-use-typescript-go (upstream replaced
   them with chromium-157-typescript), chromium-153-revert-hermetic-python (now chromium-153-hermetic-python).
+
+159 (8 Dec 2026): chromium-156-remove-private-verification-tokens.patch refitted again: 159 splits
+  chrome/browser/private_verification_tokens into a public target and :impl, so the component deps go from both.

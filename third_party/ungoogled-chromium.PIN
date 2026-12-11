@@ -1,8 +1,8 @@
 # ungoogled-chromium core, vendored as is (BSD-3-Clause, see ungoogled-chromium/LICENSE).
 # Source: https://github.com/ungoogled-software/ungoogled-chromium
-tag=158.0.8127.107-1
-commit=643d2e496b5d3ba60edac287e2fd9a04c8d08dbf
-chromium=158.0.8127.107
-vendored=2026-12-03
+tag=159.0.8154.58-1
+commit=a0d83e70ad876025e7727266318c9e8d23b98a3b
+chromium=159.0.8154.58
+vendored=2026-12-11
 # Update with build/update-ungoogled.sh <tag> (never edit files under ungoogled-chromium/ by hand:
 # BrowseCraft's changes are its own patches in patches/ and build/*.py).

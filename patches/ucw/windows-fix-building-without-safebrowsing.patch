@@ -84,8 +84,8 @@
  
    # Allows building without //third_party/unrar included, for license reasons
    safe_browsing_use_unrar = true
---- a/components/safe_browsing/core/browser/ping_manager.cc
-+++ b/components/safe_browsing/core/browser/ping_manager.cc
+--- a/components/safe_browsing/core/browser/ping_manager/ping_manager.cc
++++ b/components/safe_browsing/core/browser/ping_manager/ping_manager.cc
 @@ -28,7 +28,6 @@
  #include "base/time/time.h"
  #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"

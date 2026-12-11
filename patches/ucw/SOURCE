@@ -8,3 +8,6 @@ Rust and the build host's python3/tsc, not natively on Windows with LLVM's relea
   windows-fix-unsupported-llvm-flags.patch   for LLVM's release build of clang-cl
   windows-fix-python.patch                   portablelinux/chromium-153-hermetic-python does it
   windows-fix-typescript-lib-dom.patch       for the Windows tsc; the tree uses the host's tsc
+
+159 (8 Dec 2026, no ucw 159 tag yet; our files = ucw 158.0.8127.107-1.1 byte for byte): refitted by AltBrowse
+  windows-fix-building-without-safebrowsing.patch   ping_manager.cc moved to components/safe_browsing/core/browser/ping_manager/
