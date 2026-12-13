@@ -1,0 +1,19 @@
+{
+ "version": "2.1.261212",
+ "date": "2026-12-12",
+ "chromium": "159.0.8154.59",
+ "chromium_from": "159.0.8154.58",
+ "new": [
+  "Chromium updated to 159.0.8154.59."
+ ],
+ "fixed": [],
+ "security": {
+  "source": "unavailable",
+  "fixes": 0,
+  "highest": "unknown",
+  "in_the_wild": false,
+  "scope": "range",
+  "releases": [],
+  "checked": "2026-12-12"
+ }
+}
