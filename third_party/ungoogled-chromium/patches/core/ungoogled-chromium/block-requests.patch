@@ -8,7 +8,7 @@
 # Dev tools attempts to download css data
 --- a/chrome/browser/new_tab_page/one_google_bar/one_google_bar_loader_impl.cc
 +++ b/chrome/browser/new_tab_page/one_google_bar/one_google_bar_loader_impl.cc
-@@ -291,6 +291,7 @@ OneGoogleBarLoaderImpl::OneGoogleBarLoad
+@@ -291,6 +291,7 @@
  OneGoogleBarLoaderImpl::~OneGoogleBarLoaderImpl() = default;
  
  void OneGoogleBarLoaderImpl::Load(OneGoogleCallback callback) {
@@ -18,7 +18,7 @@
    // Note: If there is an ongoing request, abandon it. It's possible that
 --- a/chrome/browser/profile_resetter/profile_resetter.cc
 +++ b/chrome/browser/profile_resetter/profile_resetter.cc
-@@ -104,17 +104,6 @@ ProfileResetter::ProfileResetter(Profile
+@@ -103,17 +103,6 @@
        cookies_remover_(nullptr) {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
    CHECK(profile_, base::NotFatalUntil::M163);
@@ -38,7 +38,7 @@
  void ProfileResetter::OnDefaultSettingsFetched() {
 --- a/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
 +++ b/chrome/browser/spellchecker/spellcheck_hunspell_dictionary.cc
-@@ -285,52 +285,6 @@ GURL SpellcheckHunspellDictionary::GetDi
+@@ -285,53 +285,6 @@
  }
  
  void SpellcheckHunspellDictionary::DownloadDictionary(GURL url) {
@@ -61,6 +61,7 @@
 -            "The spell checking language identifier. No user identifier is "
 -            "sent."
 -          destination: GOOGLE_OWNED_SERVICE
+-          static_content: true
 -        }
 -        policy {
 -          cookies_allowed: NO
@@ -93,7 +94,7 @@
  #if !BUILDFLAG(IS_ANDROID)
 --- a/components/affiliations/core/browser/hash_affiliation_fetcher.cc
 +++ b/components/affiliations/core/browser/hash_affiliation_fetcher.cc
-@@ -131,6 +131,10 @@ HashAffiliationFetcher::~HashAffiliation
+@@ -131,6 +131,10 @@
  }
  
  void HashAffiliationFetcher::StartRequest(
@@ -106,7 +107,7 @@
      base::OnceCallback<void(FetchResult)> result_callback) {
 --- a/components/affiliations/core/browser/hash_affiliation_fetcher.h
 +++ b/components/affiliations/core/browser/hash_affiliation_fetcher.h
-@@ -41,6 +41,8 @@ class HashAffiliationFetcher : public Af
+@@ -41,6 +41,8 @@
        const std::vector<FacetURI>& facet_uris,
        RequestInfo request_info,
        base::OnceCallback<void(FetchResult)> result_callback) override;
@@ -117,7 +118,7 @@
    // Builds the URL for the Affiliation API's lookup method.
 --- a/components/themes/ntp_background_service.cc
 +++ b/components/themes/ntp_background_service.cc
-@@ -92,9 +92,7 @@ void NtpBackgroundService::Shutdown() {
+@@ -91,9 +91,7 @@
  void NtpBackgroundService::FetchCollectionInfo(
      const std::string& filtering_label) {
    // If a request is currently in progress, drop the new request.
@@ -130,7 +131,7 @@
    net::NetworkTrafficAnnotationTag traffic_annotation =
 --- a/components/translate/core/browser/ranker_url_fetcher.cc
 +++ b/components/translate/core/browser/ranker_url_fetcher.cc
-@@ -31,6 +31,7 @@ bool RankerURLFetcher::Request(
+@@ -31,6 +31,7 @@
      const GURL& url,
      RankerURLFetcher::Callback callback,
      network::mojom::URLLoaderFactory* url_loader_factory) {
@@ -140,7 +141,7 @@
    if (state_ == REQUESTING) {
 --- a/components/update_client/update_checker.cc
 +++ b/components/update_client/update_checker.cc
-@@ -104,6 +104,7 @@ void UpdateCheckerImpl::CheckForUpdates(
+@@ -105,6 +105,7 @@
      scoped_refptr<UpdateContext> context,
      const base::flat_map<std::string, std::string>& additional_attributes,
      UpdateCheckCallback update_check_callback) {
@@ -158,7 +159,7 @@
  
  /**
   * Lazily loads the vscode.web-custom-data/browser.css-data.json and allows
-@@ -19,18 +18,7 @@ export class WebCustomData {
+@@ -19,18 +18,7 @@
    readonly fetchPromiseForTest: Promise<unknown>;
  
    constructor(remoteBase: string) {
@@ -178,7 +179,7 @@
    }
  
    /**
-@@ -39,9 +27,8 @@ export class WebCustomData {
+@@ -39,9 +27,8 @@
     * Throws if no valid remoteBase was found.
     */
    static create(): WebCustomData {
@@ -189,7 +190,7 @@
    }
  
    /**
-@@ -54,9 +41,6 @@ export class WebCustomData {
+@@ -54,9 +41,6 @@
    }
  }
  

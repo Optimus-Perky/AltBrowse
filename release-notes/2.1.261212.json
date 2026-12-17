@@ -8,12 +8,13 @@
  ],
  "fixed": [],
  "security": {
-  "source": "unavailable",
+  "source": "chrome-releases",
   "fixes": 0,
   "highest": "unknown",
   "in_the_wild": false,
   "scope": "range",
   "releases": [],
-  "checked": "2026-12-12"
+  "checked": "2026-12-16",
+  "same_release": true
  }
 }

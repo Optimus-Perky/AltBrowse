@@ -2,7 +2,7 @@
 
 --- a/chrome/browser/glic/glic_user_status_request.cc
 +++ b/chrome/browser/glic/glic_user_status_request.cc
-@@ -64,11 +64,6 @@ std::vector<std::string> GlicUserStatusR
+@@ -64,11 +64,6 @@
      return headers;
    }
  
@@ -16,7 +16,7 @@
  }
 --- a/chrome/browser/ui/webui/suggest_internals/suggest_internals_handler.cc
 +++ b/chrome/browser/ui/webui/suggest_internals/suggest_internals_handler.cc
-@@ -70,9 +70,6 @@ void SuggestInternalsHandler::OnRequestC
+@@ -70,9 +70,6 @@
        suggest_internals::mojom::Request::New();
    mojom_request->id = request_id;
    mojom_request->url = request->url;
@@ -39,7 +39,7 @@
  #if BUILDFLAG(ENABLE_BOUND_SESSION_CREDENTIALS)
  #include "chrome/common/bound_session_request_throttled_handler.h"
  #include "net/cookies/cookie_util.h"
-@@ -73,6 +69,7 @@ RequestBoundSessionStatus GetRequestSing
+@@ -73,6 +69,7 @@
    return RequestBoundSessionStatus::kCoveredWithMissingCookie;
  }
  
@@ -47,7 +47,7 @@
  bool IsCoveredRequestBoundSessionStatus(RequestBoundSessionStatus status) {
    switch (status) {
      case RequestBoundSessionStatus::kNotCovered:
-@@ -174,71 +171,6 @@ void GoogleURLLoaderThrottle::DetachFrom
+@@ -174,71 +171,6 @@
  void GoogleURLLoaderThrottle::WillStartRequest(
      network::ResourceRequest* request,
      bool* defer) {
@@ -119,7 +119,7 @@
  }
  
  void GoogleURLLoaderThrottle::WillRedirectRequest(
-@@ -246,102 +178,12 @@ void GoogleURLLoaderThrottle::WillRedire
+@@ -246,102 +178,12 @@
      const network::mojom::URLResponseHead& response_head,
      bool* defer,
      network::HttpRequestHeadersUpdateParams* headers_update_params) {
@@ -224,7 +224,7 @@
  #if BUILDFLAG(ENABLE_BOUND_SESSION_CREDENTIALS)
 --- a/chrome/common/google_url_loader_throttle.h
 +++ b/chrome/common/google_url_loader_throttle.h
-@@ -86,7 +86,6 @@ class GoogleURLLoaderThrottle final : pu
+@@ -86,7 +86,6 @@
        bound_session_request_throttled_handler_;
    std::optional<base::TimeTicks> bound_session_request_throttled_start_time_;
    bool is_main_frame_navigation_ = false;
@@ -234,9 +234,9 @@
    bool is_deferred_for_bound_session_ = false;
 --- a/components/google/core/common/google_util.cc
 +++ b/components/google/core/common/google_util.cc
-@@ -37,121 +37,6 @@ namespace google_util {
- 
- namespace {
+@@ -72,119 +72,6 @@
+ constexpr auto kGoogleTlds =
+     base::MakeFixedFlatSet<FixedTld>(base::sorted_unique, {GOOGLE_TLD_LIST});
  
 -bool IsPathHomePageBase(std::string_view path) {
 -  return (path == "/") || (path == "/webhp");
@@ -278,7 +278,7 @@
 -  // Remove the trailing dot from tld if present, as for Google domains it's the
 -  // same page.
 -  StripTrailingDot(&*tld);
--  if (!allowed_tlds.contains(tld)) {
+-  if (!allowed_tlds.contains(*tld)) {
 -    return false;
 -  }
 -
@@ -320,16 +320,14 @@
 -    return true;
 -  }
 -
--  static constexpr auto google_tlds =
--      base::MakeFixedFlatSet<std::string_view>({GOOGLE_TLD_LIST});
 -  return IsValidHostName(canonical_host, "google", subdomain_permission,
--                         google_tlds);
+-                         kGoogleTlds);
 -}
 -
 -bool IsCanonicalHostYoutubeHostname(std::string_view canonical_host,
 -                                    SubdomainPermission subdomain_permission) {
 -  static constexpr auto youtube_tlds =
--      base::MakeFixedFlatSet<std::string_view>({YOUTUBE_TLD_LIST});
+-      base::MakeFixedFlatSet<FixedTld>(base::sorted_unique, {YOUTUBE_TLD_LIST});
 -
 -  return IsValidHostName(canonical_host, "youtube", subdomain_permission,
 -                         youtube_tlds);
@@ -356,7 +354,7 @@
  // Reads and caches a URL from a CommandLine switch, re-parsing if the switch
  // value changes (e.g. in unit tests).
  //
-@@ -195,14 +80,6 @@ const char kGoogleHomepageURL[] = "https
+@@ -228,14 +115,6 @@
  const char kGoogleSearchPrewarmPath[] = "/search/warmup.html";
  
  bool HasGoogleSearchQueryParam(std::string_view str) {
@@ -371,7 +369,7 @@
    return false;
  }
  
-@@ -222,179 +99,63 @@ base::i18n::LanguageTag GetGoogleLocale(
+@@ -255,179 +134,63 @@
  
  GURL AppendGoogleLocaleParam(const GURL& url,
                               const std::string& application_locale) {
@@ -505,11 +503,12 @@
 -  if (!IsGoogleDomainUrl(url, DISALLOW_SUBDOMAIN,
 -                         DISALLOW_NON_STANDARD_PORTS) &&
 -      !IsGoogleSearchSubdomainUrl(url)) {
-     return false;
+-    return false;
 -  }
 -
 -  return base::EndsWith(url.path(), kGoogleSearchPrewarmPath,
 -                        base::CompareCase::INSENSITIVE_ASCII);
++  return false;
  }
  
  bool IsYoutubeDomainUrl(const GURL& url,
@@ -609,7 +608,7 @@
  }
  
  bool IsGoogleHostname(const GURL& url) {
-@@ -57,9 +24,7 @@ bool IsGoogleHostname(const GURL& url) {
+@@ -57,9 +24,7 @@
  }
  
  bool IsGoogleSearchHostname(const GURL& url) {
@@ -622,7 +621,7 @@
  bool IsProbablyGoogleSearchUrl(const GURL& url) {
 --- a/components/search_engines/template_url.cc
 +++ b/components/search_engines/template_url.cc
-@@ -709,10 +709,7 @@ std::u16string TemplateURLRef::SearchTer
+@@ -714,10 +714,7 @@
  bool TemplateURLRef::HasGoogleBaseURLs(
      const SearchTermsData& search_terms_data) const {
    ParseIfNecessary(search_terms_data);
@@ -647,7 +646,7 @@
  namespace {
  
  // The result of checking whether a request to a URL should have variations
-@@ -124,16 +120,7 @@ URLValidationResult GetUrlValidationResu
+@@ -124,16 +120,7 @@
  // rather than `headers`, to be exempted from CORS checks, and to avoid exposing
  // the header to service workers.
  bool ShouldAppendVariationsHeader(const GURL& url, InIncognito incognito) {
@@ -665,7 +664,7 @@
  }
  
  // Returns non-empty `std::string` if `variations_headers` has a header value
-@@ -141,19 +128,7 @@ bool ShouldAppendVariationsHeader(const
+@@ -141,19 +128,7 @@
  std::optional<std::string> GetHeaderValue(
      const variations::mojom::VariationsHeaders* variations_headers,
      bool is_first_party_context) {
@@ -685,7 +684,7 @@
  }
  
  // Returns true if the request is sent from a Google web property, i.e. from a
-@@ -289,15 +264,6 @@ bool AppendVariationsHeader(const GURL&
+@@ -289,15 +264,6 @@
                              InIncognito incognito,
                              SignedIn signed_in,
                              network::ResourceRequest* request) {
@@ -701,7 +700,7 @@
    return false;
  }
  
-@@ -321,14 +287,6 @@ bool AppendVariationsHeaderWithCustomVal
+@@ -321,14 +287,6 @@
      const variations::mojom::VariationsHeaders* variations_headers,
      Owner owner,
      network::ResourceRequest* request) {
@@ -716,7 +715,7 @@
    return false;
  }
  
-@@ -361,9 +319,6 @@ void RemoveVariationsHeaderIfNeeded(
+@@ -361,9 +319,6 @@
      const network::mojom::URLResponseHead& response_head,
      InIncognito incognito,
      std::vector<std::string>* to_be_removed_headers) {
@@ -726,7 +725,7 @@
  }
  
  std::unique_ptr<network::SimpleURLLoader>
-@@ -400,28 +355,21 @@ CreateSimpleURLLoaderWithVariationsHeade
+@@ -400,28 +355,21 @@
  }
  
  bool HasVariationsHeader(const network::ResourceRequest& request) {
@@ -760,7 +759,7 @@
  }  // namespace variations
 --- a/content/browser/preloading/prefetch/prefetch_resource_request_utils.cc
 +++ b/content/browser/preloading/prefetch/prefetch_resource_request_utils.cc
-@@ -214,41 +214,11 @@ void AddVariationsHeaderForPrefetch(
+@@ -214,41 +214,11 @@
      bool is_first_party_context_for_variations) {
    CHECK(prefetch_request.browser_context());
  
@@ -804,7 +803,7 @@
                                   IsFirstPartyContext(resource_request));
 --- a/net/base/url_util.cc
 +++ b/net/base/url_util.cc
-@@ -550,28 +550,6 @@ bool HasGoogleHost(const GURL& url) {
+@@ -549,28 +549,6 @@
  }
  
  bool IsGoogleHost(std::string_view host) {

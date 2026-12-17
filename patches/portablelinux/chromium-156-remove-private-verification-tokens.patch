@@ -1,6 +1,6 @@
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -1183,7 +1183,6 @@
+@@ -1189,7 +1189,6 @@
      "//chrome/browser/preloading/search_preload:feature",
      "//chrome/browser/privacy_sandbox:headers",
      "//chrome/browser/private_ai",
@@ -8,7 +8,7 @@
      "//chrome/browser/profiles:misc",
      "//chrome/browser/profiles:profile_io_data",
      "//chrome/browser/profiles:profiles_extra_parts",
-@@ -2484,7 +2483,6 @@
+@@ -2511,7 +2510,6 @@
      "//chrome/browser/privacy",
      "//chrome/browser/privacy_sandbox:impl",
      "//chrome/browser/private_ai",
@@ -18,7 +18,7 @@
      "//chrome/browser/profiles:profile_util_impl",
 --- a/chrome/browser/browsing_data/BUILD.gn
 +++ b/chrome/browser/browsing_data/BUILD.gn
-@@ -128,7 +128,6 @@
+@@ -127,7 +127,6 @@
      "//chrome/browser/preloading/prefetch/no_state_prefetch",
      "//chrome/browser/preloading/prefetch/search_prefetch",
      "//chrome/browser/privacy_sandbox:headers",
@@ -26,7 +26,7 @@
      "//chrome/browser/profiles/keep_alive",
      "//chrome/browser/reading_list",
      "//chrome/browser/safe_browsing",
-@@ -276,7 +275,6 @@
+@@ -277,7 +276,6 @@
      "//chrome/browser/payments/browser_binding:browser_bound_key_deleter",
      "//chrome/browser/payments/browser_binding:test_support",
      "//chrome/browser/permissions",
@@ -34,17 +34,17 @@
      "//chrome/browser/reading_list",
      "//chrome/browser/safe_browsing:verdict_cache_manager_factory",
      "//chrome/browser/segmentation_platform",
-@@ -307,7 +305,6 @@
+@@ -308,7 +306,6 @@
+     "//components/keyed_service/core",
+     "//components/media_device_salt",
      "//components/privacy_sandbox:privacy_sandbox_settings_headers",
-     "//components/privacy_sandbox/privacy_sandbox_attestations",
-     "//components/privacy_sandbox/privacy_sandbox_attestations:test_support",
 -    "//components/private_verification_tokens/common:private_verification_tokens_database",
      "//components/reading_list/core:test_support",
      "//components/safe_browsing/core/browser:suspicious_site_warning_allowlist",
      "//components/safe_browsing/core/browser:verdict_cache_manager",
 --- a/chrome/browser/browsing_data/chrome_browsing_data_model_delegate.cc
 +++ b/chrome/browser/browsing_data/chrome_browsing_data_model_delegate.cc
-@@ -127,15 +127,6 @@
+@@ -141,15 +141,6 @@
  
    GetAllMediaDeviceSaltDataKeys(concurrent.CreateCallback(), {});
  
@@ -60,7 +60,7 @@
  
    // TODO(crbug.com/40205603): Implement data retrieval for remaining data
    // types.
-@@ -180,20 +171,6 @@
+@@ -194,20 +185,6 @@
    }
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -83,7 +83,7 @@
  }
 --- a/chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.cc
 +++ b/chrome/browser/browsing_data/chrome_browsing_data_remover_delegate.cc
-@@ -732,29 +732,6 @@
+@@ -734,29 +734,6 @@
  #endif  // BUILDFLAG(IS_CHROMEOS)
    }
  
@@ -115,7 +115,7 @@
    // DATA_TYPE_CONTENT_SETTINGS
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -6371,21 +6371,6 @@
+@@ -6475,21 +6475,6 @@
      result.push_back(std::move(signin_throttle));
    }
  
@@ -139,7 +139,7 @@
            contextual_tasks::ContextualTasksURLLoaderThrottle::MaybeCreate(
 --- a/chrome/browser/component_updater/BUILD.gn
 +++ b/chrome/browser/component_updater/BUILD.gn
-@@ -158,7 +158,6 @@
+@@ -159,7 +159,6 @@
      "//chrome/browser/net:key_pinning_proto",
      "//chrome/browser/page_load_metrics",
      "//chrome/browser/permissions",
@@ -147,7 +147,7 @@
      "//chrome/browser/profiles:profile",
      "//chrome/browser/update_client",
      "//chrome/common",
-@@ -173,7 +172,6 @@
+@@ -174,7 +173,6 @@
      "//components/optimization_guide/proto:optimization_guide_proto",
      "//components/passage_embeddings/core",
      "//components/permissions",
@@ -192,7 +192,7 @@
  }  // namespace component_updater
 --- a/chrome/browser/devtools/BUILD.gn
 +++ b/chrome/browser/devtools/BUILD.gn
-@@ -470,7 +470,6 @@
+@@ -480,7 +480,6 @@
        "//chrome/browser/badging",
        "//chrome/browser/custom_handlers",
        "//chrome/browser/origin_gating",
@@ -200,15 +200,15 @@
        "//chrome/browser/ui:browser_window_header",
        "//chrome/browser/ui/media_router",
        "//chrome/browser/ui/startup",
-@@ -483,7 +482,6 @@
+@@ -492,7 +491,6 @@
+       "//components/media_router/common/mojom:media_router",
        "//components/origin_gating/core",
        "//components/payments/content",
-       "//components/privacy_sandbox/privacy_sandbox_attestations",
 -      "//components/private_verification_tokens/common:private_verification_tokens_database",
        "//components/security_state/content",
        "//components/subresource_filter/content/browser",
        "//components/web_package",
-@@ -747,7 +745,6 @@
+@@ -763,7 +761,6 @@
        "//chrome/browser/prefs:util",
        "//chrome/browser/preloading:prefs",
        "//chrome/browser/preloading:test_support",
@@ -216,14 +216,14 @@
        "//chrome/browser/search_engines",
        "//chrome/browser/sync/test/integration:sync_integration_test_support",
        "//chrome/browser/ui/autofill",
-@@ -759,7 +756,6 @@
-       "//components/infobars/content",
+@@ -778,7 +775,6 @@
        "//components/javascript_dialogs",
        "//components/language/core/browser",
+       "//components/prefs",
 -      "//components/private_verification_tokens/common:private_verification_tokens_token",
-       "//components/ukm:test_support",
-       "//content/test:test_support",
-       "//testing/gtest",
+       "//components/subresource_filter/content/browser:test_support",
+       "//components/subresource_filter/core/common",
+       "//components/subresource_filter/core/common:test_support",
 --- a/chrome/browser/devtools/protocol/storage_handler.cc
 +++ b/chrome/browser/devtools/protocol/storage_handler.cc
 @@ -9,54 +9,22 @@
@@ -564,17 +564,17 @@
      "//services/network:test_support",
 --- a/chrome/browser/profiles/BUILD.gn
 +++ b/chrome/browser/profiles/BUILD.gn
-@@ -848,7 +848,6 @@
+@@ -851,7 +851,6 @@
      "//chrome/browser/privacy_sandbox:headers",
      "//chrome/browser/private_ai",
      "//chrome/browser/private_insights",
 -    "//chrome/browser/private_verification_tokens",
      "//chrome/browser/push_messaging",
+     "//chrome/browser/readaloud",
      "//chrome/browser/reader_mode",
-     "//chrome/browser/reading_list",
 --- a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
 +++ b/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc
-@@ -1334,7 +1334,6 @@
+@@ -1355,7 +1355,6 @@
    PrivacyMetricsServiceFactory::GetInstance();
    PrivacySandboxServiceFactory::GetInstance();
    PrivacySandboxSettingsFactory::GetInstance();
@@ -584,7 +584,7 @@
    ProfilePasswordStoreFactory::GetInstance();
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -1327,7 +1327,6 @@
+@@ -1343,7 +1343,6 @@
        "//chrome/browser/preloading/prerender:browser_tests",
        "//chrome/browser/preloading/search_preload:browser_tests",
        "//chrome/browser/privacy_sandbox:browser_tests",
@@ -592,7 +592,7 @@
        "//chrome/browser/profile_resetter:browser_tests",
        "//chrome/browser/profiles:browser_tests",
        "//chrome/browser/push_messaging:browser_tests",
-@@ -2589,7 +2588,6 @@
+@@ -2609,7 +2608,6 @@
      "//chrome/browser/preloading/prerender:unit_tests",
      "//chrome/browser/privacy_sandbox:unit_tests",
      "//chrome/browser/private_ai:unit_tests",
@@ -602,7 +602,7 @@
      "//chrome/browser/pwc:unit_tests",
 --- a/components/BUILD.gn
 +++ b/components/BUILD.gn
-@@ -310,7 +310,6 @@
+@@ -311,7 +311,6 @@
      "//components/power_metrics:unit_tests",
      "//components/prefs:unit_tests",
      "//components/privacy_sandbox:unit_tests",

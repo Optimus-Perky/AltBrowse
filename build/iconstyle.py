@@ -202,13 +202,15 @@ EDITS = {
     ],
     # --- About: AltHolm, the parent brand
     "chrome/browser/resources/settings/about_page/about_page.html.ts": [
-        ('    <div class="product-title">$i18n{aboutProductTitle}</div>\n  </div>\n',
-         '    <div class="product-title">$i18n{aboutProductTitle}</div>\n'
-         '    <!-- AltBrowse: AltHolm, the parent brand -->\n'
-         '    <div class="altholm-brand">\n'
-         '      ' + AW_SVG + '\n'
-         '      <span class="secondary">Part of AltHolm</span>\n'
-         '    </div>\n  </div>\n'),
+        # 160: the title row sits inside ${!this.settingsRefresh2026Enabled_ ? html`...`} (2 more spaces);
+        # kSettingsRefresh2026 is off by default.
+        ('      <div class="product-title">$i18n{aboutProductTitle}</div>\n    </div>\n',
+         '      <div class="product-title">$i18n{aboutProductTitle}</div>\n'
+         '      <!-- AltBrowse: AltHolm, the parent brand -->\n'
+         '      <div class="altholm-brand">\n'
+         '        ' + AW_SVG + '\n'
+         '        <span class="secondary">Part of AltHolm</span>\n'
+         '      </div>\n    </div>\n'),
     ],
 }
 

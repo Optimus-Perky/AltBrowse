@@ -1,0 +1,13 @@
+--- a/ui/webui/resources/tools/eslint/eslint_ts.config_base.ts
++++ b/ui/webui/resources/tools/eslint/eslint_ts.config_base.ts
+@@ -44,7 +44,9 @@
+ 
+       '@webui-eslint/lit-element-invalid-interface': 'error',
+       '@webui-eslint/lit-element-structure': 'error',
+-      '@webui-eslint/lit-member-visibility': 'error',
++      // AltBrowse: off. New in 160; our and ungoogled's patches take parts out of
++      // templates (remove-uneeded-ui ...), leaving 'protected' members it flags.
++      '@webui-eslint/lit-member-visibility': 'off',
+       '@webui-eslint/lit-property-accessor': 'error',
+       '@webui-eslint/lit-use-dollar-sign': 'error',
+       '@webui-eslint/lit-use-fire-helper': 'error',

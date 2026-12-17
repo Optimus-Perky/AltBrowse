@@ -100,6 +100,14 @@ def between(old, new, posts=None):
     picked = [p for p in posts if vkey(old) < vkey(p["versions"][0]) <= vkey(new)]
     picked.sort(key=lambda p: vkey(p["versions"][0]), reverse=True)
     if not picked:
+        # 16 Dec 2026: 159.0.8154.58 -> .59 is ONE Google release (its post lists both builds), so no post
+        # is "after" .58 and the notes said "could not be read". Its fixes came with the version before.
+        same = [p for p in posts if old in p["versions"] and new in p["versions"]]
+        if same:
+            return {"update": False, "fixes": 0, "highest": "unknown", "in_the_wild": False,
+                    "summary": f"Chromium {new} is the same release as {old}: no further security fixes.",
+                    "source": "chrome-releases", "same_release": True,
+                    "references": [p["url"] for p in same if p["url"]], "releases": []}
         return unavailable(f"no Chrome Releases post found for Chromium {old} -> {new}")
     # A platform respin (157.0.8103.80 after "157.0.8103.78/.79") often has no post of its own:
     # the posts in the range still say what it fixes; the result notes the gap.

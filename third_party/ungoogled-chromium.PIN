@@ -1,8 +1,15 @@
-# ungoogled-chromium core, vendored as is (BSD-3-Clause, see ungoogled-chromium/LICENSE).
+# ungoogled-chromium core, vendored (BSD-3-Clause, see ungoogled-chromium/LICENSE).
 # Source: https://github.com/ungoogled-software/ungoogled-chromium
 tag=159.0.8154.58-1
 commit=a0d83e70ad876025e7727266318c9e8d23b98a3b
 chromium=159.0.8154.58
 vendored=2026-12-11
+# OWN PORT (17 Dec 2026): ungoogled-chromium had no 160 tag, so the 159 core above was refitted here for
+# Chromium 160 (branch juniper/refit160); the files under ungoogled-chromium/ are NOT upstream's as is.
+# line = the Chromium major this core builds now (check_releases.py: point releases of this line);
+# ported_to = the Chromium version the port was made and released on. build/update-ungoogled.sh
+# rewrites this file (and drops both keys) when the pin moves to an upstream tag again.
+line=160
+ported_to=160.0.8195.45
 # Update with build/update-ungoogled.sh <tag> (never edit files under ungoogled-chromium/ by hand:
 # BrowseCraft's changes are its own patches in patches/ and build/*.py).

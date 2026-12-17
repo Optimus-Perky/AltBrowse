@@ -52,7 +52,10 @@ EDITS = {
         ("  registry->RegisterStringPref(prefs::kBrowseCraftNameFromDirectory,\n                               std::string());\n",
          "  registry->RegisterStringPref(prefs::kBrowseCraftNameFromDirectory,\n                               std::string());\n"
          "  registry->RegisterStringPref(prefs::kBrowseCraftPhotoSha, std::string());\n"),
+        # 160 upstream: local sync also needs the pref set by policy (not user-modifiable); we still force it on.
         ("""      local_sync_enabled_(
+          !pref_service_->IsUserModifiablePreference(
+              prefs::kEnableLocalSyncBackend) &&
           pref_service_->GetBoolean(prefs::kEnableLocalSyncBackend)) {""",
          """      // BrowseCraft: always "local sync", which goes to the user's own
       // server (and does not run while nobody is signed in to one).

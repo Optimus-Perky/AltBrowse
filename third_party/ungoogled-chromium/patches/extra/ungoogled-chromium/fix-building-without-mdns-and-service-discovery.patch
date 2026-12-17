@@ -1,20 +1,8 @@
 # Fix building with enable_service_discovery=false and enable_mds=false
 
---- a/BUILD.gn
-+++ b/BUILD.gn
-@@ -605,9 +605,6 @@ group("gn_all") {
-         deps += [ "//chrome/test:chrome_app_unittests" ]
-       }
- 
--      if (!is_debug && !is_component_build && !is_castos) {
--        deps += [ "//chrome/tools/service_discovery_sniffer" ]
--      }
-     }
- 
-     if (is_mac) {
 --- a/chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc
 +++ b/chrome/browser/media/router/discovery/mdns/dns_sd_device_lister.cc
-@@ -12,6 +12,7 @@ namespace media_router {
+@@ -12,6 +12,7 @@
  
  namespace {
  
@@ -22,7 +10,7 @@
  void FillServiceInfo(const ServiceDescription& service_description,
                       DnsSdService* service) {
    service->service_name = service_description.service_name;
-@@ -40,37 +41,22 @@ DnsSdDeviceLister::DnsSdDeviceLister(
+@@ -40,37 +41,22 @@
  DnsSdDeviceLister::~DnsSdDeviceLister() = default;
  
  void DnsSdDeviceLister::Discover() {
@@ -62,7 +50,7 @@
  void DnsSdDeviceLister::OnPermissionRejected() {
 --- a/chrome/browser/media/router/discovery/mdns/dns_sd_registry.cc
 +++ b/chrome/browser/media/router/discovery/mdns/dns_sd_registry.cc
-@@ -97,11 +97,6 @@ DnsSdRegistry::DnsSdRegistry() {
+@@ -97,11 +97,6 @@
  #endif
  }
  
@@ -74,7 +62,7 @@
  DnsSdRegistry::~DnsSdRegistry() {
    DCHECK(thread_checker_.CalledOnValidThread());
  }
-@@ -124,9 +119,8 @@ void DnsSdRegistry::RemoveObserver(DnsSd
+@@ -124,9 +119,8 @@
  
  DnsSdDeviceLister* DnsSdRegistry::CreateDnsSdDeviceLister(
      DnsSdDelegate* delegate,
@@ -86,7 +74,7 @@
  }
  
  void DnsSdRegistry::Publish(const std::string& service_type) {
-@@ -154,8 +148,7 @@ void DnsSdRegistry::RegisterDnsSdListene
+@@ -154,8 +148,7 @@
    }
  
    std::unique_ptr<DnsSdDeviceLister> dns_sd_device_lister(
@@ -96,7 +84,7 @@
    dns_sd_device_lister->Discover();
    service_data_map_[service_type] =
        std::make_unique<ServiceTypeData>(std::move(dns_sd_device_lister));
-@@ -176,7 +169,6 @@ void DnsSdRegistry::UnregisterDnsSdListe
+@@ -176,7 +169,6 @@
  
  void DnsSdRegistry::ResetForTest() {
    service_data_map_.clear();
@@ -117,7 +105,7 @@
  namespace media_router {
  
  class DnsSdDeviceLister;
-@@ -103,8 +99,7 @@ class DnsSdRegistry : public DnsSdDelega
+@@ -103,8 +99,7 @@
  
    virtual DnsSdDeviceLister* CreateDnsSdDeviceLister(
        DnsSdDelegate* delegate,
@@ -127,7 +115,7 @@
  
    // DnsSdDelegate implementation:
    void ServiceChanged(const std::string& service_type,
-@@ -123,14 +118,11 @@ class DnsSdRegistry : public DnsSdDelega
+@@ -123,14 +118,11 @@
    friend class TestDnsSdRegistry;
  
    DnsSdRegistry();

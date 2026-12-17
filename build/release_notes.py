@@ -123,6 +123,8 @@ def fill_security(entry):
                          "in_the_wild": s["in_the_wild"], "scope": scope,
                          "releases": s.get("releases", []),
                          "checked": datetime.date.today().isoformat()}
+    if s.get("same_release"):
+        entry["security"]["same_release"] = True
     return entry
 
 
@@ -154,7 +156,11 @@ def render(e):
     sec = e.get("security")
     if sec:
         out.append("<h3>Security fixes applied</h3>")
-        if sec["source"] != "chrome-releases":
+        if sec.get("same_release"):
+            out.append(f"<p>No new security fixes: Chromium {esc(e['chromium'])} is the same Google release as "
+                       f"{esc(e['chromium_from'])} (Google's notes list both), so its fixes came with the "
+                       "version before.</p>")
+        elif sec["source"] != "chrome-releases":
             out.append('<p class="wild">Chromium was updated, but Google\'s notes could not be read: '
                        "treat this as a security update.</p>")
         else:

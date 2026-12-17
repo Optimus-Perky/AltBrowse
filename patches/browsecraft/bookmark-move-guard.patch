@@ -1,6 +1,6 @@
 --- a/chrome/browser/ui/bookmarks/bookmark_ui_operations_helper.cc
 +++ b/chrome/browser/ui/bookmarks/bookmark_ui_operations_helper.cc
-@@ -473,6 +473,11 @@
+@@ -476,6 +476,11 @@
    CHECK(!moved_nodes.empty());
    for (const auto& moved_node : moved_nodes) {
      CHECK(!model_->client()->IsNodeManaged(moved_node));
@@ -12,7 +12,7 @@
      model_->Move(moved_node, parent, index_to_add_at);
      index_to_add_at = parent->GetIndexOf(moved_node).value() + 1;
    }
-@@ -653,6 +658,12 @@
+@@ -656,6 +661,12 @@
  
    for (const auto& moved_node : moved_nodes) {
      CHECK(!model()->client()->IsNodeManaged(moved_node));
@@ -24,13 +24,13 @@
 +    }
      merged_surface_service_->Move(moved_node, *folder, index_to_add_at,
                                    browser);
-     index_to_add_at++;
+     // Moving a node already in `folder` shifts indices without increasing the
 --- a/components/bookmarks/browser/bookmark_model.cc
 +++ b/components/bookmarks/browser/bookmark_model.cc
-@@ -573,6 +573,13 @@
-   DCHECK(IsValidIndex(new_parent, index, true));
-   DCHECK(!is_root_node(new_parent));
-   DCHECK(!is_permanent_node(node));
+@@ -574,6 +574,13 @@
+   CHECK(new_parent->HasAncestor(root_node()));
+   CHECK(!is_root_node(new_parent));
+   CHECK(!is_permanent_node(node));
 +  // BrowseCraft: never move a folder into itself or one of its own subfolders.
 +  // Chromium's check below stops the browser (a CHECK since 159; before that a
 +  // release build made a loop in the tree and hung walking it); the move is

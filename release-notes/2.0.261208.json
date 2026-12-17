@@ -9,12 +9,1659 @@
  ],
  "fixed": [],
  "security": {
-  "source": "unavailable",
-  "fixes": 0,
-  "highest": "unknown",
+  "source": "chrome-releases",
+  "fixes": 273,
+  "highest": "critical",
   "in_the_wild": false,
   "scope": "range",
-  "releases": [],
-  "checked": "2026-12-08"
+  "releases": [
+   {
+    "chromium": "159.0.8154.58",
+    "date": "2026-12-08",
+    "notes": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+    "fixes": 273,
+    "items": [
+     {
+      "cve": "CVE-2026-147933",
+      "severity": "critical",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148045",
+      "severity": "critical",
+      "title": "Buffer overflow in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147989",
+      "severity": "critical",
+      "title": "Use of uninitialized variable in Dawn",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147913",
+      "severity": "critical",
+      "title": "Use after free in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147937",
+      "severity": "critical",
+      "title": "Use after free in WebAudio",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147970",
+      "severity": "critical",
+      "title": "Buffer overflow in ShapeDetection",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147976",
+      "severity": "high",
+      "title": "Uninitialized resource in Internals",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148031",
+      "severity": "high",
+      "title": "Buffer overflow in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147961",
+      "severity": "high",
+      "title": "Incorrect authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147941",
+      "severity": "high",
+      "title": "Out of bounds write in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148039",
+      "severity": "high",
+      "title": "Buffer overflow in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147973",
+      "severity": "high",
+      "title": "Privilege elevation in OptimizationGuide",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147994",
+      "severity": "high",
+      "title": "Incorrect authorization in Modularization",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148103",
+      "severity": "high",
+      "title": "Missing authorization in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148023",
+      "severity": "high",
+      "title": "Buffer overflow in WebGL",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148017",
+      "severity": "high",
+      "title": "Use after free in Chromecast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147866",
+      "severity": "high",
+      "title": "Incorrect authorization in Passwords",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147915",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147894",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148112",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147864",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147857",
+      "severity": "high",
+      "title": "Use after free in WebMCP",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148096",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148114",
+      "severity": "high",
+      "title": "Use after free in Contextual Tasks",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148036",
+      "severity": "high",
+      "title": "Use after free in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148106",
+      "severity": "high",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147884",
+      "severity": "high",
+      "title": "Out of bounds read in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148048",
+      "severity": "high",
+      "title": "Use after free in WebRTC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147945",
+      "severity": "high",
+      "title": "Incorrect reference resolution in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148066",
+      "severity": "high",
+      "title": "Buffer overflow in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148077",
+      "severity": "high",
+      "title": "Out of bounds write in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148116",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148120",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147874",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147881",
+      "severity": "high",
+      "title": "Buffer overflow in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147922",
+      "severity": "high",
+      "title": "Use of uninitialized variable in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148012",
+      "severity": "high",
+      "title": "Use after free in Compositing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147930",
+      "severity": "high",
+      "title": "Missing authorization in ReaderMode",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148062",
+      "severity": "high",
+      "title": "Missing authorization in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147947",
+      "severity": "high",
+      "title": "Origin validation error in Offline",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148007",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147969",
+      "severity": "high",
+      "title": "Incorrect authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147910",
+      "severity": "high",
+      "title": "Out of bounds write in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147871",
+      "severity": "high",
+      "title": "Incorrect authorization in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148009",
+      "severity": "high",
+      "title": "Incorrect authorization in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148033",
+      "severity": "high",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147926",
+      "severity": "high",
+      "title": "Race condition in Canvas",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147895",
+      "severity": "high",
+      "title": "Use after free in Loader",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147882",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147907",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147987",
+      "severity": "high",
+      "title": "Memory corruption in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148037",
+      "severity": "high",
+      "title": "Use after free in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148121",
+      "severity": "high",
+      "title": "Use after free in Permissions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148038",
+      "severity": "high",
+      "title": "Out of bounds read in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148091",
+      "severity": "high",
+      "title": "Use after free in Proxy",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148030",
+      "severity": "high",
+      "title": "Missing authorization in Offline",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148081",
+      "severity": "high",
+      "title": "Incorrect authorization in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147955",
+      "severity": "high",
+      "title": "Out of bounds write in Tint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148024",
+      "severity": "high",
+      "title": "Security issue in CacheStorage",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147965",
+      "severity": "high",
+      "title": "Out of bounds write in Tint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147856",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148108",
+      "severity": "high",
+      "title": "Uninitialized resource in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147916",
+      "severity": "high",
+      "title": "Out of bounds read in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147852",
+      "severity": "high",
+      "title": "Improper input validation in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147905",
+      "severity": "high",
+      "title": "Use after free in Views",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147863",
+      "severity": "high",
+      "title": "Incorrect type conversion or cast in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148093",
+      "severity": "high",
+      "title": "Out of bounds write in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147996",
+      "severity": "high",
+      "title": "Out of bounds write in GPU",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147873",
+      "severity": "high",
+      "title": "Uninitialized resource in WebXR",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147998",
+      "severity": "high",
+      "title": "Use after free in Mobile",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147993",
+      "severity": "high",
+      "title": "Missing authorization in Web Authentication (Passkeys & Security Keys)",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148117",
+      "severity": "high",
+      "title": "Use after free in Ruby",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147878",
+      "severity": "high",
+      "title": "Uninitialized resource in ANGLE",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147980",
+      "severity": "high",
+      "title": "Incorrect authorization in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148052",
+      "severity": "high",
+      "title": "Use after free in MediaStream",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148083",
+      "severity": "high",
+      "title": "Use after free in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148097",
+      "severity": "high",
+      "title": "Race condition in Canvas",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147862",
+      "severity": "high",
+      "title": "Use after free in Compositing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147885",
+      "severity": "high",
+      "title": "Incorrect authorization in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148071",
+      "severity": "high",
+      "title": "Incorrect authorization in Chromecast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148016",
+      "severity": "high",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148085",
+      "severity": "high",
+      "title": "Use after free in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147960",
+      "severity": "high",
+      "title": "Use after free in Blink",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147927",
+      "severity": "high",
+      "title": "Buffer overflow in CrashReporting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148032",
+      "severity": "high",
+      "title": "Information leak in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148105",
+      "severity": "high",
+      "title": "Use after free in WebGL",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147911",
+      "severity": "high",
+      "title": "Use after free in DNS",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148080",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148109",
+      "severity": "high",
+      "title": "Inappropriate implementation in Navigation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148078",
+      "severity": "high",
+      "title": "Out of bounds read in Compositing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148107",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148051",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147890",
+      "severity": "high",
+      "title": "Use after free in USB",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147938",
+      "severity": "high",
+      "title": "Memory corruption in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147903",
+      "severity": "high",
+      "title": "Use of released resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148088",
+      "severity": "high",
+      "title": "Improper output encoding in WebUI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148115",
+      "severity": "high",
+      "title": "Buffer overflow in Turbolev",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147952",
+      "severity": "high",
+      "title": "Improper state validation in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148089",
+      "severity": "high",
+      "title": "Use after free in CSS",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147982",
+      "severity": "high",
+      "title": "Use after free in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147966",
+      "severity": "high",
+      "title": "Use after free in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148124",
+      "severity": "high",
+      "title": "Use after free in WebRTC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148125",
+      "severity": "high",
+      "title": "Race condition in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147984",
+      "severity": "high",
+      "title": "Out of bounds read in CSS",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147931",
+      "severity": "high",
+      "title": "Buffer overflow in Fonts",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148026",
+      "severity": "high",
+      "title": "Incorrect authorization in Cache",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147855",
+      "severity": "medium",
+      "title": "Use after free in Ozone",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147972",
+      "severity": "medium",
+      "title": "Type confusion in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147975",
+      "severity": "medium",
+      "title": "Type confusion in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147967",
+      "severity": "medium",
+      "title": "Use after free in Bindings",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147940",
+      "severity": "medium",
+      "title": "Incorrect authorization in CustomElements",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148102",
+      "severity": "medium",
+      "title": "Improper input validation in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147954",
+      "severity": "medium",
+      "title": "Use after free in Proxy",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148056",
+      "severity": "medium",
+      "title": "Confused deputy in Session",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147962",
+      "severity": "medium",
+      "title": "Use after free in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148076",
+      "severity": "medium",
+      "title": "Out of bounds read in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148044",
+      "severity": "medium",
+      "title": "Use after free in Safebrowsing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147956",
+      "severity": "medium",
+      "title": "Use after free in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148061",
+      "severity": "medium",
+      "title": "Improper authorization in Workers",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148040",
+      "severity": "medium",
+      "title": "Improper input validation in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147897",
+      "severity": "medium",
+      "title": "Use after free in Google Lens",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147876",
+      "severity": "medium",
+      "title": "Information leak in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147880",
+      "severity": "medium",
+      "title": "Use after free in Cast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147858",
+      "severity": "medium",
+      "title": "Incorrect provision of specified functionality in WebRTC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148011",
+      "severity": "medium",
+      "title": "Incorrect authorization in Interstitials",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147896",
+      "severity": "medium",
+      "title": "Use after free in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148065",
+      "severity": "medium",
+      "title": "Use after free in PictureInPicture",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148086",
+      "severity": "medium",
+      "title": "Use after free in UI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147854",
+      "severity": "medium",
+      "title": "Improper input validation in Navigation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147928",
+      "severity": "medium",
+      "title": "Information leak in Viz",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148075",
+      "severity": "medium",
+      "title": "Incorrect authorization in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148041",
+      "severity": "medium",
+      "title": "Incorrect authorization in API",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147898",
+      "severity": "medium",
+      "title": "Incorrect authorization in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147919",
+      "severity": "medium",
+      "title": "Improper input validation in Save to Drive",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147892",
+      "severity": "medium",
+      "title": "Information leak in ProtocolHandling",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147860",
+      "severity": "medium",
+      "title": "Incorrect authorization in Mobile",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147959",
+      "severity": "medium",
+      "title": "Protection mechanism failure in ReaderMode",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148053",
+      "severity": "medium",
+      "title": "Incomplete cleanup in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147988",
+      "severity": "medium",
+      "title": "Security issue in Desktop",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148003",
+      "severity": "medium",
+      "title": "Improper input validation in WebAppInstalls",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148073",
+      "severity": "medium",
+      "title": "Missing authorization in API",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147943",
+      "severity": "medium",
+      "title": "Observable discrepancy in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147932",
+      "severity": "medium",
+      "title": "Missing authorization in WebView",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148057",
+      "severity": "medium",
+      "title": "Information leak in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147942",
+      "severity": "medium",
+      "title": "Privilege elevation in Workers",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147950",
+      "severity": "medium",
+      "title": "Use after free in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147891",
+      "severity": "medium",
+      "title": "Use after free in Device",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147951",
+      "severity": "medium",
+      "title": "Improper state validation in Interstitials",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148020",
+      "severity": "medium",
+      "title": "Incorrect authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147875",
+      "severity": "medium",
+      "title": "Use after free in WebView",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147853",
+      "severity": "medium",
+      "title": "Incorrect authorization in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148094",
+      "severity": "medium",
+      "title": "Incorrect authorization in AddressesAndMore",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147953",
+      "severity": "medium",
+      "title": "Missing authorization in ChromeDriver",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148101",
+      "severity": "medium",
+      "title": "Confused deputy in FedCM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148095",
+      "severity": "medium",
+      "title": "Security issue in Build",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147906",
+      "severity": "medium",
+      "title": "Missing authorization in Chromoting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148000",
+      "severity": "medium",
+      "title": "Expired pointer dereference in DOM",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148004",
+      "severity": "medium",
+      "title": "Missing authorization in GuestView",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147936",
+      "severity": "medium",
+      "title": "Uninitialized resource in Audio",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148008",
+      "severity": "medium",
+      "title": "Information leak in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148098",
+      "severity": "medium",
+      "title": "Privilege elevation in Chromoting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147964",
+      "severity": "medium",
+      "title": "Use after free in PDFium",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147986",
+      "severity": "medium",
+      "title": "Information leak in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147939",
+      "severity": "medium",
+      "title": "Use after free in Chromoting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148068",
+      "severity": "medium",
+      "title": "Use after free in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147900",
+      "severity": "medium",
+      "title": "Incorrect authorization in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147992",
+      "severity": "medium",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147879",
+      "severity": "medium",
+      "title": "Buffer overflow in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147918",
+      "severity": "medium",
+      "title": "UI misrepresentation in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148028",
+      "severity": "medium",
+      "title": "Incorrect reference resolution in Metrics",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147904",
+      "severity": "medium",
+      "title": "Information leak in HTML",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148122",
+      "severity": "medium",
+      "title": "Incorrect authorization in UI",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148084",
+      "severity": "medium",
+      "title": "Integer overflow in Partition",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148013",
+      "severity": "medium",
+      "title": "Incorrect authorization in Bindings",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148099",
+      "severity": "medium",
+      "title": "Information leak in Editing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148074",
+      "severity": "medium",
+      "title": "Observable discrepancy in MediaRecording",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148029",
+      "severity": "medium",
+      "title": "Use after free in Printing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147999",
+      "severity": "medium",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148002",
+      "severity": "medium",
+      "title": "Use after free in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148042",
+      "severity": "medium",
+      "title": "Incorrect authorization in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148035",
+      "severity": "medium",
+      "title": "UI misrepresentation in PageInfo",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147963",
+      "severity": "medium",
+      "title": "Use after free in Desktop",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147865",
+      "severity": "medium",
+      "title": "Improper control of a resource through its lifetime in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148069",
+      "severity": "medium",
+      "title": "Improper input validation in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148005",
+      "severity": "medium",
+      "title": "Use after free in Paint",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147991",
+      "severity": "medium",
+      "title": "Improper input validation in Sync",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147971",
+      "severity": "medium",
+      "title": "Uninitialized resource in Skia",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147883",
+      "severity": "medium",
+      "title": "Incorrect reference resolution in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148059",
+      "severity": "medium",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147924",
+      "severity": "medium",
+      "title": "Information leak in MediaRecording",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148050",
+      "severity": "medium",
+      "title": "Missing authorization in Updater",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147886",
+      "severity": "medium",
+      "title": "Missing authorization in Headless",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147995",
+      "severity": "medium",
+      "title": "Use after free in PDFium",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147983",
+      "severity": "medium",
+      "title": "Information leak in Animation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148010",
+      "severity": "medium",
+      "title": "UI misrepresentation in SVG",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147899",
+      "severity": "medium",
+      "title": "Incorrect authorization in Glic",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147870",
+      "severity": "medium",
+      "title": "Use after free in Images",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147920",
+      "severity": "medium",
+      "title": "Use after free in Device",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147877",
+      "severity": "medium",
+      "title": "Use after free in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148110",
+      "severity": "medium",
+      "title": "Improper input validation in ContentSecurityPolicy",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147921",
+      "severity": "medium",
+      "title": "Use after free in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147979",
+      "severity": "medium",
+      "title": "Improper state validation in Canvas",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148100",
+      "severity": "medium",
+      "title": "Buffer overflow in CrashReporting",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147997",
+      "severity": "medium",
+      "title": "Improper state validation in WebRTC",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148049",
+      "severity": "medium",
+      "title": "Use after free in Google Lens",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147909",
+      "severity": "medium",
+      "title": "Use after free in Google Lens",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147929",
+      "severity": "low",
+      "title": "Improper neutralization of special elements in output used by a downstream component in Printing",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148022",
+      "severity": "low",
+      "title": "Improper input validation in Cookies",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147944",
+      "severity": "low",
+      "title": "Incorrect authorization in Interstitials",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147917",
+      "severity": "low",
+      "title": "Confused deputy in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148092",
+      "severity": "low",
+      "title": "Missing authorization in Popover",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148072",
+      "severity": "low",
+      "title": "Incorrect authorization in FileSystem",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147861",
+      "severity": "low",
+      "title": "Incorrect authorization in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147935",
+      "severity": "low",
+      "title": "Race condition in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148064",
+      "severity": "low",
+      "title": "Privilege elevation in Mobile",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147934",
+      "severity": "low",
+      "title": "Information leak in Prefetch",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148060",
+      "severity": "low",
+      "title": "Type confusion in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147977",
+      "severity": "low",
+      "title": "Missing authorization in SplitView",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147887",
+      "severity": "low",
+      "title": "Incorrect reference resolution in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148006",
+      "severity": "low",
+      "title": "Out of bounds read in Instrumentation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147990",
+      "severity": "low",
+      "title": "Missing authorization in Enterprise",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148025",
+      "severity": "low",
+      "title": "Confused deputy in Proxy",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148123",
+      "severity": "low",
+      "title": "Improper certificate validation in HTTP2",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147867",
+      "severity": "low",
+      "title": "Incorrect authorization in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147901",
+      "severity": "low",
+      "title": "Privilege elevation in Sandbox",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147889",
+      "severity": "low",
+      "title": "Incorrect authorization in Bindings",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147968",
+      "severity": "low",
+      "title": "Incorrect authorization in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148015",
+      "severity": "low",
+      "title": "Race condition in WebAppInstalls",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148119",
+      "severity": "low",
+      "title": "Missing authorization in Chromecast",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147893",
+      "severity": "low",
+      "title": "Incorrect authorization in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148046",
+      "severity": "low",
+      "title": "Confused deputy in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147946",
+      "severity": "low",
+      "title": "UI misrepresentation in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147872",
+      "severity": "low",
+      "title": "Incorrect authorization in DevTools",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148043",
+      "severity": "low",
+      "title": "Inappropriate implementation in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147948",
+      "severity": "low",
+      "title": "Observable discrepancy in Privacy",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148070",
+      "severity": "low",
+      "title": "Missing authorization in Frames",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147978",
+      "severity": "low",
+      "title": "Race condition in Extensions",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147923",
+      "severity": "low",
+      "title": "Missing authorization in Passwords",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147958",
+      "severity": "low",
+      "title": "Incorrect authorization in Interstitials",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148118",
+      "severity": "low",
+      "title": "UI misrepresentation in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148034",
+      "severity": "low",
+      "title": "Use after free in Input",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147957",
+      "severity": "low",
+      "title": "Incorrect authorization in Modularization",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147949",
+      "severity": "low",
+      "title": "Incorrect authorization in WebView",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148001",
+      "severity": "low",
+      "title": "Improper state validation in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147868",
+      "severity": "low",
+      "title": "Use after free in PDFium",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148021",
+      "severity": "low",
+      "title": "Incorrect authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148054",
+      "severity": "low",
+      "title": "Use after free in Video",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148087",
+      "severity": "low",
+      "title": "Incorrect authorization in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148104",
+      "severity": "low",
+      "title": "Incorrect authorization in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148063",
+      "severity": "low",
+      "title": "Observable discrepancy in Animation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147869",
+      "severity": "low",
+      "title": "Incorrect authorization in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148014",
+      "severity": "low",
+      "title": "Incorrect authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147974",
+      "severity": "low",
+      "title": "UI misrepresentation in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148047",
+      "severity": "low",
+      "title": "Use after free in Media",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148067",
+      "severity": "low",
+      "title": "Out of bounds read in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147908",
+      "severity": "low",
+      "title": "Information leak in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147902",
+      "severity": "low",
+      "title": "Concurrent execution using shared resource with improper synchronization in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147985",
+      "severity": "low",
+      "title": "Out of bounds read in Instrumentation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148079",
+      "severity": "low",
+      "title": "Use after free in Notifications",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147888",
+      "severity": "low",
+      "title": "Race condition in V8",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148019",
+      "severity": "low",
+      "title": "Missing authorization in Autofill",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148090",
+      "severity": "low",
+      "title": "Missing authorization in Canvas",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147981",
+      "severity": "low",
+      "title": "Missing authorization in Actor",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148111",
+      "severity": "low",
+      "title": "UI misrepresentation in Payments",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148058",
+      "severity": "low",
+      "title": "Use after free in Network",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148027",
+      "severity": "low",
+      "title": "Buffer overflow in PDFium",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147859",
+      "severity": "low",
+      "title": "Missing authorization in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148082",
+      "severity": "low",
+      "title": "UI misrepresentation in Browser",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147925",
+      "severity": "low",
+      "title": "Race condition in Views",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148055",
+      "severity": "low",
+      "title": "Improper output encoding in Navigation",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147914",
+      "severity": "low",
+      "title": "Privilege elevation in Core",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-147912",
+      "severity": "low",
+      "title": "Out of bounds read in Fonts",
+      "in_the_wild": false
+     },
+     {
+      "cve": "CVE-2026-148018",
+      "severity": "low",
+      "title": "Privilege elevation in FreezeDriedTabs",
+      "in_the_wild": false
+     }
+    ]
+   }
+  ],
+  "checked": "2026-12-16"
  }
 }

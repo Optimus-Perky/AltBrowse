@@ -12,7 +12,7 @@
  #include "components/user_manager/known_user.h"
  #include "components/user_manager/user.h"
  #include "components/user_manager/user_manager.h"
-@@ -327,20 +326,6 @@ IN_PROC_BROWSER_TEST_F(DeviceIDTest, PRE
+@@ -327,20 +326,6 @@
    SignInOnline(FakeGaiaMixin::kFakeUserEmail, FakeGaiaMixin::kFakeUserPassword,
                 kRefreshToken1, FakeGaiaMixin::kFakeUserGaiaId);
  
@@ -33,7 +33,7 @@
    // Can't use SetKnownUserDeviceId here, because it forbids changing a device
    // ID.
    user_manager::KnownUser known_user(g_browser_process->local_state());
-@@ -369,18 +354,6 @@ IN_PROC_BROWSER_TEST_F(DeviceIDTest, PRE
+@@ -369,18 +354,6 @@
    SignInOnline(FakeGaiaMixin::kFakeUserEmail, FakeGaiaMixin::kFakeUserPassword,
                 kRefreshToken1, FakeGaiaMixin::kFakeUserGaiaId);
  
@@ -62,7 +62,7 @@
  #include "components/sync/service/sync_service.h"
  #include "components/sync/service/sync_user_settings.h"
  #include "components/tabs/public/tab_interface.h"
-@@ -447,40 +446,5 @@ bool ChromeBrowsingDataLifetimeManager::
+@@ -447,40 +446,5 @@
      return sync_disabled;
    }
  
@@ -105,14 +105,14 @@
  }
 --- a/chrome/browser/chrome_content_browser_client.cc
 +++ b/chrome/browser/chrome_content_browser_client.cc
-@@ -340,7 +340,6 @@
+@@ -342,7 +342,6 @@
  #include "components/safe_browsing/core/browser/url_checker/url_checker_delegate.h"
  #include "components/safe_browsing/core/common/features.h"
  #include "components/safe_browsing/core/common/hashprefix_realtime/hash_realtime_utils.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
- #include "components/search/ntp_features.h"
  #include "components/search_engines/search_engines_switches.h"
  #include "components/security_state/core/security_state.h"
+ #include "components/site_isolation/features.h"
 --- a/chrome/browser/content_settings/generated_javascript_optimizer_pref.cc
 +++ b/chrome/browser/content_settings/generated_javascript_optimizer_pref.cc
 @@ -13,7 +13,6 @@
@@ -125,7 +125,7 @@
  using extensions::api::settings_private::PrefObject;
 --- a/chrome/browser/download/download_browsertest.cc
 +++ b/chrome/browser/download/download_browsertest.cc
-@@ -104,7 +104,6 @@
+@@ -105,7 +105,6 @@
  #include "components/safe_browsing/content/common/file_type_policies/file_type_policies_test_util.h"
  #include "components/safe_browsing/content/common/file_type_policies/proto/download_file_types.pb.h"
  #include "components/safe_browsing/core/common/proto/csd.pb.h"
@@ -155,7 +155,7 @@
  #include "chrome/browser/browser_process.h"
 --- a/chrome/browser/enterprise/BUILD.gn
 +++ b/chrome/browser/enterprise/BUILD.gn
-@@ -796,7 +796,6 @@ source_set("impl") {
+@@ -815,7 +815,6 @@
        "signin/enterprise_signin_prefs.cc",
        "signin/enterprise_signin_service.cc",
        "signin/enterprise_signin_service_factory.cc",
@@ -175,16 +175,16 @@
  #include "content/public/browser/web_contents.h"
 --- a/chrome/browser/enterprise/connectors/connectors_service.cc
 +++ b/chrome/browser/enterprise/connectors/connectors_service.cc
-@@ -219,7 +219,7 @@ std::string ConnectorsService::GetManage
+@@ -228,7 +228,7 @@
  
    std::optional<policy::PolicyScope> scope;
    for (const char* scope_pref :
 -       {enterprise_connectors::kEnterpriseRealTimeUrlCheckScope,
 +       {
- #if !BUILDFLAG(IS_ANDROID)
          AnalysisConnectorScopePref(AnalysisConnector::FILE_ATTACHED),
- #endif
-@@ -270,7 +270,7 @@ std::string ConnectorsService::GetManage
+         AnalysisConnectorScopePref(AnalysisConnector::FILE_DOWNLOADED),
+ #if !BUILDFLAG(IS_ANDROID)
+@@ -277,7 +277,7 @@
  }
  
  bool ConnectorsService::IsProfileAffiliated() const {
@@ -195,7 +195,7 @@
  std::string ConnectorsService::GetProfileEmail() const {
 --- a/chrome/browser/enterprise/signals/context_info_fetcher.cc
 +++ b/chrome/browser/enterprise/signals/context_info_fetcher.cc
-@@ -40,15 +40,6 @@ using SettingValue = device_signals::Set
+@@ -40,15 +40,6 @@
  
  namespace {
  
@@ -211,7 +211,7 @@
  #if BUILDFLAG(IS_CHROMEOS)
  SettingValue GetChromeosFirewall() {
    // The firewall is always enabled and can only be disabled in dev mode on
-@@ -126,12 +117,6 @@ void ContextInfoFetcher::Fetch(ContextIn
+@@ -126,12 +117,6 @@
            ChromePolicyBlocklistServiceFactory::GetForProfile(
                Profile::FromBrowserContext(browser_context_)));
  
@@ -234,7 +234,7 @@
  
  namespace content {
  class BrowserContext;
-@@ -43,11 +42,8 @@ struct ContextInfo {
+@@ -43,11 +42,8 @@
    std::vector<std::string> on_print_providers;
    std::vector<std::string> on_security_event_providers;
    std::string browser_version;
@@ -248,7 +248,7 @@
    std::vector<std::string> system_dns_servers;
 --- a/chrome/browser/enterprise/signin/managed_profile_creation_controller.cc
 +++ b/chrome/browser/enterprise/signin/managed_profile_creation_controller.cc
-@@ -31,7 +31,6 @@
+@@ -32,7 +32,6 @@
  #include "chrome/browser/ui/window_feature_controller/window_feature_controller.h"
  #include "components/policy/core/browser/signin/profile_separation_policies.h"
  #include "components/prefs/pref_service.h"
@@ -256,7 +256,7 @@
  #include "components/signin/public/identity_manager/accounts_mutator.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "services/network/public/cpp/shared_url_loader_factory.h"
-@@ -168,7 +167,6 @@ bool ManagedProfileCreationController::I
+@@ -169,7 +168,6 @@
      OnProfileCreationDone(base::ok(nullptr));
      return false;
    }
@@ -274,7 +274,7 @@
  #include "components/signin/public/identity_manager/primary_account_mutator.h"
  #include "content/public/browser/storage_partition.h"
  #include "content/public/browser/web_contents.h"
-@@ -435,8 +434,7 @@ void OidcAuthenticationSigninInterceptor
+@@ -435,8 +434,7 @@
  
    // TODO(b/355270189): The interaction between OIDC profiles and BrowserSignin
    // policy should be finalized, this check only prevents Chrome from crashing.
@@ -294,7 +294,7 @@
  
  OidcManagedProfileCreationDelegate::OidcManagedProfileCreationDelegate() =
      default;
-@@ -55,8 +54,6 @@ void OidcManagedProfileCreationDelegate:
+@@ -55,8 +54,6 @@
  
  void OidcManagedProfileCreationDelegate::CheckManagedProfileStatus(
      Profile* new_profile) {
@@ -313,7 +313,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -653,13 +652,7 @@ void ProfileManagementDisclaimerService:
+@@ -653,13 +652,7 @@
            base::BindOnce(&ProfileManagementDisclaimerService::
                               OnProfileSeparationPoliciesFetched,
                           weak_ptr_factory_.GetWeakPtr()),
@@ -328,7 +328,7 @@
  }
  
  void ProfileManagementDisclaimerService::OnProfileSeparationPoliciesFetched(
-@@ -670,31 +663,7 @@ void ProfileManagementDisclaimerService:
+@@ -670,31 +663,7 @@
    }
    CHECK(state_->access_point.has_value());
  
@@ -370,7 +370,7 @@
  
  TokenManagedProfileCreationDelegate::TokenManagedProfileCreationDelegate() =
      default;
-@@ -28,8 +27,6 @@ void TokenManagedProfileCreationDelegate
+@@ -28,8 +27,6 @@
  
  void TokenManagedProfileCreationDelegate::CheckManagedProfileStatus(
      Profile* new_profile) {
@@ -381,7 +381,7 @@
  void TokenManagedProfileCreationDelegate::OnManagedProfileInitialized(
 --- a/chrome/browser/extensions/api/enterprise_reporting_private/enterprise_reporting_private_api.cc
 +++ b/chrome/browser/extensions/api/enterprise_reporting_private/enterprise_reporting_private_api.cc
-@@ -266,44 +266,10 @@ api::enterprise_reporting_private::Conte
+@@ -266,44 +266,10 @@
    info.built_in_dns_client_enabled = signals.built_in_dns_client_enabled;
    info.enterprise_profile_id = signals.enterprise_profile_id;
  
@@ -446,7 +446,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/access_token_info.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -82,7 +81,7 @@ namespace extensions {
+@@ -82,7 +81,7 @@
  namespace {
  
  bool IsBrowserSigninAllowed(Profile* profile) {
@@ -457,7 +457,7 @@
  std::string_view GetOAuth2MintTokenFlowVersion() {
 --- a/chrome/browser/extensions/api/preference/preference_api.cc
 +++ b/chrome/browser/extensions/api/preference/preference_api.cc
-@@ -26,7 +26,6 @@
+@@ -30,7 +30,6 @@
  #include "components/content_settings/core/common/pref_names.h"
  #include "components/prefs/pref_service.h"
  #include "components/privacy_sandbox/privacy_sandbox_features.h"
@@ -465,7 +465,7 @@
  #include "extensions/browser/api/content_settings/content_settings_service.h"
  #include "extensions/browser/extension_function_registry.h"
  #include "extensions/browser/extension_pref_value_map.h"
-@@ -460,17 +459,6 @@ ExtensionFunction::ResponseAction SetPre
+@@ -605,17 +604,6 @@
          base::Value(browser_pref_value->GetBool()));
    }
  
@@ -481,9 +481,9 @@
 -                                             scope, base::Value(false));
 -  }
  
-   prefs_helper->SetExtensionControlledPref(extension_id(), browser_pref, scope,
-                                            browser_pref_value->Clone());
-@@ -521,16 +509,6 @@ ExtensionFunction::ResponseAction ClearP
+   if (auto* preference_api = PreferenceAPI::Get(browser_context())) {
+     preference_api->ObservePrefModifiability(browser_pref);
+@@ -670,16 +658,6 @@
    prefs_helper->RemoveExtensionControlledPref(extension_id(), browser_pref,
                                                scope);
  
@@ -510,7 +510,7 @@
  #include "components/translate/core/browser/translate_pref_names.h"
  #include "content/public/test/browser_test.h"
  #include "content/public/test/test_devtools_protocol_client.h"
-@@ -100,7 +99,6 @@ class ExtensionPreferenceApiTest : publi
+@@ -100,7 +99,6 @@
                prefs->GetInteger(prefetch::prefs::kNetworkPredictionOptions));
      EXPECT_TRUE(
          prefs->GetBoolean(password_manager::prefs::kCredentialsEnableService));
@@ -518,7 +518,7 @@
      EXPECT_TRUE(prefs->GetBoolean(prefs::kSearchSuggestEnabled));
      VerifyPrefValueAndControlledState(prefs::kPrivacySandboxM1TopicsEnabled,
                                        base::Value(false),
-@@ -136,7 +134,6 @@ class ExtensionPreferenceApiTest : publi
+@@ -136,7 +134,6 @@
                prefs->GetInteger(prefetch::prefs::kNetworkPredictionOptions));
      EXPECT_FALSE(
          prefs->GetBoolean(password_manager::prefs::kCredentialsEnableService));
@@ -526,7 +526,7 @@
      EXPECT_FALSE(prefs->GetBoolean(prefs::kSearchSuggestEnabled));
      VerifyPrefValueAndControlledState(prefs::kPrivacySandboxM1TopicsEnabled,
                                        base::Value(true),
-@@ -218,7 +215,6 @@ IN_PROC_BROWSER_TEST_F(ExtensionPreferen
+@@ -218,7 +215,6 @@
        prefetch::prefs::kNetworkPredictionOptions,
        static_cast<int>(prefetch::NetworkPredictionOptions::kDisabled));
    prefs->SetBoolean(password_manager::prefs::kCredentialsEnableService, false);
@@ -546,17 +546,17 @@
  #include "content/public/browser/browser_context.h"
 --- a/chrome/browser/extensions/api/safe_browsing_private/safe_browsing_private_event_router_unittest.cc
 +++ b/chrome/browser/extensions/api/safe_browsing_private/safe_browsing_private_event_router_unittest.cc
-@@ -26,7 +26,6 @@
- #include "components/enterprise/isolated_mode/isolated_mode_features.h"
- #include "components/enterprise/isolated_mode/prefs.h"
- #include "components/prefs/pref_service.h"
+@@ -24,7 +24,6 @@
+ #include "chrome/test/base/testing_profile.h"
+ #include "chrome/test/base/testing_profile_manager.h"
+ #include "components/enterprise/isolated_mode/scoped_isolated_mode_override_for_testing.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  #include "components/signin/public/identity_manager/identity_test_environment.h"
  #include "content/public/test/browser_task_environment.h"
  #include "extensions/browser/test_event_router.h"
 --- a/chrome/browser/extensions/api/settings_private/prefs_util.cc
 +++ b/chrome/browser/extensions/api/settings_private/prefs_util.cc
-@@ -62,10 +62,8 @@
+@@ -61,10 +61,8 @@
  #include "components/prefs/pref_service.h"
  #include "components/privacy_sandbox/privacy_sandbox_prefs.h"
  #include "components/proxy_config/proxy_config_pref_names.h"
@@ -567,7 +567,7 @@
  #include "components/skills/public/skills_prefs.h"
  #include "components/spellcheck/browser/pref_names.h"
  #include "components/supervised_user/core/common/pref_names.h"
-@@ -431,8 +429,6 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
+@@ -422,8 +420,6 @@
        settings_api::PrefType::kNumber;
  
    // Privacy page
@@ -576,7 +576,7 @@
    (*s_allowlist)[::prefs::kDnsOverHttpsMode] = settings_api::PrefType::kString;
    (*s_allowlist)[::prefs::kDnsOverHttpsTemplates] =
        settings_api::PrefType::kString;
-@@ -458,18 +454,6 @@ const PrefsUtil::TypedPrefMap& PrefsUtil
+@@ -441,18 +437,6 @@
        settings_api::PrefType::kBoolean;
  
    // Security page
@@ -597,7 +597,7 @@
    (*s_allowlist)[::kGeneratedHttpsFirstModePref] =
 --- a/chrome/browser/extensions/api/webstore_private/webstore_private_apitest.cc
 +++ b/chrome/browser/extensions/api/webstore_private/webstore_private_apitest.cc
-@@ -1257,9 +1257,6 @@ IN_PROC_BROWSER_TEST_F(ExtensionWebstore
+@@ -1257,9 +1257,6 @@
  IN_PROC_BROWSER_TEST_F(ExtensionWebstorePrivateGetReferrerChainApiTest,
                         GetReferrerChainForNonSafeBrowsingUser) {
    PrefService* pref_service = profile()->GetPrefs();
@@ -627,7 +627,7 @@
  #include "content/public/browser/browser_thread.h"
  #include "content/public/common/url_constants.h"
  #include "extensions/browser/allowlist_state.h"
-@@ -942,12 +941,6 @@ void InstalledLoader::RecordExtensionsMe
+@@ -942,12 +941,6 @@
                                enabled_not_allowlisted_count);
    base::UmaHistogramCounts100("Extensions.NotAllowlistedDisabled2",
                                disabled_not_allowlisted_count);
@@ -650,7 +650,7 @@
  #include "components/spellcheck/browser/pref_names.h"
  #include "components/translate/core/browser/translate_pref_names.h"
  #include "extensions/browser/pref_transformer_interface.h"
-@@ -68,11 +67,6 @@ const PrefMappingEntry kMappings[] = {
+@@ -68,11 +67,6 @@
       APIPermissionID::kPrivacy},
      {"doNotTrackEnabled", prefs::kEnableDoNotTrack, APIPermissionID::kPrivacy,
       APIPermissionID::kPrivacy},
@@ -664,7 +664,7 @@
      {"spellingServiceEnabled", spellcheck::prefs::kSpellCheckUseSpellingService,
 --- a/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
 +++ b/chrome/browser/file_system_access/chrome_file_system_access_permission_context.cc
-@@ -72,6 +72,7 @@
+@@ -73,6 +73,7 @@
  #include "extensions/buildflags/buildflags.h"
  #include "storage/browser/file_system/external_mount_points.h"
  #include "third_party/blink/public/common/features_generated.h"
@@ -674,7 +674,7 @@
  #include "ui/display/types/display_constants.h"
 --- a/chrome/browser/net/profile_network_context_service.cc
 +++ b/chrome/browser/net/profile_network_context_service.cc
-@@ -1476,15 +1476,8 @@ void ProfileNetworkContextService::Confi
+@@ -1477,15 +1477,8 @@
  
    network_context_params->enable_certificate_reporting = true;
  
@@ -700,7 +700,7 @@
  #include "content/public/browser/browser_thread.h"
  #include "content/public/browser/platform_notification_context.h"
  #include "content/public/browser/storage_partition.h"
-@@ -797,25 +796,7 @@ void PlatformNotificationServiceImpl::Lo
+@@ -797,25 +796,7 @@
  
  bool PlatformNotificationServiceImpl::
      AreSuspiciousNotificationsAllowlistedByUser(const GURL& origin) {
@@ -736,7 +736,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  
  namespace {
-@@ -42,16 +41,6 @@ GeneratedPasswordLeakDetectionPref::Gene
+@@ -42,16 +41,6 @@
        base::BindRepeating(
            &GeneratedPasswordLeakDetectionPref::OnSourcePreferencesChanged,
            base::Unretained(this)));
@@ -763,7 +763,7 @@
  #include "components/strings/grit/components_strings.h"
  
  namespace policy {
-@@ -49,68 +48,6 @@ bool BrowserSigninPolicyHandler::CheckPo
+@@ -49,68 +48,6 @@
  
  void BrowserSigninPolicyHandler::ApplyPolicySettings(const PolicyMap& policies,
                                                       PrefValueMap* prefs) {
@@ -834,7 +834,7 @@
  }  // namespace policy
 --- a/chrome/browser/policy/configuration_policy_handler_list_factory.cc
 +++ b/chrome/browser/policy/configuration_policy_handler_list_factory.cc
-@@ -131,14 +131,11 @@
+@@ -130,14 +130,11 @@
  #include "components/proxy_config/proxy_override_rules_policy_handler.h"
  #include "components/proxy_config/proxy_policy_handler.h"
  #include "components/safe_browsing/buildflags.h"
@@ -849,7 +849,7 @@
  #include "components/skills/internal/enterprise_published_skills_policy_handler.h"
  #include "components/skills/public/skills_prefs.h"
  #include "components/spellcheck/spellcheck_buildflags.h"
-@@ -360,9 +357,6 @@ const PolicyToPreferenceMapEntry kSimple
+@@ -391,9 +388,6 @@
    { key::kForcePermissionPolicyUnloadDefaultEnabled,
      policy_prefs::kForcePermissionPolicyUnloadDefaultEnabled,
      base::Value::Type::BOOLEAN},
@@ -859,7 +859,23 @@
    { key::kDomainReliabilityAllowed,
      domain_reliability::prefs::kDomainReliabilityAllowedByPolicy,
      base::Value::Type::BOOLEAN },
-@@ -402,15 +396,6 @@ const PolicyToPreferenceMapEntry kSimple
+@@ -415,15 +409,6 @@
+   { key::kPasswordManagerEnabled,
+     password_manager::prefs::kCredentialsEnableService,
+     base::Value::Type::BOOLEAN },
+-  { key::kPasswordProtectionChangePasswordURL,
+-    prefs::kPasswordProtectionChangePasswordURL,
+-    base::Value::Type::STRING },
+-  { key::kPasswordProtectionLoginURLs,
+-    prefs::kPasswordProtectionLoginURLs,
+-    base::Value::Type::LIST },
+-  { key::kPasswordProtectionWarningTrigger,
+-    prefs::kPasswordProtectionWarningTrigger,
+-    base::Value::Type::INTEGER },
+   { key::kPasswordSharingEnabled,
+     password_manager::prefs::kPasswordSharingEnabled,
+     base::Value::Type::BOOLEAN},
+@@ -445,18 +430,6 @@
      prefs::kOopPrintDriversAllowedByPolicy,
      base::Value::Type::BOOLEAN },
  #endif
@@ -872,10 +888,13 @@
 -  { key::kSafeBrowsingProxiedRealTimeChecksAllowed,
 -    prefs::kHashPrefixRealTimeChecksAllowedByPolicy,
 -    base::Value::Type::BOOLEAN },
+-  { key::kSafeBrowsingSurveysEnabled,
+-    prefs::kSafeBrowsingSurveysEnabled,
+-    base::Value::Type::BOOLEAN },
    { key::kSavingBrowserHistoryDisabled,
      prefs::kSavingBrowserHistoryDisabled,
      base::Value::Type::BOOLEAN },
-@@ -598,9 +583,6 @@ const PolicyToPreferenceMapEntry kSimple
+@@ -659,9 +632,6 @@
    { key::kAccessibilityImageLabelsEnabled,
      prefs::kAccessibilityImageLabelsEnabled,
      base::Value::Type::BOOLEAN },
@@ -885,33 +904,7 @@
    { key::kAllowCrossOriginAuthPrompt,
      prefs::kAllowCrossOriginAuthPrompt,
      base::Value::Type::BOOLEAN },
-@@ -796,15 +778,6 @@ const PolicyToPreferenceMapEntry kSimple
-   { key::kPasswordDismissCompromisedAlertEnabled,
-     password_manager::prefs::kPasswordDismissCompromisedAlertEnabled,
-     base::Value::Type::BOOLEAN },
--  { key::kPasswordProtectionChangePasswordURL,
--    prefs::kPasswordProtectionChangePasswordURL,
--    base::Value::Type::STRING },
--  { key::kPasswordProtectionLoginURLs,
--    prefs::kPasswordProtectionLoginURLs,
--    base::Value::Type::LIST },
--  { key::kPasswordProtectionWarningTrigger,
--    prefs::kPasswordProtectionWarningTrigger,
--    base::Value::Type::INTEGER },
- #if BUILDFLAG(ENABLE_PDF)
-   { key::kPdfLocalFileAccessAllowedForDomains,
-     prefs::kPdfLocalFileAccessAllowedForDomains,
-@@ -1034,9 +1007,6 @@ const PolicyToPreferenceMapEntry kSimple
-   { key::kRequireOnlineRevocationChecksForLocalAnchors,
-     prefs::kCertRevocationCheckingRequiredLocalAnchors,
-     base::Value::Type::BOOLEAN },
--  { key::kSafeBrowsingSurveysEnabled,
--    prefs::kSafeBrowsingSurveysEnabled,
--    base::Value::Type::BOOLEAN },
-   { key::kPasswordManagerBlocklist,
-     password_manager::prefs::kPasswordManagerBlocklist,
-     base::Value::Type::LIST },
-@@ -2014,9 +1984,6 @@ const PolicyToPreferenceMapEntry kSimple
+@@ -2036,9 +2006,6 @@
    { key::kUnmanagedDeviceSignalsConsentFlowEnabled,
      device_signals::prefs::kUnmanagedDeviceSignalsConsentFlowEnabled,
      base::Value::Type::BOOLEAN },
@@ -921,17 +914,7 @@
  #endif // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
    { key::kDefaultBrowserSettingEnabled,
-@@ -2081,9 +2048,6 @@ const PolicyToPreferenceMapEntry kSimple
-     prefs::kImportDialogAutofillFormData,
-     base::Value::Type::BOOLEAN },
- 
--  { key::kRestrictSigninToPattern,
--    prefs::kGoogleServicesUsernamePattern,
--    base::Value::Type::STRING },
-   { key::kHardwareAccelerationModeEnabled,
-     prefs::kHardwareAccelerationModeEnabled,
-     base::Value::Type::BOOLEAN },
-@@ -2386,9 +2350,6 @@ const PolicyToPreferenceMapEntry kSimple
+@@ -2402,9 +2369,6 @@
    { key::kGoogleSearchSidePanelEnabled,
      prefs::kGoogleSearchSidePanelEnabled,
      base::Value::Type::BOOLEAN },
@@ -941,7 +924,7 @@
  #endif  // BUILDFLAG(IS_ANDROID)
    { key::kAllowBackForwardCacheForCacheControlNoStorePageEnabled,
      policy_prefs::kAllowBackForwardCacheForCacheControlNoStorePageEnabled,
-@@ -3068,28 +3029,6 @@ std::unique_ptr<ConfigurationPolicyHandl
+@@ -3089,28 +3053,6 @@
    handlers->AddHandler(std::make_unique<GuestModePolicyHandler>());
    handlers->AddHandler(std::make_unique<LocalSyncPolicyHandler>());
    handlers->AddHandler(std::make_unique<ThemeColorPolicyHandler>());
@@ -970,7 +953,7 @@
    handlers->AddHandler(std::make_unique<IntRangePolicyHandler>(
        key::kProfileReauthPrompt, enterprise_signin::prefs::kProfileReauthPrompt,
        static_cast<int>(enterprise_signin::ProfileReauthPrompt::kDoNotPrompt),
-@@ -3164,9 +3103,6 @@ std::unique_ptr<ConfigurationPolicyHandl
+@@ -3185,9 +3127,6 @@
        signin_legacy_policies;
  #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
      BUILDFLAG(IS_LINUX)
@@ -980,7 +963,7 @@
  #endif
  
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -3176,17 +3112,6 @@ std::unique_ptr<ConfigurationPolicyHandl
+@@ -3197,17 +3136,6 @@
            enterprise_reporting::kSecuritySignalsClientCertificatesSelectors,
            base::Value::Type::LIST)));
  #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
@@ -1000,7 +983,7 @@
        std::make_unique<BrowserSigninPolicyHandler>(chrome_schema)));
 --- a/chrome/browser/prefs/browser_prefs.cc
 +++ b/chrome/browser/prefs/browser_prefs.cc
-@@ -188,7 +188,6 @@
+@@ -187,7 +187,6 @@
  #include "components/proxy_config/pref_proxy_config_tracker_impl.h"
  #include "components/regional_capabilities/regional_capabilities_prefs.h"
  #include "components/safe_browsing/buildflags.h"
@@ -1008,7 +991,7 @@
  #include "components/safety_check/safety_check_prefs.h"
  #include "components/saved_tab_groups/public/pref_names.h"
  #include "components/search_engines/search_engine_choice/search_engine_choice_service.h"
-@@ -200,7 +199,6 @@
+@@ -199,7 +198,6 @@
  #include "components/sessions/core/session_id_generator.h"
  #include "components/sharing_message/sharing_sync_preference.h"
  #include "components/signin/core/browser/active_primary_accounts_metrics_recorder.h"
@@ -1016,7 +999,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/site_engagement/content/site_engagement_service.h"
-@@ -1839,7 +1837,6 @@ void RegisterLocalState(PrefRegistrySimp
+@@ -1883,7 +1881,6 @@
    PushMessagingServiceImpl::RegisterPrefs(registry);
  #endif
    RegisterScreenshotPrefs(registry);
@@ -1024,7 +1007,7 @@
    search_engines::SearchEngineChoiceService::RegisterLocalStatePrefs(registry);
    secure_origin_allowlist::RegisterPrefs(registry);
    segmentation_platform::SegmentationPlatformService::RegisterLocalStatePrefs(
-@@ -2224,7 +2221,6 @@ void RegisterProfilePrefs(user_prefs::Pr
+@@ -2268,7 +2265,6 @@
  #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
    safe_browsing::file_type::RegisterProfilePrefs(registry);
  #endif
@@ -1042,7 +1025,7 @@
  #include "components/safe_browsing/core/common/safebrowsing_switches.h"
  #include "components/sync/base/pref_names.h"
  #include "content/public/common/content_switches.h"
-@@ -83,8 +82,6 @@ const CommandLinePrefStore::BooleanSwitc
+@@ -83,8 +82,6 @@
          {switches::kAllowCrossOriginAuthPrompt,
           prefs::kAllowCrossOriginAuthPrompt, true},
          {switches::kDisablePrintPreview, prefs::kPrintPreviewDisabled, true},
@@ -1053,7 +1036,7 @@
           ash::prefs::kEnableTouchpadThreeFingerClick, true},
 --- a/chrome/browser/prefs/chrome_pref_service_factory.cc
 +++ b/chrome/browser/prefs/chrome_pref_service_factory.cc
-@@ -54,10 +54,8 @@
+@@ -57,10 +57,8 @@
  #include "components/prefs/pref_store.h"
  #include "components/prefs/pref_value_store.h"
  #include "components/prefs/wrap_with_prefix_pref_store.h"
@@ -1061,10 +1044,10 @@
  #include "components/search_engines/default_search_manager.h"
  #include "components/search_engines/search_engines_pref_names.h"
 -#include "components/signin/public/base/signin_pref_names.h"
- #include "components/signin/public/base/signin_switches.h"
  #include "components/supervised_user/core/browser/device_parental_controls.h"
  #include "components/supervised_user/core/browser/supervised_user_pref_store.h"
-@@ -130,9 +128,6 @@ const auto kTrackedPrefs = std::to_array
+ #include "components/sync/base/data_type.h"
+@@ -140,9 +138,6 @@
      {5, extensions::pref_names::kExtensions, EnforcementLevel::NO_ENFORCEMENT,
       PrefTrackingStrategy::SPLIT, ValueType::IMPERSONAL},
  #endif
@@ -1074,7 +1057,7 @@
      {7, prefs::kSearchProviderOverrides, EnforcementLevel::ENFORCE_ON_LOAD,
       PrefTrackingStrategy::ATOMIC, ValueType::IMPERSONAL},
  #if !BUILDFLAG(IS_ANDROID)
-@@ -156,19 +151,12 @@ const auto kTrackedPrefs = std::to_array
+@@ -166,19 +161,12 @@
       PrefTrackingStrategy::ATOMIC, ValueType::IMPERSONAL},
      // kSyncRemainingRollbackTries is deprecated and will be removed a few
      // releases after M50.
@@ -1104,7 +1087,7 @@
  #include "components/search/ntp_features.h"
  #include "components/sync_preferences/pref_service_syncable.h"
  #include "content/public/browser/web_contents.h"
-@@ -272,9 +271,6 @@ IN_PROC_BROWSER_TEST_F(PrefsFunctionalTe
+@@ -272,9 +271,6 @@
    prefetch::SetPreloadPagesState(prefs,
                                   prefetch::PreloadPagesState::kNoPreloading);
  
@@ -1114,7 +1097,7 @@
    EXPECT_TRUE(prefs->GetBoolean(embedder_support::kAlternateErrorPagesEnabled));
    prefs->SetBoolean(embedder_support::kAlternateErrorPagesEnabled, false);
  
-@@ -288,7 +284,6 @@ IN_PROC_BROWSER_TEST_F(PrefsFunctionalTe
+@@ -288,7 +284,6 @@
  
    EXPECT_EQ(prefetch::PreloadPagesState::kNoPreloading,
              prefetch::GetPreloadPagesState(*prefs));
@@ -1152,7 +1135,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/signin_constants.h"
-@@ -515,7 +514,7 @@ bool ProfileAttributesEntry::IsUsingDefa
+@@ -503,7 +502,7 @@
  }
  
  bool ProfileAttributesEntry::IsSignedInWithCredentialProvider() const {
@@ -1161,7 +1144,7 @@
  }
  
  bool ProfileAttributesEntry::IsDasherlessManagement() const {
-@@ -760,7 +759,6 @@ void ProfileAttributesEntry::SetLastDown
+@@ -750,7 +749,6 @@
  }
  
  void ProfileAttributesEntry::SetSignedInWithCredentialProvider(bool value) {
@@ -1179,7 +1162,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_managed_status_finder.h"
  #include "content/public/browser/browser_task_traits.h"
-@@ -395,9 +394,7 @@ void ProfileAttributesStorage::AddProfil
+@@ -417,9 +416,7 @@
                     params.profile_name,
                     /*include_check_for_legacy_profile_name*/ false))
            // Assume newly created profiles use a default avatar.
@@ -1192,7 +1175,7 @@
      info.Set(ProfileAttributesEntry::kAccountIdKey,
 --- a/chrome/browser/profiles/profile_impl.cc
 +++ b/chrome/browser/profiles/profile_impl.cc
-@@ -155,7 +155,6 @@
+@@ -154,7 +154,6 @@
  #include "components/profile_metrics/browser_profile_type.h"
  #include "components/safe_search_api/safe_search_util.h"
  #include "components/security_interstitials/content/stateful_ssl_host_state_delegate.h"
@@ -1200,7 +1183,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/site_isolation/site_isolation_policy.h"
-@@ -1207,17 +1206,8 @@ void ProfileImpl::OnLocaleReady(CreateMo
+@@ -1198,17 +1197,8 @@
  #if !BUILDFLAG(IS_ANDROID)
    CHECK(!ThemeServiceFactory::GetForProfileIfExists(this));
  
@@ -1220,7 +1203,7 @@
  void ProfileImpl::OnSyncToSigninMigrationMaybeCompleted(
 --- a/chrome/browser/profiles/profile_manager.cc
 +++ b/chrome/browser/profiles/profile_manager.cc
-@@ -92,7 +92,6 @@
+@@ -94,7 +94,6 @@
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_buildflags.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -1228,7 +1211,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/primary_account_mutator.h"
  #include "components/signin/public/identity_manager/tribool.h"
-@@ -2065,8 +2064,7 @@ void ProfileManager::AddProfileToStorage
+@@ -2049,8 +2048,7 @@
        entry->SetAuthInfo(account_info.gaia, username,
                           is_consented_primary_account);
  
@@ -1238,7 +1221,7 @@
  
  #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
        // Sign out if force-sign-in policy is enabled and profile is not signed
-@@ -2115,14 +2113,13 @@ void ProfileManager::AddProfileToStorage
+@@ -2099,14 +2097,13 @@
  
    init_params.is_ephemeral = IsForceEphemeralProfilesEnabled(profile);
    init_params.is_signed_in_with_credential_provider =
@@ -1266,7 +1249,7 @@
  #include "components/webui/flags/pref_service_flags_storage.h"
 --- a/chrome/browser/profiles/profiles_state.cc
 +++ b/chrome/browser/profiles/profiles_state.cc
-@@ -55,7 +55,6 @@
+@@ -59,7 +59,6 @@
  
  #include "chrome/browser/profiles/gaia_info_update_service.h"
  #include "chrome/browser/profiles/gaia_info_update_service_factory.h"
@@ -1276,7 +1259,7 @@
  namespace profiles {
 --- a/chrome/browser/resources/settings/privacy_page/security/security_page.html.ts
 +++ b/chrome/browser/resources/settings/privacy_page/security/security_page.html.ts
-@@ -13,121 +13,6 @@ export function getHtml(this: SettingsSe
+@@ -13,121 +13,6 @@
  <settings-subpage page-title="$i18n{securityPageTitle}"
      learn-more-url="$i18n{safeBrowsingHelpCenterURL}"
      route-path="${this.routePath}">
@@ -1398,7 +1381,7 @@
    ${this.enableHttpsFirstModeNewSettings_ ? html`
      <div id="secureConnectionsSection">
        <h2 class="cr-title-text">$i18n{secureConnectionsSectionTitle}</h2>
-@@ -221,14 +106,6 @@ export function getHtml(this: SettingsSe
+@@ -225,14 +110,6 @@
        sub-label="$i18n{advancedProtectionProgramDesc}"
        @click="${this.onAdvancedProtectionProgramLinkClick_}" external>
    </cr-link-row>
@@ -1415,7 +1398,7 @@
  }
 --- a/chrome/browser/resources/settings/privacy_page/security/security_page.ts
 +++ b/chrome/browser/resources/settings/privacy_page/security/security_page.ts
-@@ -62,11 +62,6 @@ export enum HttpsFirstModeSetting {
+@@ -64,11 +64,6 @@
  
  export interface SettingsSecurityPageElement {
    $: {
@@ -1427,7 +1410,7 @@
    };
  }
  
-@@ -200,9 +195,7 @@ export class SettingsSecurityPageElement
+@@ -194,9 +189,7 @@
      super.connectedCallback();
  
      this.mirrorPrefs({
@@ -1437,7 +1420,7 @@
        'profile.password_manager_leak_detection':
            'passwordManagerLeakDetectionPref_',
      });
-@@ -212,20 +205,6 @@ export class SettingsSecurityPageElement
+@@ -206,20 +199,6 @@
      super.firstUpdated(changedProperties);
  
      PrefService.getInstance().whenInitialized().then(() => {
@@ -1458,7 +1441,7 @@
        // The HTTPS-First Mode generated pref should never be set to
        // ENABLED_BALANCED if the feature flag is not enabled.
        if (!loadTimeData.getBoolean('enableHttpsFirstModeNewSettings')) {
-@@ -236,10 +215,6 @@ export class SettingsSecurityPageElement
+@@ -230,10 +209,6 @@
        }
      });
  
@@ -1469,7 +1452,7 @@
      // Initialize the last focus time on page load.
      this.lastFocusTime_ = HatsBrowserProxyImpl.getInstance().now();
  
-@@ -271,10 +246,6 @@ export class SettingsSecurityPageElement
+@@ -265,10 +240,6 @@
          SafeBrowsingInteractions.SAFE_BROWSING_SHOWED);
      const queryParams = Router.getInstance().getQueryParameters();
      const section = queryParams.get('q');
@@ -1480,7 +1463,7 @@
  
      this.eventTracker_.add(window, 'focus', this.onFocus_.bind(this));
      this.eventTracker_.add(window, 'blur', this.onBlur_.bind(this));
-@@ -338,8 +309,6 @@ export class SettingsSecurityPageElement
+@@ -332,8 +303,6 @@
     * events
     */
    private updateCollapsedButtons_() {
@@ -1489,7 +1472,7 @@
    }
  
    private async updateJavascriptOptimizerEnabledByDefault_() {
-@@ -357,21 +326,6 @@ export class SettingsSecurityPageElement
+@@ -351,21 +320,6 @@
     * selection.
     */
    protected onSafeBrowsingRadioChange_() {
@@ -1511,7 +1494,7 @@
    }
  
    private interactedWithPage_(securityPageInteraction:
-@@ -380,7 +334,7 @@ export class SettingsSecurityPageElement
+@@ -374,7 +328,7 @@
    }
  
    protected getDisabledExtendedSafeBrowsing_(): boolean {
@@ -1520,7 +1503,7 @@
    }
  
    protected getSafeBrowsingStandardSubLabel_(): string {
-@@ -392,20 +346,6 @@ export class SettingsSecurityPageElement
+@@ -386,20 +340,6 @@
  
    protected getPasswordsLeakToggleSubLabel_(): string {
      let subLabel = this.i18n('passwordsLeakDetectionGeneralDescription');
@@ -1541,7 +1524,7 @@
      return subLabel;
    }
  
-@@ -496,17 +436,10 @@ export class SettingsSecurityPageElement
+@@ -490,17 +430,10 @@
      this.recordActionOnSafeBrowsingDialogClose_(confirmed);
      // Check if the dialog was confirmed before closing it.
      if (confirmed) {
@@ -1561,7 +1544,7 @@
    protected onEnhancedProtectionExpandClicked_() {
 --- a/chrome/browser/resources/settings/site_settings/site_settings_page.ts
 +++ b/chrome/browser/resources/settings/site_settings/site_settings_page.ts
-@@ -61,7 +61,7 @@ function getCategoryItemMap(): Map<Conte
+@@ -61,7 +61,7 @@
        enabledLabel: 'siteSettingsAdsAllowed',
        disabledLabel: 'siteSettingsAdsBlocked',
        shouldShow: () =>
@@ -1580,7 +1563,7 @@
  #include "components/safe_browsing/core/common/safebrowsing_switches.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -71,9 +70,7 @@ void AdvancedProtectionStatusManagerDesk
+@@ -71,9 +70,7 @@
    RecordStartupUma(is_under_advanced_protection_);
    NotifyObserversStatusChanged();
  
@@ -1591,7 +1574,7 @@
      if (is_under_advanced_protection_) {
        ScheduleNextRefresh();
      }
-@@ -95,16 +92,7 @@ AdvancedProtectionStatusManagerDesktop::
+@@ -95,16 +92,7 @@
      ~AdvancedProtectionStatusManagerDesktop() = default;
  
  bool AdvancedProtectionStatusManagerDesktop::IsUnderAdvancedProtection() const {
@@ -1608,7 +1591,7 @@
  }
  
  void AdvancedProtectionStatusManagerDesktop::
-@@ -260,10 +248,6 @@ void AdvancedProtectionStatusManagerDesk
+@@ -260,10 +248,6 @@
  }
  
  void AdvancedProtectionStatusManagerDesktop::UpdateLastRefreshTime() {
@@ -1631,9 +1614,9 @@
  #include "components/signin/public/identity_manager/identity_test_environment.h"
 --- a/chrome/browser/safe_browsing/android/services_delegate_android.h
 +++ b/chrome/browser/safe_browsing/android/services_delegate_android.h
-@@ -6,7 +6,6 @@
- #define CHROME_BROWSER_SAFE_BROWSING_ANDROID_SERVICES_DELEGATE_ANDROID_H_
+@@ -10,7 +10,6 @@
  
+ #include "base/unguessable_token.h"
  #include "chrome/browser/safe_browsing/services_delegate.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  
@@ -1731,7 +1714,7 @@
  #include "content/public/test/browser_task_environment.h"
 --- a/chrome/browser/safe_browsing/interstitials/safe_browsing_blocking_page_test.cc
 +++ b/chrome/browser/safe_browsing/interstitials/safe_browsing_blocking_page_test.cc
-@@ -103,7 +103,6 @@
+@@ -91,7 +91,6 @@
  #include "components/safe_browsing/core/browser/verdict_cache_manager.h"
  #include "components/safe_browsing/core/common/features.h"
  #include "components/safe_browsing/core/common/hashprefix_realtime/hash_realtime_utils.h"
@@ -1751,7 +1734,7 @@
  
 --- a/chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc
 +++ b/chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.cc
-@@ -77,7 +77,6 @@
+@@ -76,7 +76,6 @@
  #include "components/safe_browsing/core/browser/verdict_cache_manager.h"
  #include "components/safe_browsing/core/common/features.h"
  #include "components/safe_browsing/core/common/proto/csd.pb.h"
@@ -1759,7 +1742,7 @@
  #include "components/safe_browsing/core/common/safebrowsing_constants.h"
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/security_interstitials/core/unsafe_resource.h"
-@@ -1518,14 +1517,6 @@ bool ChromePasswordProtectionService::Ha
+@@ -1506,14 +1505,6 @@
  }
  
  void ChromePasswordProtectionService::OnWarningTriggerChanged() {
@@ -1774,7 +1757,7 @@
    // Clears captured enterprise password hashes or GSuite sync password hashes.
    password_manager::PasswordReuseManager* reuse_manager =
        GetPasswordReuseManager();
-@@ -1708,7 +1699,7 @@ TriggerManager* ChromePasswordProtection
+@@ -1696,7 +1687,7 @@
  }
  
  bool ChromePasswordProtectionService::IsSafeBrowsingEnabled() {
@@ -1783,12 +1766,12 @@
  }
  
  bool ChromePasswordProtectionService::IsExtendedReporting() {
-@@ -1728,54 +1719,7 @@ bool ChromePasswordProtectionService::Is
+@@ -1716,57 +1707,7 @@
  bool ChromePasswordProtectionService::IsPingingEnabled(
      LoginReputationClientRequest::TriggerType trigger_type,
      ReusedPasswordAccountType password_type) {
 -  if (!IsSafeBrowsingEnabled()) {
-     return false;
+-    return false;
 -  }
 -  bool extended_reporting_enabled = IsExtendedReporting();
 -  if (trigger_type == LoginReputationClientRequest::PASSWORD_REUSE_EVENT ||
@@ -1813,14 +1796,17 @@
 -      return extended_reporting_enabled;
 -    }
 -
--// Only saved password reuse, GAIA password reuse, and OTP field detection can
--// result in enforcement for Android users. Therefore, other types of password
--// reuse events should be gated by Safe Browsing extended reporting because
--// phishy verdicts won't be enforced making the pings telemetry-only.
+-// Only saved password reuse, GAIA password reuse, enterprise password reuse,
+-// and OTP field detection can result in enforcement for Android users.
+-// Therefore, other types of password reuse events should be gated by Safe
+-// Browsing extended reporting because phishy verdicts won't be enforced making
+-// the pings telemetry-only.
 -#if BUILDFLAG(IS_ANDROID)
 -    if (password_type.account_type() ==
 -            ReusedPasswordAccountType::SAVED_PASSWORD ||
 -        password_type.account_type() == ReusedPasswordAccountType::GMAIL ||
+-        password_type.account_type() ==
+-            ReusedPasswordAccountType::NON_GAIA_ENTERPRISE ||
 -        trigger_type ==
 -            LoginReputationClientRequest::ONE_TIME_PASSWORD_FIELD_DETECTED) {
 -      return true;
@@ -1835,10 +1821,11 @@
 -  // pages, don't send the ping when a SBER user is in Incognito to reduce data
 -  // sent to Google.
 -  return !IsIncognito() && extended_reporting_enabled;
++  return false;
  }
  
  RequestOutcome ChromePasswordProtectionService::GetPingNotSentReason(
-@@ -2021,23 +1965,6 @@ MaybeCreateCommitDeferringCondition(
+@@ -2012,23 +1953,6 @@
               : nullptr;
  }
  
@@ -1864,7 +1851,7 @@
    if (!profile_)
 --- a/chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.h
 +++ b/chrome/browser/safe_browsing/password_protection/chrome_password_protection_service.h
-@@ -229,13 +229,6 @@ class ChromePasswordProtectionService
+@@ -229,13 +229,6 @@
    bool UserClickedThroughSBInterstitial(
        PasswordProtectionRequest* request) override;
  
@@ -1902,7 +1889,7 @@
  #include "components/sync/service/sync_service.h"
 --- a/chrome/browser/safe_browsing/safe_browsing_service.cc
 +++ b/chrome/browser/safe_browsing/safe_browsing_service.cc
-@@ -244,7 +244,6 @@ SafeBrowsingServiceImpl::ProfileState::~
+@@ -244,7 +244,6 @@
  
  SafeBrowsingServiceImpl::SafeBrowsingServiceImpl()
      : services_delegate_(ServicesDelegate::Create(this)),
@@ -1910,7 +1897,7 @@
        shutdown_(false),
        enabled_(false),
        enabled_by_prefs_(false) {}
-@@ -383,9 +382,6 @@ TriggerManager* SafeBrowsingServiceImpl:
+@@ -386,9 +385,6 @@
  
  PasswordProtectionService*
  SafeBrowsingServiceImpl::GetPasswordProtectionService(Profile* profile) const {
@@ -1920,7 +1907,7 @@
    return nullptr;
  }
  
-@@ -468,9 +464,6 @@ void SafeBrowsingServiceImpl::OnProfileA
+@@ -471,9 +467,6 @@
    std::unique_ptr<PrefChangeRegistrar> registrar =
        std::make_unique<PrefChangeRegistrar>();
    registrar->Init(pref_service);
@@ -1930,7 +1917,7 @@
    // ClientSideDetectionService will need to be refresh the models
    // renderers have if extended-reporting changes.
    registrar->Add(prefs::kSafeBrowsingScoutReportingEnabled,
-@@ -515,14 +508,6 @@ void SafeBrowsingServiceImpl::OnProfileA
+@@ -518,14 +511,6 @@
    profile_state.user_population_prefs_registrar =
        std::move(user_population_registrar);
  
@@ -1945,7 +1932,7 @@
  
    // Record the current enhanced protection pref state and JS Optimizer setting
    // for regular profiles only
-@@ -666,22 +651,6 @@ void SafeBrowsingServiceImpl::RefreshSta
+@@ -669,22 +654,6 @@
  
    // Check if any profile requires the service to be active.
    enabled_by_prefs_ = false;
@@ -1978,7 +1965,7 @@
  #include "content/public/browser/browser_context.h"
  #include "content/public/browser/browser_thread.h"
  #include "services/network/public/cpp/shared_url_loader_factory.h"
-@@ -108,15 +107,6 @@ class SafeBrowsingServiceImpl : public S
+@@ -108,15 +107,6 @@
    // Called on the main thread to let us know that the io_thread is going away.
    void ShutDown();
  
@@ -1994,7 +1981,7 @@
    // Get current enabled status. Must be called on IO thread.
    bool enabled() const {
      CHECK_CURRENTLY_ON(content::BrowserThread::IO, base::NotFatalUntil::M162);
-@@ -382,10 +372,6 @@ class SafeBrowsingServiceImpl : public S
+@@ -378,10 +368,6 @@
  
    std::unique_ptr<ProxyConfigMonitor> proxy_config_monitor_;
  
@@ -2015,7 +2002,7 @@
  #include "content/public/browser/browser_task_traits.h"
  #include "content/public/browser/browser_thread.h"
  #include "content/public/browser/download_item_utils.h"
-@@ -137,11 +136,9 @@ bool AndroidTelemetryService::CanSendPin
+@@ -137,11 +136,9 @@
      return false;
    }
  
@@ -2032,7 +2019,7 @@
      RecordApkDownloadTelemetryOutcome(
 --- a/chrome/browser/safe_browsing/telemetry/android/android_telemetry_service_unittest.cc
 +++ b/chrome/browser/safe_browsing/telemetry/android/android_telemetry_service_unittest.cc
-@@ -21,7 +21,6 @@
+@@ -20,7 +20,6 @@
  #include "components/safe_browsing/android/safe_browsing_api_handler_bridge.h"
  #include "components/safe_browsing/android/safe_browsing_api_handler_util.h"
  #include "components/safe_browsing/core/common/features.h"
@@ -2042,17 +2029,17 @@
  #include "content/public/browser/download_item_utils.h"
 --- a/chrome/browser/safe_browsing/url_checker_delegate_impl.cc
 +++ b/chrome/browser/safe_browsing/url_checker_delegate_impl.cc
-@@ -23,7 +23,6 @@
+@@ -19,7 +19,6 @@
+ #include "components/safe_browsing/content/browser/triggers/suspicious_site_trigger.h"
  #include "components/safe_browsing/core/browser/db/database_manager.h"
  #include "components/safe_browsing/core/browser/db/sb_protocol_manager_util.h"
- #include "components/safe_browsing/core/common/features.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  #include "content/public/browser/browser_task_traits.h"
  #include "content/public/browser/browser_thread.h"
  #include "content/public/browser/navigation_entry.h"
 --- a/chrome/browser/signin/account_consistency_mode_manager.cc
 +++ b/chrome/browser/signin/account_consistency_mode_manager.cc
-@@ -24,7 +24,6 @@
+@@ -28,7 +28,6 @@
  #include "components/pref_registry/pref_registry_syncable.h"
  #include "components/prefs/pref_service.h"
  #include "components/signin/public/base/signin_buildflags.h"
@@ -2060,7 +2047,88 @@
  #include "google_apis/google_api_keys.h"
  
  #if BUILDFLAG(IS_CHROMEOS)
-@@ -96,13 +95,9 @@ signin::AccountConsistencyMethod Compute
+@@ -83,80 +82,6 @@
+   return false;
+ }
+ 
+-// Propagates settings changes from the previous launch to the signin-allowed
+-// pref. `kSigninAllowedOnNextStartup` may be controlled by a policy that lives
+-// only in memory (`MANAGED_STORE`) and is not yet loaded on startup if policy
+-// loading races with profile initialization (e.g. on Windows). If
+-// `kSigninAllowedOnNextStartup` is currently user-modifiable (i.e. not
+-// overridden by a managed or supervised store) and a cached value from the
+-// previous session exists, uses the cached value.
+-AccountConsistencyModeManager::SigninAllowedOnStartupState
+-ComputeSigninAllowedOnStartupState(PrefService* prefs,
+-                                   const base::FilePath& profile_path) {
+-  ProfileAttributesEntry* entry =
+-      g_browser_process->profile_manager()
+-          ? g_browser_process->profile_manager()
+-                ->GetProfileAttributesStorage()
+-                .GetProfileAttributesWithPath(profile_path)
+-          : nullptr;
+-  if (!AccountConsistencyModeManager::IsDiceSignInAllowed(entry) ||
+-      base::CommandLine::ForCurrentProcess()->HasSwitch(
+-          ::switches::kExperimentalAiStableChannel)) {
+-    return AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kDisallowedByCommandLineOrProfile;
+-  }
+-
+-  const PrefService::Preference* next_startup_pref =
+-      prefs->FindPreference(prefs::kSigninAllowedOnNextStartup);
+-  const bool pref_value = next_startup_pref->GetValue()->GetBool();
+-  if (!next_startup_pref->IsUserModifiable()) {
+-    return pref_value ? AccountConsistencyModeManager::
+-                            SigninAllowedOnStartupState::kAllowedByPolicy
+-                      : AccountConsistencyModeManager::
+-                            SigninAllowedOnStartupState::kDisallowedByPolicy;
+-  }
+-
+-  if (prefs->HasPrefPath(prefs::kSigninAllowedOnNextStartupCache)) {
+-    const bool cached_value =
+-        prefs->GetBoolean(prefs::kSigninAllowedOnNextStartupCache);
+-    if (cached_value != pref_value) {
+-      return cached_value ? AccountConsistencyModeManager::
+-                                SigninAllowedOnStartupState::kAllowedByCache
+-                          : AccountConsistencyModeManager::
+-                                SigninAllowedOnStartupState::kDisallowedByCache;
+-    }
+-  }
+-
+-  return pref_value ? AccountConsistencyModeManager::
+-                          SigninAllowedOnStartupState::kAllowedByPref
+-                    : AccountConsistencyModeManager::
+-                          SigninAllowedOnStartupState::kDisallowedByPref;
+-}
+-
+-bool IsSigninAllowedForStartupState(
+-    AccountConsistencyModeManager::SigninAllowedOnStartupState state) {
+-  switch (state) {
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kAllowedByPref:
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kAllowedByPolicy:
+-      return true;
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kAllowedByCache:
+-      return base::FeatureList::IsEnabled(kCacheSigninAllowedOnNextStartup);
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kDisallowedByPref:
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kDisallowedByPolicy:
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kDisallowedByCommandLineOrProfile:
+-      return false;
+-    case AccountConsistencyModeManager::SigninAllowedOnStartupState::
+-        kDisallowedByCache:
+-      return !base::FeatureList::IsEnabled(kCacheSigninAllowedOnNextStartup);
+-  }
+-  NOTREACHED();
+-}
+ #endif
+ 
+ // Computes the account consistency method for the current profile. The account
+@@ -175,13 +100,9 @@
  #if BUILDFLAG(ENABLE_MIRROR)
    return AccountConsistencyMethod::kMirror;
  #elif BUILDFLAG(ENABLE_DICE_SUPPORT)
@@ -2074,43 +2142,56 @@
  #else
    NOTREACHED();
  #endif
-@@ -114,28 +109,6 @@ AccountConsistencyModeManager::AccountCo
+@@ -198,30 +119,6 @@
      : profile_(profile) {
    CHECK(profile_, base::NotFatalUntil::M162);
    CHECK(ShouldBuildServiceForProfile(profile), base::NotFatalUntil::M162);
 -#if BUILDFLAG(ENABLE_DICE_SUPPORT)
--  auto* entry = g_browser_process->profile_manager()
--                    ? g_browser_process->profile_manager()
--                          ->GetProfileAttributesStorage()
--                          .GetProfileAttributesWithPath(profile_->GetPath())
--                    : nullptr;
 -  PrefService* prefs = profile_->GetPrefs();
--  // Propagate settings changes from the previous launch to the signin-allowed
--  // pref.
--  bool signin_allowed = IsDiceSignInAllowed(entry) &&
--                        prefs->GetBoolean(prefs::kSigninAllowedOnNextStartup);
--
--  // Disable sign-in if experimental-ai is enabled, regardless of channel.
--  auto* command_line = base::CommandLine::ForCurrentProcess();
--  if (command_line->HasSwitch(::switches::kExperimentalAiStableChannel)) {
--    signin_allowed = false;
--  }
--
+-  const SigninAllowedOnStartupState startup_state =
+-      ComputeSigninAllowedOnStartupState(prefs, profile_->GetPath());
+-  const bool signin_allowed = IsSigninAllowedForStartupState(startup_state);
 -  prefs->SetBoolean(prefs::kSigninAllowed, signin_allowed);
 -
--  UMA_HISTOGRAM_BOOLEAN("Signin.SigninAllowed", signin_allowed);
+-  // Seed or reset the cache to the current value of
+-  // `kSigninAllowedOnNextStartup`. If a policy was removed while Chrome was
+-  // closed, no pref change notification will fire during this session, so
+-  // resetting here ensures the previous session's cached policy value is only
+-  // used for one startup unless re-confirmed when policies finish loading.
+-  UpdateSigninAllowedOnNextStartupCache();
+-  pref_change_registrar_.Init(prefs);
+-  pref_change_registrar_.Add(
+-      prefs::kSigninAllowedOnNextStartup,
+-      base::BindRepeating(
+-          &AccountConsistencyModeManager::UpdateSigninAllowedOnNextStartupCache,
+-          base::Unretained(this)));
+-
+-  base::UmaHistogramBoolean("Signin.SigninAllowed", signin_allowed);
+-  base::UmaHistogramEnumeration("Signin.SigninAllowedOnStartupState",
+-                                startup_state);
 -#endif
  
    account_consistency_ = ComputeAccountConsistencyMethod(profile_);
    CHECK_EQ(account_consistency_, ComputeAccountConsistencyMethod(profile_),
-@@ -148,7 +121,6 @@ AccountConsistencyModeManager::~AccountC
+@@ -240,8 +137,6 @@
  // static
  void AccountConsistencyModeManager::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
 -  registry->RegisterBooleanPref(prefs::kSigninAllowedOnNextStartup, true);
+-  registry->RegisterBooleanPref(prefs::kSigninAllowedOnNextStartupCache, true);
  }
  
  // static
+@@ -276,9 +171,6 @@
+ }
+ 
+ void AccountConsistencyModeManager::UpdateSigninAllowedOnNextStartupCache() {
+-  PrefService* prefs = profile_->GetPrefs();
+-  prefs->SetBoolean(prefs::kSigninAllowedOnNextStartupCache,
+-                    prefs->GetBoolean(prefs::kSigninAllowedOnNextStartup));
+ }
+ #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
+ 
 --- a/chrome/browser/signin/account_consistency_mode_manager_unittest.cc
 +++ b/chrome/browser/signin/account_consistency_mode_manager_unittest.cc
 @@ -22,7 +22,6 @@
@@ -2123,7 +2204,7 @@
  #include "testing/gtest/include/gtest/gtest.h"
 --- a/chrome/browser/signin/account_preview_data_service_factory.cc
 +++ b/chrome/browser/signin/account_preview_data_service_factory.cc
-@@ -51,30 +51,7 @@ AccountPreviewDataServiceFactory::GetIns
+@@ -51,30 +51,7 @@
  std::unique_ptr<KeyedService>
  AccountPreviewDataServiceFactory::BuildServiceInstanceForBrowserContext(
      content::BrowserContext* context) const {
@@ -2164,7 +2245,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/accounts_mutator.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -218,25 +217,11 @@ void AccountsPolicyManager::Initialize()
+@@ -229,25 +228,11 @@
    EnsurePrimaryAccountAllowedForProfile(
        profile_, signin_metrics::ProfileSignout::kSigninNotAllowedOnProfileInit);
  
@@ -2190,15 +2271,15 @@
    if (identity_manager->AreRefreshTokensLoaded()) {
      OnRefreshTokensLoaded();
    }
-@@ -245,7 +230,6 @@ void AccountsPolicyManager::Initialize()
- void AccountsPolicyManager::Shutdown() {
+@@ -259,7 +244,6 @@
+   identity_manager_observation_.Reset();
    profile_pref_change_registrar_.RemoveAll();
    local_state_pref_registrar_.RemoveAll();
 -  signin_allowed_.Destroy();
  }
  
  void AccountsPolicyManager::OnGoogleServicesUsernamePatternChanged() {
-@@ -350,9 +334,7 @@ void AccountsPolicyManager::EnsurePrimar
+@@ -364,9 +348,7 @@
            << ", ProfileSignoutSource="
            << static_cast<int>(clear_primary_account_source)
            << ", signin.allowed preference="
@@ -2210,7 +2291,7 @@
      }
 --- a/chrome/browser/signin/accounts_policy_manager.h
 +++ b/chrome/browser/signin/accounts_policy_manager.h
-@@ -76,9 +76,6 @@ class AccountsPolicyManager : public Key
+@@ -76,9 +76,6 @@
  
    raw_ptr<Profile> profile_;
  
@@ -2230,7 +2311,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "content/public/browser/network_service_instance.h"
  
-@@ -111,7 +110,4 @@ BoundSessionCookieRefreshServiceFactory:
+@@ -111,7 +110,4 @@
  void BoundSessionCookieRefreshServiceFactory::RegisterProfilePrefs(
      user_prefs::PrefRegistrySyncable* registry) {
    BoundSessionParamsStorage::RegisterProfilePrefs(registry);
@@ -2248,7 +2329,7 @@
  #include "components/user_manager/known_user.h"
  #include "components/user_manager/user_manager.h"
  #endif  // BUILDFLAG(IS_CHROMEOS)
-@@ -58,21 +57,11 @@ void MigrateSigninScopedDeviceId(Profile
+@@ -58,21 +57,11 @@
    user_manager::KnownUser known_user(g_browser_process->local_state());
    const AccountId account_id = user->GetAccountId();
    if (known_user.GetDeviceId(account_id).empty()) {
@@ -2272,7 +2353,7 @@
  #endif  // BUILDFLAG(IS_CHROMEOS)
 --- a/chrome/browser/signin/chrome_signin_client.cc
 +++ b/chrome/browser/signin/chrome_signin_client.cc
-@@ -53,7 +53,6 @@
+@@ -51,7 +51,6 @@
  #include "components/signin/public/base/signin_buildflags.h"
  #include "components/signin/public/base/signin_client.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -2280,7 +2361,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/identity_manager/access_token_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -285,12 +284,6 @@ class ChromeOAuthConsumerRegistry : publ
+@@ -288,12 +287,6 @@
  };
  
  void ClearPrefsForOtrProfile(PrefService* prefs) {
@@ -2295,7 +2376,7 @@
  }  // namespace
 --- a/chrome/browser/signin/chromeos_mirror_account_consistency_browsertest.cc
 +++ b/chrome/browser/signin/chromeos_mirror_account_consistency_browsertest.cc
-@@ -19,7 +19,6 @@
+@@ -20,7 +20,6 @@
  #include "components/policy/core/common/policy_pref_names.h"
  #include "components/prefs/pref_service.h"
  #include "components/signin/core/browser/signin_header_helper.h"
@@ -2315,7 +2396,7 @@
  #include "components/signin/public/identity_manager/account_capabilities_test_mutator.h"
 --- a/chrome/browser/signin/dice_web_signin_interceptor.cc
 +++ b/chrome/browser/signin/dice_web_signin_interceptor.cc
-@@ -86,7 +86,6 @@
+@@ -85,7 +85,6 @@
  #include "components/search_engines/template_url_service.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -2323,7 +2404,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_capabilities.h"
-@@ -586,12 +585,6 @@ void DiceWebSigninInterceptor::RegisterP
+@@ -583,12 +582,6 @@
                                 std::string());
    registry->RegisterBooleanPref(
        prefs::kManagedAccountsSigninRestrictionScopeMachine, false);
@@ -2336,7 +2417,7 @@
  }
  
  std::optional<SigninInterceptionHeuristicOutcome>
-@@ -2113,17 +2106,6 @@ void DiceWebSigninInterceptor::
+@@ -2122,17 +2115,6 @@
            g_browser_process->browser_policy_connector(),
            g_browser_process->system_network_context_manager()
                ->GetSharedURLLoaderFactory());
@@ -2356,18 +2437,18 @@
  void DiceWebSigninInterceptor::
 --- a/chrome/browser/signin/header_modification_delegate_impl.cc
 +++ b/chrome/browser/signin/header_modification_delegate_impl.cc
-@@ -19,7 +19,6 @@
- #include "chrome/browser/sync/sync_service_factory.h"
+@@ -18,7 +18,6 @@
+ #include "chrome/browser/signin/signin_util.h"
  #include "components/policy/core/common/policy_pref_names.h"
  #include "components/prefs/pref_service.h"
 -#include "components/signin/public/base/signin_pref_names.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -248,8 +247,7 @@ void HeaderModificationDelegateImpl::Pro
+@@ -237,8 +236,7 @@
  #endif
-       is_sync_feature_enabled,
  #if BUILDFLAG(ENABLE_DICE_SUPPORT)
+       is_sync_feature_enabled,
 -      profile_->GetPrefs()->GetString(
 -          prefs::kGoogleServicesSigninScopedDeviceId),
 +      std::string(),
@@ -2393,8 +2474,8 @@
 -#include "components/signin/public/base/signin_pref_names.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
- #include "components/sync/base/features.h"
-@@ -279,12 +278,6 @@ void RegisterProfilePrefs(
+ #include "content/public/browser/browser_context.h"
+@@ -262,12 +261,6 @@
    registry->RegisterIntegerPref(prefs::kDiceSigninUserMenuPromoCount, 0);
    registry->RegisterIntegerPref(
        prefs::kAutofillSignInPromoDismissCountPerProfile, 0);
@@ -2417,7 +2498,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/primary_account_mutator.h"
-@@ -312,21 +311,7 @@ bool IsAllowedByPromoFrequency(Profile&
+@@ -312,21 +311,7 @@
  }
  
  bool WasPreviouslySyncingWithPrimaryAccount(Profile* profile) {
@@ -2439,7 +2520,7 @@
  }
  
  ProfileMenuAvatarButtonPromoInfo
-@@ -435,6 +420,7 @@ syncer::DataType GetDataTypeFromSignInPr
+@@ -435,6 +420,7 @@
    }
  }
  
@@ -2447,7 +2528,7 @@
  bool PromoTypeHasSyncableData(SignInPromoType type) {
    switch (type) {
      case SignInPromoType::kPassword:
-@@ -455,43 +441,19 @@ bool PromoTypeHasSyncableData(SignInProm
+@@ -455,43 +441,19 @@
  }
  
  int GetAddressPromoShownCount(Profile& profile, const GaiaId& gaia_id) {
@@ -2495,7 +2576,7 @@
  }
  
  int GetContextualPromoDismissCountPerSignedOutProfile(Profile& profile,
-@@ -531,6 +493,7 @@ int GetContextualPromoDismissCountPerAcc
+@@ -531,6 +493,7 @@
    }
  }
  
@@ -2503,7 +2584,7 @@
  bool ShouldShowPromoBasedOnImpressionOrDismissalCount(Profile& profile,
                                                        SignInPromoType type) {
    // Footer sign in promos are always shown.
-@@ -601,6 +564,7 @@ bool IsDataTypeManagedByPolicy(const syn
+@@ -601,6 +564,7 @@
  
  // Common eligibility checks for signin promos relating to the syncing of an
  // underlying syncable data type.
@@ -2511,7 +2592,7 @@
  bool CanShowPromoForSyncableDataType(SignInPromoType type, Profile& profile) {
    syncer::SyncPrefs prefs(profile.GetPrefs());
    // Don't show if sync is not allowed to start or is running in local mode.
-@@ -632,53 +596,7 @@ bool CanShowPromoForSyncableDataType(Sig
+@@ -632,53 +596,7 @@
  // Needs additional checks depending on the type of the promo.
  // `profile` is the profile of the tab the promo would be shown on.
  bool ShouldShowSignInPromoCommon(Profile& profile, SignInPromoType type) {
@@ -2565,7 +2646,7 @@
  }
  
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
-@@ -688,32 +606,7 @@ bool ShouldShowSignInPromoCommon(Profile
+@@ -688,32 +606,7 @@
  #if BUILDFLAG(ENABLE_EXTENSIONS)
  bool ShouldShowExtensionSignInPromo(Profile& profile,
                                      const extensions::Extension& extension) {
@@ -2598,7 +2679,7 @@
  }
  #endif  // BUILDFLAG(ENABLE_EXTENSIONS)
  
-@@ -752,30 +645,7 @@ bool ShouldShowSearchAIModeSignInPromo(P
+@@ -752,30 +645,7 @@
  }
  
  bool ShouldShowBookmarkSignInPromo(Profile& profile) {
@@ -2629,7 +2710,7 @@
  }
  
  bool ShouldShowComposeboxDriveContextMenuOptionSignInPromo(Profile& profile) {
-@@ -854,76 +724,6 @@ SignInPromoType GetSignInPromoTypeFromAc
+@@ -854,76 +724,6 @@
  #if BUILDFLAG(ENABLE_DICE_SUPPORT)
  void RecordSignInPromoShown(signin_metrics::AccessPoint access_point,
                              Profile* profile) {
@@ -2708,7 +2789,7 @@
  void RecordAvatarButtonPromoAcceptedAtPromoShownCount(
 --- a/chrome/browser/signin/signin_ui_util.cc
 +++ b/chrome/browser/signin/signin_ui_util.cc
-@@ -45,7 +45,6 @@
+@@ -48,7 +48,6 @@
  #include "components/signin/core/browser/account_preview_data_service.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -2725,8 +2806,8 @@
 -#include "components/signin/public/base/signin_pref_names.h"
  #include "components/signin/public/identity_manager/account_managed_status_finder.h"
  #include "components/signin/public/identity_manager/accounts_mutator.h"
- #include "components/sync/base/user_selectable_type.h"
-@@ -179,16 +178,7 @@ bool ProfileSeparationAllowsKeepingUnman
+ #include "google_apis/gaia/gaia_auth_util.h"
+@@ -194,16 +193,7 @@
  
  bool IsAccountExemptedFromEnterpriseProfileSeparation(Profile* profile,
                                                        std::string_view email) {
@@ -2753,7 +2834,7 @@
  #include "components/signin/public/identity_manager/accounts_mutator.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/primary_account_mutator.h"
-@@ -155,9 +154,6 @@ void ImportCredentialsFromProvider(Profi
+@@ -155,9 +154,6 @@
            profile, base::BindOnce(&ShowHistorySyncPromo, account_id, profile));
      }
    }
@@ -2763,7 +2844,7 @@
  }
  
  // Extracts the |cred_provider_gaia_id| and |cred_provider_email| for the user
-@@ -331,20 +327,7 @@ bool ReauthWithCredentialProviderIfPossi
+@@ -331,20 +327,7 @@
    //  - The profile is marked as having been signed in with a system credential.
    //  - The profile is already signed in.
    //  - The profile is in an auth error state.
@@ -2814,7 +2895,7 @@
  #include "content/public/browser/network_service_instance.h"
  #include "content/public/browser/storage_partition.h"
  #include "google_apis/google_api_keys.h"
-@@ -218,22 +217,6 @@ SCTReportingService::SCTReportingService
+@@ -218,22 +217,6 @@
  SCTReportingService::~SCTReportingService() = default;
  
  network::mojom::SCTAuditingMode SCTReportingService::GetReportingMode() {
@@ -2839,7 +2920,7 @@
  
 --- a/chrome/browser/ssl/ssl_browsertest.cc
 +++ b/chrome/browser/ssl/ssl_browsertest.cc
-@@ -99,7 +99,6 @@
+@@ -103,7 +103,6 @@
  #include "components/prefs/testing_pref_service.h"
  #include "components/safe_browsing/buildflags.h"
  #include "components/safe_browsing/core/common/features.h"
@@ -2859,7 +2940,7 @@
  #include "components/security_interstitials/content/stateful_ssl_host_state_delegate.h"
 --- a/chrome/browser/sync/sync_service_factory.cc
 +++ b/chrome/browser/sync/sync_service_factory.cc
-@@ -314,8 +314,6 @@ syncer::DataTypeController::TypeVector C
+@@ -309,8 +309,6 @@
  
    builder.SetDataTypeStoreService(
        DataTypeStoreServiceFactory::GetForProfile(profile));
@@ -2868,7 +2949,7 @@
  
  #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
    builder.SetExtensionSyncService(ExtensionSyncService::Get(profile));
-@@ -380,6 +378,7 @@ syncer::DataTypeController::TypeVector C
+@@ -375,6 +373,7 @@
    return builder.Build(sync_service);
  }
  
@@ -2876,7 +2957,7 @@
  syncer::DataTypeController::TypeVector CreateControllers(
      Profile* profile,
      syncer::SyncService* sync_service) {
-@@ -389,6 +388,7 @@ syncer::DataTypeController::TypeVector C
+@@ -384,6 +383,7 @@
    return controllers;
  }
  
@@ -2884,7 +2965,7 @@
  std::unique_ptr<syncer::SyncClient> BuildSyncClient(Profile* profile) {
    CHECK(profile);
  
-@@ -408,114 +408,7 @@ std::unique_ptr<KeyedService> BuildSyncS
+@@ -403,114 +403,7 @@
      std::optional<syncer::CreateHttpPostProviderFactory>
          create_http_post_provider_factory_for_test,
      content::BrowserContext* context) {
@@ -2999,17 +3080,17 @@
  }
  
  }  // namespace
-@@ -584,7 +477,6 @@ SyncServiceFactory::SyncServiceFactory()
+@@ -579,7 +472,6 @@
    DependsOn(PasswordSenderServiceFactory::GetInstance());
    DependsOn(ProfilePasswordStoreFactory::GetInstance());
  
 -  DependsOn(SecurityEventRecorderFactory::GetInstance());
    DependsOn(SendTabToSelfSyncServiceFactory::GetInstance());
    DependsOn(SharingMessageBridgeFactory::GetInstance());
- #if !BUILDFLAG(IS_ANDROID)
+   DependsOn(skills::SkillsServiceFactory::GetInstance());
 --- a/chrome/browser/ui/autofill/payments/save_card_bubble_controller_impl.cc
 +++ b/chrome/browser/ui/autofill/payments/save_card_bubble_controller_impl.cc
-@@ -46,7 +46,6 @@
+@@ -47,7 +47,6 @@
  #include "components/autofill/core/common/autofill_constants.h"
  #include "components/autofill/core/common/autofill_payments_features.h"
  #include "components/signin/public/base/signin_buildflags.h"
@@ -3017,19 +3098,9 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/strings/grit/components_strings.h"
  #include "components/sync/service/sync_service.h"
---- a/chrome/browser/ui/browser_command_controller.cc
-+++ b/chrome/browser/ui/browser_command_controller.cc
-@@ -129,7 +129,6 @@
- #include "components/sessions/core/tab_restore_service.h"
- #include "components/signin/public/base/signin_buildflags.h"
- #include "components/signin/public/base/signin_metrics.h"
--#include "components/signin/public/base/signin_pref_names.h"
- #include "components/signin/public/identity_manager/identity_manager.h"
- #include "components/skills/features.h"
- #include "components/subscription_eligibility/ai_subscription_tier_names.h"
 --- a/chrome/browser/ui/chrome_pages.cc
 +++ b/chrome/browser/ui/chrome_pages.cc
-@@ -88,7 +88,6 @@
+@@ -92,7 +92,6 @@
  #include "base/metrics/histogram_functions.h"
  #include "chrome/browser/signin/identity_manager_factory.h"
  #include "chrome/browser/web_applications/web_app_utils.h"
@@ -3058,7 +3129,7 @@
  #include "components/unified_consent/pref_names.h"
  #include "components/version_info/channel.h"
  
-@@ -78,9 +76,6 @@ bool HasNonDefaultPrivacySetting(Profile
+@@ -78,9 +76,6 @@
    auto* prefs = profile->GetPrefs();
  
    std::vector<std::string> prefs_to_check = {
@@ -3068,7 +3139,7 @@
        prefs::kEnableDoNotTrack,
        password_manager::prefs::kPasswordLeakDetectionEnabled,
        prefs::kCookieControlsMode,
-@@ -98,13 +93,9 @@ bool HasNonDefaultPrivacySetting(Profile
+@@ -98,13 +93,9 @@
    // Users consenting to sync automatically enable UKM collection
    auto* ukm_pref = prefs->FindPreference(
        unified_consent::prefs::kUrlKeyedAnonymizedDataCollectionEnabled);
@@ -3083,7 +3154,7 @@
  
    // Check the default value for each user facing content setting. Note that
    // this will not include content setting exceptions set via permission
-@@ -157,6 +148,7 @@ std::map<std::string, bool> GetPrivacySe
+@@ -157,6 +148,7 @@
  
  // Returns true if the threat_type is not in the phishing, malware, unwanted
  // software, or billing threat categories.
@@ -3091,7 +3162,7 @@
  bool IsOtherSBInterstitialCategory(safe_browsing::SBThreatType threat_type) {
    switch (threat_type) {
      case safe_browsing::SBThreatType::SB_THREAT_TYPE_URL_PHISHING:
-@@ -177,8 +169,6 @@ std::map<std::string, bool> BuildProduct
+@@ -177,8 +169,6 @@
      PasswordProtectionUIType ui_type,
      PasswordProtectionUIAction action) {
    std::map<std::string, bool> product_specific_data;
@@ -3100,7 +3171,7 @@
    product_specific_data["Is page info UI"] = false;
    product_specific_data["Is modal dialog UI"] = false;
    product_specific_data["Is interstitial UI"] = false;
-@@ -443,31 +433,12 @@ void TrustSafetySentimentService::Finish
+@@ -443,31 +433,12 @@
  void TrustSafetySentimentService::InteractedWithSafeBrowsingInterstitial(
      bool did_proceed,
      safe_browsing::SBThreatType threat_type) {
@@ -3134,7 +3205,7 @@
    product_specific_data["Is download prompt UI"] = false;
 --- a/chrome/browser/ui/profiles/profile_picker.cc
 +++ b/chrome/browser/ui/profiles/profile_picker.cc
-@@ -25,7 +25,6 @@
+@@ -24,7 +24,6 @@
  #include "chrome/common/pref_names.h"
  #include "components/prefs/pref_service.h"
  #include "components/signin/public/base/consent_level.h"
@@ -3142,7 +3213,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  
  namespace {
-@@ -47,26 +46,6 @@ ProfilePicker::AvailabilityOnStartup Get
+@@ -46,26 +45,6 @@
    }
  }
  
@@ -3169,7 +3240,7 @@
  
  }  // namespace
  
-@@ -238,28 +217,7 @@ StartupProfileMode ProfilePicker::GetSta
+@@ -229,28 +208,7 @@
  // static
  std::optional<ProfilePicker::FirstRunFinishReason>
  ProfilePicker::ComputeFirstRunSkipReason(Profile& profile) {
@@ -3209,7 +3280,7 @@
  
  #if BUILDFLAG(IS_ANDROID)
  #include "chrome/browser/ui/safety_hub/password_status_check_result_android.h"
-@@ -122,14 +121,6 @@ SafetyHubMenuNotificationService::Safety
+@@ -122,14 +121,6 @@
        stored_notifications);
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -3234,7 +3305,7 @@
  #include "ui/base/l10n/l10n_util.h"
  
  #if !BUILDFLAG(IS_ANDROID)
-@@ -54,18 +53,6 @@ SafetyHubSafeBrowsingResult::GetResult(c
+@@ -54,18 +53,6 @@
  // static
  SafeBrowsingState SafetyHubSafeBrowsingResult::GetState(
      const PrefService* pref_service) {
@@ -3263,7 +3334,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/primary_account_mutator.h"
  
-@@ -32,36 +31,12 @@ constexpr char kForcedSigninBrowserInsta
+@@ -32,33 +31,11 @@
      "Signin.ForcedDiceMigration.BrowserInstanceAvailableAfterTimer";
  
  bool IsUserEligibleForDiceMigration(Profile* profile) {
@@ -3271,17 +3342,18 @@
 -      IdentityManagerFactory::GetForProfile(profile);
 -  if (!identity_manager->HasPrimaryAccount(signin::ConsentLevel::kSignin) ||
 -      identity_manager->HasPrimaryAccount(signin::ConsentLevel::kSync)) {
-     // The user is not signed in or has sync enabled.
-     return false;
+-    // The user is not signed in or has sync enabled.
+-    return false;
 -  }
 -
 -  // The user is implicitly signed in.
 -  return !profile->GetPrefs()->GetBoolean(prefs::kExplicitBrowserSignin);
++  return false;
  }
  
  bool MaybeMigrateUser(Profile* profile) {
 -  if (!IsUserEligibleForDiceMigration(profile)) {
-     return false;
+-    return false;
 -  }
 -  PrefService* prefs = profile->GetPrefs();
 -  CHECK(prefs);
@@ -3289,20 +3361,18 @@
 -  // TODO(crbug.com/399838468): Consider calling
 -  // `PrimaryAccountManager::SetExplicitBrowserSigninPrefs` upon explicit signin
 -  // pref change.
--  prefs->SetBoolean(prefs::kPrefsThemesSearchEnginesAccountStorageEnabled,
--                    true);
--
 -  prefs->SetBoolean(prefs::kExplicitBrowserSignin, true);
 -
 -  // Mark the migration pref as successful.
 -  prefs->SetBoolean(kDiceMigrationMigrated, true);
 -  return true;
++  return false;
  }
  
  bool MaybeShowToast(BrowserWindowInterface* browser) {
 --- a/chrome/browser/ui/signin/signin_view_controller.cc
 +++ b/chrome/browser/ui/signin/signin_view_controller.cc
-@@ -38,7 +38,6 @@
+@@ -42,7 +42,6 @@
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_buildflags.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -3310,7 +3380,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -401,21 +400,11 @@ void SigninViewController::SignoutOrReau
+@@ -622,21 +621,11 @@
      signin_metrics::ProfileSignout profile_signout_source,
      signin_metrics::SourceForRefreshTokenOperation token_signout_source) {
    CHECK(profile_->IsRegularProfile());
@@ -3334,7 +3404,7 @@
        .Run(absl::flat_hash_map<syncer::DataType, size_t>());
 --- a/chrome/browser/ui/toolbar/app_menu_model.cc
 +++ b/chrome/browser/ui/toolbar/app_menu_model.cc
-@@ -134,7 +134,6 @@
+@@ -137,7 +137,6 @@
  #include "components/saved_tab_groups/public/features.h"
  #include "components/send_tab_to_self/features.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -3342,7 +3412,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/skills/features.h"
-@@ -279,6 +278,7 @@ const gfx::VectorIcon& GetSendTabToSelfI
+@@ -286,6 +285,7 @@
  }
  
  #if !BUILDFLAG(IS_CHROMEOS)
@@ -3350,14 +3420,14 @@
  std::u16string GetSyncSectionTitle(Profile* profile,
                                     signin::IdentityManager* identity_manager) {
    const AccountInfo account = GetAccountInfoFromProfile(profile);
-@@ -308,127 +308,7 @@ struct SigninSectionInfo {
+@@ -316,131 +316,6 @@
  
  SigninSectionInfo ComputeSigninSectionInfo(Profile* profile) {
    SigninSectionInfo info;
 -  if (!CanOfferSignin(profile, GaiaId(), /*email=*/std::string(),
 -                      /*allow_account_from_other_profile=*/true)
 -           .IsOk()) {
-     return info;
+-    return info;
 -  }
 -
 -  if (!SyncServiceFactory::IsSyncAllowed(profile)) {
@@ -3443,9 +3513,14 @@
 -          // error UI in the menu.
 -          return info;
 -        case syncer::SyncService::UserActionableError::kPasskeysLocked:
--          // TODO(crbug.com/470338958): Show passkey unlock error UI in the app
--          // menu.
--          return info;
+-          info.command_id = IDC_SHOW_PASSKEY_UNLOCK;
+-          info.button_text = webauthn::GetPasskeyErrorProfileMenuButtonLabel();
+-          info.has_actionable_error = true;
+-          info.icon =
+-              &(features::IsRoundedIconsEnabled()
+-                    ? vector_icons::kAccountCircleOffIcon
+-                    : vector_icons::kAccountCircleOffChromeRefreshOldIcon);
+-          break;
 -      }
 -      CHECK_NE(info.command_id, 0);
 -      return info;
@@ -3474,36 +3549,43 @@
 -                  PROMO_ACTION_NEW_ACCOUNT_NO_EXISTING_ACCOUNT
 -            : signin_metrics::PromoAction::PROMO_ACTION_WITH_DEFAULT;
 -  }
--  return info;
+   return info;
  }
  
- class ProfileSubMenuModel : public ui::SimpleMenuModel,
-@@ -669,22 +549,7 @@ int ProfileSubMenuModel::GetAndIncrement
+@@ -682,29 +557,7 @@
  }
  
  bool ProfileSubMenuModel::BuildSigninSection(const SigninSectionInfo& info) {
 -  if (!info.should_build_signin_section) {
-     return false;
+-    return false;
 -  }
 -
 -  AddTitle(info.title);
 -
 -  if (info.command_id != 0) {
 -    CHECK(info.icon);
--    AddItemWithStringIdAndVectorIcon(this, info.command_id,
--                                     info.button_string_id, *info.icon);
+-    if (!info.button_text.empty()) {
+-      AddItemWithIcon(info.command_id, info.button_text,
+-                      ui::ImageModel::FromVectorIcon(
+-                          *info.icon, ui::kColorMenuIcon,
+-                          ui::SimpleMenuModel::kDefaultIconSize));
+-    } else {
+-      AddItemWithStringIdAndVectorIcon(this, info.command_id,
+-                                       info.button_string_id, *info.icon);
+-    }
 -    if (info.signin_promo_action.has_value()) {
 -      signin_metrics::LogSignInOffered(signin_metrics::AccessPoint::kMenu,
 -                                       *info.signin_promo_action);
 -    }
 -  }
 -  return true;
++  return false;
  }
  
  void ProfileSubMenuModel::BuildGuestProfileRow(Profile* profile) {
 --- a/chrome/browser/ui/views/app_menu/action_app_menu_manager.cc
 +++ b/chrome/browser/ui/views/app_menu/action_app_menu_manager.cc
-@@ -103,7 +103,6 @@
+@@ -104,7 +104,6 @@
  #include "components/search/ntp_features.h"
  #include "components/send_tab_to_self/entry_point_display_reason.h"
  #include "components/send_tab_to_self/features.h"
@@ -3511,7 +3593,7 @@
  #include "components/skills/features.h"
  #include "components/user_education/common/tutorial/tutorial_description.h"
  #include "components/user_education/common/tutorial/tutorial_registry.h"
-@@ -716,11 +715,6 @@ void ActionAppMenuManager::AddYourChrome
+@@ -715,11 +714,6 @@
  #if !BUILDFLAG(IS_CHROMEOS)
          std::u16string profile_name = GetProfileName(profile);
          std::optional<std::u16string> chip_text;
@@ -3525,7 +3607,7 @@
              [this, profile](AppMenuBuilder& sub) {
 --- a/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc
 +++ b/chrome/browser/ui/views/download/bubble/download_toolbar_ui_controller.cc
-@@ -44,7 +44,6 @@ DEFINE_USER_DATA(DownloadToolbarUIContro
+@@ -48,7 +48,6 @@
  #include "components/autofill/core/browser/suggestions/suggestion_hiding_reason.h"
  #include "components/feature_engagement/public/feature_constants.h"
  #include "components/safe_browsing/core/common/safe_browsing_policy_handler.h"
@@ -3545,7 +3627,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
 --- a/chrome/browser/ui/views/profiles/profile_menu_view.cc
 +++ b/chrome/browser/ui/views/profiles/profile_menu_view.cc
-@@ -79,7 +79,6 @@
+@@ -80,7 +80,6 @@
  #include "components/signin/core/browser/account_preview_data_service.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -3553,7 +3635,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -1014,9 +1013,7 @@ void ProfileMenuView::MaybeBuildChromeAc
+@@ -1031,9 +1030,7 @@
    // Show the settings button when signed in to Chrome or to the web, or if
    // signin is disallowed.
    const bool should_show_settings_button =
@@ -3564,7 +3646,7 @@
    if (!should_show_settings_button) {
      return;
    }
-@@ -1042,27 +1039,6 @@ void ProfileMenuView::MaybeBuildChromeAc
+@@ -1059,27 +1056,6 @@
  }
  
  void ProfileMenuView::MaybeBuildGoogleServicesSettingsButton() {
@@ -3594,7 +3676,7 @@
  void ProfileMenuView::MaybeBuildManageGoogleAccountButton() {
 --- a/chrome/browser/ui/views/profiles/profile_menu_view_browsertest.cc
 +++ b/chrome/browser/ui/views/profiles/profile_menu_view_browsertest.cc
-@@ -114,7 +114,6 @@
+@@ -115,7 +115,6 @@
  #include "components/signin/core/browser/test_account_preview_data_service.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -3604,7 +3686,7 @@
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
 --- a/chrome/browser/ui/views/safe_browsing/password_protection/password_reuse_modal_warning_dialog.cc
 +++ b/chrome/browser/ui/views/safe_browsing/password_protection/password_reuse_modal_warning_dialog.cc
-@@ -121,7 +121,6 @@ PasswordReuseModalWarningDialog::Passwor
+@@ -121,7 +121,6 @@
      OnWarningDone done_callback)
      : content::WebContentsObserver(web_contents),
        done_callback_(std::move(done_callback)),
@@ -3612,7 +3694,7 @@
        url_(web_contents->GetLastCommittedURL()),
        password_type_(password_type) {
    bool show_check_passwords = false;
-@@ -165,31 +164,13 @@ PasswordReuseModalWarningDialog::Passwor
+@@ -165,31 +164,13 @@
    SetCancelCallback(make_done_callback(WarningAction::IGNORE_WARNING));
    SetCloseCallback(make_done_callback(WarningAction::CLOSE));
  
@@ -3649,7 +3731,7 @@
  
 --- a/chrome/browser/ui/views/safe_browsing/password_protection/password_reuse_modal_warning_dialog.h
 +++ b/chrome/browser/ui/views/safe_browsing/password_protection/password_reuse_modal_warning_dialog.h
-@@ -64,7 +64,6 @@ class PasswordReuseModalWarningDialog
+@@ -64,7 +64,6 @@
  
   private:
    OnWarningDone done_callback_;
@@ -3667,7 +3749,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/subscription_eligibility/ai_subscription_tier_names.h"
  #include "components/zoom/page_zoom.h"
-@@ -431,76 +430,6 @@ void AddSignedInChipToProfileMenuItem(
+@@ -431,76 +430,6 @@
      const int horizontal_padding,
      std::vector<base::CallbackListSubscription>&
          profile_menu_subscription_list) {
@@ -3746,7 +3828,7 @@
  // AppMenuView is a view that can contain label buttons.
 --- a/chrome/browser/ui/views/user_education/browser_ntp_promos.cc
 +++ b/chrome/browser/ui/views/user_education/browser_ntp_promos.cc
-@@ -26,7 +26,6 @@
+@@ -32,7 +32,6 @@
  #include "chrome/grit/branded_strings.h"
  #include "chrome/grit/generated_resources.h"
  #include "components/prefs/pref_service.h"
@@ -3754,7 +3836,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/user_education/common/ntp_promo/ntp_promo_registry.h"
  #include "components/user_education/common/ntp_promo/ntp_promo_specification.h"
-@@ -53,10 +52,7 @@ Profile* GetProfile(ContextPtr context)
+@@ -61,10 +60,7 @@
  
  NtpPromoSpecification::Eligibility CheckExtensionsPromoEligibility(
      ContextPtr context) {
@@ -3776,7 +3858,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -39,8 +38,6 @@ constexpr base::TimeDelta
+@@ -39,8 +38,6 @@
      kBatchUploadBookmarkPromoMinimumDelayToShowAfterDismiss = base::Days(7);
  
  #if BUILDFLAG(ENABLE_DICE_SUPPORT)
@@ -3785,7 +3867,7 @@
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
  
  GaiaId GetPrimaryAccountGaiaId(signin::IdentityManager* identity_manager) {
-@@ -196,67 +193,7 @@ AccountAwareSignInPromoDelegate::Account
+@@ -196,67 +193,7 @@
  AccountAwareSignInPromoDelegate::~AccountAwareSignInPromoDelegate() = default;
  
  bool AccountAwareSignInPromoDelegate::CanShowPromo() const {
@@ -3863,7 +3945,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/sync/base/data_type.h"
  #include "components/sync/service/sync_service.h"
-@@ -98,10 +97,6 @@ void BookmarksMessageHandler::OnJavascri
+@@ -98,10 +97,6 @@
        bookmarks::prefs::kEditBookmarksEnabled,
        base::BindRepeating(&BookmarksMessageHandler::UpdateCanEditBookmarks,
                            base::Unretained(this)));
@@ -3884,7 +3966,7 @@
  #include "components/safe_browsing/core/common/safebrowsing_referral_methods.h"
  #include "components/saved_tab_groups/public/features.h"
  #include "components/split_tabs/split_tab_visual_data.h"
-@@ -98,19 +97,13 @@ void BrowserCommandHandler::CanExecuteCo
+@@ -98,19 +97,13 @@
  
    bool can_execute = false;
    switch (static_cast<Command>(command_id)) {
@@ -3907,39 +3989,29 @@
        break;
 --- a/chrome/browser/ui/webui/cr_components/history/history_util.cc
 +++ b/chrome/browser/ui/webui/cr_components/history/history_util.cc
-@@ -22,7 +22,6 @@
+@@ -23,7 +23,6 @@
  #include "components/history/core/common/pref_names.h"
  #include "components/history_clusters/core/history_clusters_prefs.h"
  #include "components/prefs/pref_service.h"
 -#include "components/signin/public/base/signin_pref_names.h"
  #include "components/strings/grit/components_strings.h"
+ #include "components/sync/base/features.h"
  #include "content/public/browser/web_ui_data_source.h"
- #include "ui/base/l10n/l10n_util.h"
-@@ -114,7 +113,7 @@ content::WebUIDataSource* HistoryUtil::P
+@@ -116,7 +115,7 @@
  
    source->AddBoolean("isGuestSession", profile->IsGuestSession());
    source->AddBoolean("isSignInAllowed",
 -                     prefs->GetBoolean(prefs::kSigninAllowed));
 +                     false);
- 
-   source->AddInteger(
-       "lastSelectedTab",
---- a/chrome/browser/ui/webui/downloads/downloads_dom_handler.cc
-+++ b/chrome/browser/ui/webui/downloads/downloads_dom_handler.cc
-@@ -59,7 +59,6 @@
- #include "components/history/core/common/pref_names.h"
- #include "components/prefs/pref_service.h"
- #include "components/safe_browsing/core/common/features.h"
--#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
- #include "components/safe_browsing/core/common/safebrowsing_referral_methods.h"
- #include "components/tabs/public/tab_interface.h"
- #include "content/public/browser/browser_thread.h"
+ #if !BUILDFLAG(IS_ANDROID)
+   source->AddBoolean(
+       "enableDeviceTabVisibilitySettings",
 --- a/chrome/browser/ui/webui/history/browsing_history_handler.cc
 +++ b/chrome/browser/ui/webui/history/browsing_history_handler.cc
-@@ -65,7 +65,6 @@
- #include "components/keyed_service/core/service_access_type.h"
+@@ -69,7 +69,6 @@
  #include "components/prefs/pref_service.h"
  #include "components/query_parser/snippet.h"
+ #include "components/signin/public/base/signin_metrics.h"
 -#include "components/signin/public/base/signin_pref_names.h"
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/identity_manager/account_info.h"
@@ -3964,9 +4036,9 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/strings/grit/components_strings.h"
  #include "content/public/browser/browser_task_traits.h"
-@@ -371,13 +370,6 @@ void PolicyUIHandler::SetLocalTestPolici
-               ->local_test_policy_provider());
-   CHECK(local_test_provider);
+@@ -374,13 +373,6 @@
+     return;
+   }
  
 -#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
 -  profile_->GetPrefs()->ClearPref(
@@ -3977,8 +4049,8 @@
 -#endif
  
    profile_->GetProfilePolicyConnector()->UseLocalTestPolicyProvider();
- 
-@@ -393,13 +385,6 @@ void PolicyUIHandler::RevertLocalTestPol
+ }
+@@ -394,13 +386,6 @@
    if (!PolicyUI::ShouldLoadTestPage(&profile_.get())) {
      return;
    }
@@ -4004,7 +4076,7 @@
  #include "components/user_prefs/user_prefs.h"
 --- a/chrome/browser/ui/webui/settings/people_handler.cc
 +++ b/chrome/browser/ui/webui/settings/people_handler.cc
-@@ -56,7 +56,6 @@
+@@ -58,7 +58,6 @@
  #include "components/signin/core/browser/signin_error_controller.h"
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -4012,7 +4084,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -445,10 +444,6 @@ void PeopleHandler::OnJavascriptAllowed(
+@@ -446,10 +445,6 @@
    PrefService* prefs = profile_->GetPrefs();
    profile_pref_registrar_ = std::make_unique<PrefChangeRegistrar>();
    profile_pref_registrar_->Init(prefs);
@@ -4035,7 +4107,7 @@
  #include "components/site_engagement/content/site_engagement_service.h"
 --- a/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
 +++ b/chrome/browser/ui/webui/settings/settings_localized_strings_provider.cc
-@@ -104,7 +104,6 @@
+@@ -99,7 +99,6 @@
  #include "components/regional_capabilities/regional_capabilities_service.h"
  #include "components/safe_browsing/core/common/features.h"
  #include "components/safe_browsing/core/common/hashprefix_realtime/hash_realtime_utils.h"
@@ -4043,7 +4115,7 @@
  #include "components/saved_tab_groups/public/features.h"
  #include "components/search/ntp_features.h"
  #include "components/signin/core/browser/account_preview_data_service.h"
-@@ -4278,11 +4277,6 @@ void AddSiteSettingsStrings(content::Web
+@@ -4207,11 +4206,6 @@
    html_source->AddLocalizedStrings(kSensorsLocalizedStrings);
  
    html_source->AddBoolean(
@@ -4065,7 +4137,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/strings/grit/components_strings.h"
  #include "components/subscription_eligibility/subscription_eligibility_service.h"
-@@ -347,9 +346,7 @@ SettingsUI::SettingsUI(content::WebUI* w
+@@ -342,9 +341,7 @@
          settings_search_registry_.get(), profile);
    }
  
@@ -4086,7 +4158,7 @@
  #include "content/public/browser/storage_partition.h"
  #include "content/public/browser/web_contents.h"
  #include "content/public/browser/web_ui.h"
-@@ -135,11 +134,8 @@ void InlineLoginHandler::ContinueHandleI
+@@ -135,11 +134,8 @@
      params.Set("isLoginPrimaryAccount", true);
    }
  
@@ -4100,7 +4172,7 @@
        default_email.clear();
 --- a/chrome/browser/ui/webui/signin/managed_user_profile_notice_handler.cc
 +++ b/chrome/browser/ui/webui/signin/managed_user_profile_notice_handler.cc
-@@ -39,7 +39,6 @@
+@@ -40,7 +40,6 @@
  #include "chrome/grit/generated_resources.h"
  #include "components/policy/core/browser/signin/profile_separation_policies.h"
  #include "components/prefs/pref_service.h"
@@ -4108,7 +4180,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/signin_constants.h"
-@@ -589,23 +588,6 @@ base::DictValue ManagedUserProfileNotice
+@@ -668,23 +667,6 @@
        dict.Set("email", base::UTF16ToUTF8(email_));
        dict.Set("accountName", account_info.GetFullName().value_or(""));
  
@@ -4134,7 +4206,7 @@
    }
 --- a/chrome/browser/ui/webui/signin/managed_user_profile_notice_ui.cc
 +++ b/chrome/browser/ui/webui/signin/managed_user_profile_notice_ui.cc
-@@ -39,7 +39,6 @@
+@@ -40,7 +40,6 @@
  #include "components/prefs/pref_service.h"
  #include "components/regional_capabilities/regional_capabilities_service.h"
  #include "components/signin/public/base/consent_level.h"
@@ -4142,7 +4214,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/tribool.h"
-@@ -431,8 +430,7 @@ ManagedUserProfileNoticeUI::ManagedUserP
+@@ -444,8 +443,7 @@
    // Change the text so that the "(Recommended)" label is not shown when the
    // admin has set merging data as the default option.
    const bool profile_separation_data_migration_settings_optout =
@@ -4154,7 +4226,7 @@
            prefs::kEnterpriseProfileCreationKeepBrowsingData);
 --- a/chrome/browser/ui/webui/signin/signin_error_ui.cc
 +++ b/chrome/browser/ui/webui/signin/signin_error_ui.cc
-@@ -24,7 +24,6 @@
+@@ -26,7 +26,6 @@
  #include "chrome/grit/generated_resources.h"
  #include "chrome/grit/signin_resources.h"
  #include "components/prefs/pref_service.h"
@@ -4172,7 +4244,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/signin/public/identity_manager/identity_utils.h"
  #include "google_apis/gaia/gaia_auth_util.h"
-@@ -28,100 +27,10 @@ SigninUIError CanOfferSignin(Profile* pr
+@@ -28,100 +27,10 @@
                               std::string_view email,
                               bool allow_account_from_other_profile,
                               bool ignore_reauth_error) {
@@ -4294,7 +4366,7 @@
  #include "components/spellcheck/browser/pref_names.h"
  #include "components/sync_preferences/pref_service_syncable.h"
  #include "components/unified_consent/unified_consent_metrics.h"
-@@ -34,8 +33,6 @@ namespace {
+@@ -34,8 +33,6 @@
  
  std::vector<std::string> GetSyncedServicePrefNames() {
    return {
@@ -4324,7 +4396,7 @@
              "value": ["searchSuggestEnabled", {"type":"boolean"}],
 --- a/components/autofill/core/browser/data_manager/addresses/address_data_manager.cc
 +++ b/components/autofill/core/browser/data_manager/addresses/address_data_manager.cc
-@@ -330,13 +330,7 @@ void AddressDataManager::RemoveLocalProf
+@@ -334,13 +334,7 @@
  }
  
  bool AddressDataManager::IsEligibleForAddressAccountStorage() const {
@@ -4340,7 +4412,7 @@
  void AddressDataManager::MigrateProfileToAccount(
 --- a/components/browser_sync/BUILD.gn
 +++ b/components/browser_sync/BUILD.gn
-@@ -14,8 +14,6 @@ static_library("browser_sync") {
+@@ -14,8 +14,6 @@
      "sync_engine_factory_impl.h",
      "sync_internals_message_handler.cc",
      "sync_internals_message_handler.h",
@@ -4359,7 +4431,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/sync/base/collaboration_id.h"
  #include "components/sync/base/user_selectable_type.h"
-@@ -66,10 +65,6 @@ CollaborationServiceImpl::CollaborationS
+@@ -66,10 +65,6 @@
        prefs::kSharedTabGroupsManagedAccountSetting,
        base::BindRepeating(&CollaborationServiceImpl::RefreshServiceStatus,
                            base::Unretained(this)));
@@ -4370,7 +4442,7 @@
  }
  
  CollaborationServiceImpl::~CollaborationServiceImpl() {
-@@ -398,150 +393,13 @@ SigninStatus CollaborationServiceImpl::G
+@@ -398,150 +393,13 @@
    DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
    SigninStatus status = SigninStatus::kNotSignedIn;
  
@@ -4553,7 +4625,7 @@
  class PrefService;
 --- a/components/enterprise/connectors/core/connectors_service_base.cc
 +++ b/components/enterprise/connectors/core/connectors_service_base.cc
-@@ -362,14 +362,6 @@ std::string ConnectorsServiceBase::GetRe
+@@ -363,14 +363,6 @@
      return std::string();
    }
  
@@ -4578,7 +4650,7 @@
  #include "google_apis/gaia/gaia_id.h"
  
  namespace feed {
-@@ -157,9 +156,6 @@ FeedStream::FeedStream(RefreshTaskSchedu
+@@ -157,9 +156,6 @@
    snippets_enabled_by_dse_.Init(prefs::kEnableSnippetsByDse, profile_prefs,
                                  preference_change_callback);
    has_stored_data_.Init(feed::prefs::kHasStoredData, profile_prefs);
@@ -4590,7 +4662,7 @@
    if (!chrome_info_.user_feedback_allowed_pref_key.empty()) {
 --- a/components/feed/core/v2/public/feed_service.cc
 +++ b/components/feed/core/v2/public/feed_service.cc
-@@ -33,7 +33,6 @@
+@@ -34,7 +34,6 @@
  #include "components/history/core/browser/history_types.h"
  #include "components/prefs/pref_service.h"
  #include "components/signin/public/base/consent_level.h"
@@ -4598,7 +4670,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "net/base/network_change_notifier.h"
-@@ -183,7 +182,7 @@ class FeedService::StreamDelegateImpl :
+@@ -188,7 +187,7 @@
    // Returns if signin is allowed on Android. Return true on other platform so
    // behavior is unchanged there.
    bool IsSigninAllowed() override {
@@ -4617,7 +4689,7 @@
  #include "components/signin/public/identity_manager/access_token_fetcher.h"
  #include "components/signin/public/identity_manager/access_token_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -225,14 +224,7 @@ bool LeakDetectionCheck::CanStartLeakChe
+@@ -225,14 +224,7 @@
      const PrefService& prefs,
      const GURL& form_url,
      std::unique_ptr<autofill::SavePasswordProgressLogger> logger) {
@@ -4653,7 +4725,7 @@
  #include "google_apis/gaia/gaia_auth_util.h"
  #include "url/gurl.h"
  
-@@ -251,9 +250,7 @@ PasswordReuseDetectorImpl::CheckNonGaiaE
+@@ -251,9 +250,7 @@
    // Skips password reuse check if |domain| matches enterprise login URL or
    // enterprise change password URL.
    GURL page_url(domain);
@@ -4674,7 +4746,7 @@
  #include "components/signin/public/base/consent_level.h"
  #include "google_apis/gaia/gaia_auth_util.h"
  
-@@ -456,26 +455,6 @@ void PasswordReuseManagerImpl::ScheduleP
+@@ -456,26 +455,6 @@
  }
  
  void PasswordReuseManagerImpl::ScheduleEnterprisePasswordURLUpdate() {
@@ -4711,7 +4783,7 @@
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "components/sync/base/user_selectable_type.h"
  #include "components/sync/service/sync_user_settings.h"
-@@ -73,9 +72,7 @@ bool IsGaiaCredentialPage(const std::str
+@@ -73,9 +72,7 @@
  
  bool ShouldSaveEnterprisePasswordHash(const PasswordForm& form,
                                        const PrefService& prefs) {
@@ -4732,7 +4804,7 @@
  #include "google_apis/gaia/gaia_auth_util.h"
  #include "google_apis/gaia/gaia_urls.h"
  
-@@ -760,7 +759,7 @@ StoreMetricsReporter::StoreMetricsReport
+@@ -767,7 +766,7 @@
    is_account_storage_active_ =
        features_util::IsAccountStorageActive(sync_service);
  
@@ -4751,7 +4823,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "google_apis/gaia/gaia_auth_util.h"
-@@ -29,48 +28,7 @@ bool SyncCredentialsFilter::ShouldSave(c
+@@ -29,48 +28,7 @@
    if (client_->IsOffTheRecord()) {
      return false;
    }
@@ -4810,16 +4882,6 @@
  #include "components/signin/public/base/signin_pref_names.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
  #include "testing/gtest/include/gtest/gtest.h"
---- a/components/safe_browsing/content/browser/client_side_detection_service.cc
-+++ b/components/safe_browsing/content/browser/client_side_detection_service.cc
-@@ -31,7 +31,6 @@
- #include "components/safe_browsing/core/common/features.h"
- #include "components/safe_browsing/core/common/proto/client_model.pb.h"
- #include "components/safe_browsing/core/common/proto/csd.pb.h"
--#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
- #include "components/safe_browsing/core/common/safebrowsing_constants.h"
- #include "components/safe_browsing/core/common/utils.h"
- #include "content/public/browser/browser_task_traits.h"
 --- a/components/safe_browsing/content/browser/interstitials/base_blocking_page.cc
 +++ b/components/safe_browsing/content/browser/interstitials/base_blocking_page.cc
 @@ -16,7 +16,6 @@
@@ -4860,7 +4922,7 @@
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/sessions/content/session_tab_helper.h"
  #include "content/public/browser/browser_context.h"
-@@ -402,7 +401,7 @@ GURL SafeBrowsingNavigationObserverManag
+@@ -402,7 +401,7 @@
  bool SafeBrowsingNavigationObserverManager::IsEnabledAndReady(
      PrefService* prefs,
      bool has_safe_browsing_service) {
@@ -4891,7 +4953,7 @@
  #include "content/public/browser/browser_thread.h"
 --- a/components/safe_browsing/content/browser/triggers/trigger_throttler.cc
 +++ b/components/safe_browsing/content/browser/triggers/trigger_throttler.cc
-@@ -152,33 +152,6 @@ void TriggerThrottler::CleanupOldEvents(
+@@ -152,33 +152,6 @@
  
  void TriggerThrottler::LoadTriggerEventsFromPref() {
    trigger_events_.clear();
@@ -4925,7 +4987,7 @@
  }
  
  void TriggerThrottler::WriteTriggerEventsToPref() {
-@@ -196,9 +169,6 @@ void TriggerThrottler::WriteTriggerEvent
+@@ -196,9 +169,6 @@
      trigger_dict.Set(base::NumberToString(static_cast<int>(trigger_item.first)),
                       std::move(timestamps));
    }
@@ -4947,7 +5009,7 @@
  
 --- a/components/safe_browsing/core/browser/db/sb_local_database_manager.cc
 +++ b/components/safe_browsing/core/browser/db/sb_local_database_manager.cc
-@@ -359,11 +359,10 @@ const SBLocalDatabaseManager*
+@@ -359,11 +359,10 @@
  scoped_refptr<SBLocalDatabaseManager> SBLocalDatabaseManager::Create(
      const base::FilePath& base_path,
      scoped_refptr<base::SequencedTaskRunner> ui_task_runner,
@@ -4961,7 +5023,7 @@
        std::move(io_task_runner), nullptr);
  }
  
-@@ -397,13 +396,11 @@ SBLocalDatabaseManager::SBLocalDatabaseM
+@@ -397,13 +396,11 @@
  
  SBLocalDatabaseManager::SBLocalDatabaseManager(
      const base::FilePath& base_path,
@@ -4975,7 +5037,7 @@
        list_infos_(GetListInfos()),
        task_runner_(task_runner_for_tests
                         ? task_runner_for_tests
-@@ -1513,8 +1510,7 @@ void SBLocalDatabaseManager::SetupUpdate
+@@ -1513,8 +1510,7 @@
          base::BindRepeating(&SBLocalDatabaseManager::V4UpdateRequestCompleted,
                              weak_factory_.GetWeakPtr());
      update_protocol_manager_ = std::make_unique<V4UpdateProtocolManager>(
@@ -4987,7 +5049,7 @@
  
 --- a/components/safe_browsing/core/browser/db/sb_local_database_manager.h
 +++ b/components/safe_browsing/core/browser/db/sb_local_database_manager.h
-@@ -50,8 +50,7 @@ class SBLocalDatabaseManager : public Sa
+@@ -50,8 +50,7 @@
    static scoped_refptr<SBLocalDatabaseManager> Create(
        const base::FilePath& base_path,
        scoped_refptr<base::SequencedTaskRunner> ui_task_runner,
@@ -4997,7 +5059,7 @@
  
    SBLocalDatabaseManager(
        base::PassKey<SBLocalDatabaseManager, SBLocalDatabaseManagerTest>,
-@@ -128,7 +127,6 @@ class SBLocalDatabaseManager : public Sa
+@@ -128,7 +127,6 @@
    // Must be initialized by calling StartOnUIThread() before using.
    SBLocalDatabaseManager(
        const base::FilePath& base_path,
@@ -5005,7 +5067,7 @@
        scoped_refptr<base::SequencedTaskRunner> ui_task_runner,
        scoped_refptr<base::SequencedTaskRunner> io_task_runner,
        scoped_refptr<base::SequencedTaskRunner> task_runner_for_tests);
-@@ -468,10 +466,6 @@ class SBLocalDatabaseManager : public Sa
+@@ -467,10 +465,6 @@
    // ready to process next update.
    DatabaseUpdatedCallback db_updated_callback_;
  
@@ -5018,7 +5080,7 @@
    // information in the full hash request.
 --- a/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
 +++ b/components/safe_browsing/core/browser/db/sb_protocol_manager_util.cc
-@@ -191,7 +191,6 @@ const char* GetSbV5UrlPrefix() {
+@@ -191,7 +191,6 @@
  
  std::string GetReportUrl(const SBProtocolConfig& config,
                           const std::string& method,
@@ -5026,7 +5088,7 @@
                           const bool is_enhanced_protection) {
    std::string url = base::StringPrintf(
        "%s/%s?client=%s&appver=%s&pver=4.0", kSbReportsURLPrefix, method.c_str(),
-@@ -201,10 +200,6 @@ std::string GetReportUrl(const SBProtoco
+@@ -201,10 +200,6 @@
      base::StringAppendF(&url, "&key=%s",
                          base::EscapeQueryParamValue(api_key, true).c_str());
    }
@@ -5051,7 +5113,7 @@
  #include "url/gurl.h"
  
  namespace net {
-@@ -66,7 +67,6 @@ const char* GetSbV5UrlPrefix();
+@@ -66,7 +67,6 @@
  std::string GetReportUrl(
      const SBProtocolConfig& config,
      const std::string& method,
@@ -5071,7 +5133,7 @@
  
 --- a/components/safe_browsing/core/browser/db/v4_update_protocol_manager.cc
 +++ b/components/safe_browsing/core/browser/db/v4_update_protocol_manager.cc
-@@ -65,30 +65,16 @@ void RecordUpdateResult(safe_browsing::V
+@@ -65,30 +65,16 @@
  
  namespace safe_browsing {
  
@@ -5106,7 +5168,7 @@
  
  V4UpdateProtocolManager::~V4UpdateProtocolManager() = default;
  
-@@ -146,11 +132,6 @@ std::string V4UpdateProtocolManager::Get
+@@ -146,11 +132,6 @@
          RICE);
    }
  
@@ -5120,7 +5182,7 @@
  
 --- a/components/safe_browsing/core/browser/db/v4_update_protocol_manager.h
 +++ b/components/safe_browsing/core/browser/db/v4_update_protocol_manager.h
-@@ -18,16 +18,12 @@ namespace safe_browsing {
+@@ -18,16 +18,12 @@
  using V4UpdateCallback =
      base::RepeatingCallback<void(std::unique_ptr<ParsedServerResponse>)>;
  
@@ -5138,7 +5200,7 @@
    ~V4UpdateProtocolManager() override;
  
    // Schedule the next update without backoff.
-@@ -112,7 +108,6 @@ class V4UpdateProtocolManager : public S
+@@ -112,7 +108,6 @@
    // complete.
    base::OneShotTimer timeout_timer_;
  
@@ -5172,7 +5234,7 @@
  // The ESB enabled duration is considered short if it's under 1 hour, long if
  // it's at least 24 hours, and medium if it's in between.
  const int kEsbShortEnabledUpperBoundHours = 1;
-@@ -41,14 +36,6 @@ std::string EventTypeToPrefKey(const Eve
+@@ -41,14 +36,6 @@
    return base::NumberToString(static_cast<int>(type));
  }
  
@@ -5187,7 +5249,7 @@
  base::Time PrefValueToTime(const base::Value& value) {
    return base::Time::FromDeltaSinceWindowsEpoch(
        base::Seconds(base::ValueToInt64(value).value_or(0)));
-@@ -62,11 +49,6 @@ SafeBrowsingMetricsCollector::SafeBrowsi
+@@ -62,11 +49,6 @@
      PrefService* pref_service)
      : pref_service_(pref_service) {
    pref_change_registrar_.Init(pref_service_);
@@ -5199,7 +5261,7 @@
  }
  
  void SafeBrowsingMetricsCollector::Shutdown() {
-@@ -82,16 +64,6 @@ void SafeBrowsingMetricsCollector::
+@@ -82,16 +64,6 @@
  }
  
  void SafeBrowsingMetricsCollector::StartLogging() {
@@ -5216,7 +5278,7 @@
  }
  
  void SafeBrowsingMetricsCollector::LogMetricsAndScheduleNextLogging() {
-@@ -100,77 +72,10 @@ void SafeBrowsingMetricsCollector::LogMe
+@@ -100,77 +72,10 @@
    MaybeLogDailyEsbProtegoPingSent();
    RemoveOldEventsFromPref();
  
@@ -5294,7 +5356,7 @@
  }
  
  void SafeBrowsingMetricsCollector::ScheduleNextLoggingAfterInterval(
-@@ -182,75 +87,16 @@ void SafeBrowsingMetricsCollector::Sched
+@@ -182,75 +87,16 @@
  }
  
  void SafeBrowsingMetricsCollector::LogDailyOptInMetrics() {
@@ -5370,7 +5432,7 @@
  }
  
  void SafeBrowsingMetricsCollector::AddBypassEventToPref(
-@@ -297,15 +143,7 @@ std::optional<base::Time> SafeBrowsingMe
+@@ -297,15 +143,7 @@
  std::optional<base::Time> SafeBrowsingMetricsCollector::GetLatestEventTimestamp(
      EventTypeFilter event_type_filter) {
    // Events are not logged when Safe Browsing is disabled.
@@ -5386,7 +5448,7 @@
  }
  
  std::optional<base::Time>
-@@ -317,45 +155,15 @@ SafeBrowsingMetricsCollector::GetLatestS
+@@ -317,45 +155,15 @@
  void SafeBrowsingMetricsCollector::AddSafeBrowsingEventAndUserStateToPref(
      UserState user_state,
      EventType event_type) {
@@ -5433,7 +5495,7 @@
  }
  
  std::optional<SafeBrowsingMetricsCollector::Event>
-@@ -482,22 +290,6 @@ int SafeBrowsingMetricsCollector::GetEve
+@@ -482,22 +290,6 @@
    });
  }
  
@@ -5466,7 +5528,7 @@
  #include "components/sessions/core/session_id.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "services/network/public/cpp/shared_url_loader_factory.h"
-@@ -149,10 +148,6 @@ class PasswordProtectionServiceBase : pu
+@@ -149,10 +148,6 @@
    // Returns if the warning UI is enabled.
    bool IsWarningEnabled(ReusedPasswordAccountType password_type);
  
@@ -5479,15 +5541,15 @@
    // policy.
 --- a/components/safe_browsing/core/browser/realtime/policy_engine.cc
 +++ b/components/safe_browsing/core/browser/realtime/policy_engine.cc
-@@ -11,7 +11,6 @@
- #include "components/enterprise/connectors/core/common.h"
- #include "components/enterprise/connectors/core/connectors_prefs.h"
+@@ -10,7 +10,6 @@
+ #include "build/build_config.h"
+ #include "components/enterprise/connectors/core/reporting_constants.h"
  #include "components/prefs/pref_service.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/unified_consent/pref_names.h"
  #include "components/user_prefs/user_prefs.h"
-@@ -56,7 +55,7 @@ bool RealTimePolicyEngine::IsUserMbbOpte
+@@ -55,7 +54,7 @@
  
  // static
  bool RealTimePolicyEngine::IsUserEpOptedIn(PrefService* pref_service) {
@@ -5496,7 +5558,7 @@
  }
  
  // static
-@@ -119,15 +118,7 @@ bool RealTimePolicyEngine::CanPerformEnt
+@@ -118,15 +117,7 @@
      return false;
    }
  
@@ -5523,7 +5585,7 @@
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/unified_consent/pref_names.h"
  #include "net/base/ip_address.h"
-@@ -36,9 +35,6 @@ namespace {
+@@ -36,9 +35,6 @@
  
  constexpr int kDefaultRealTimeUrlLookupReferrerLength = 2;
  
@@ -5533,7 +5595,13 @@
  GURL* GetRealTimeLookupUrlTestOverride() {
    static base::NoDestructor<GURL> test_override;
    return test_override.get();
-@@ -104,8 +100,7 @@ bool RealTimeUrlLookupService::CanSendPa
+@@ -104,13 +100,11 @@
+ }
+ 
+ bool RealTimeUrlLookupService::CanIncludeIpAddressesInReferrerChain() const {
+-  return pref_service_ && IsEnhancedProtectionEnabled(*pref_service_) &&
+-         CanPerformFullURLLookup();
++  return false;
  }
  
  bool RealTimeUrlLookupService::CanIncludeSubframeUrlInReferrerChain() const {
@@ -5543,7 +5611,7 @@
  }
  
  bool RealTimeUrlLookupService::CanCheckSafeBrowsingDb() const {
-@@ -122,9 +117,7 @@ bool RealTimeUrlLookupService::CanCheckS
+@@ -127,9 +121,7 @@
  }
  
  bool RealTimeUrlLookupService::CanSendRTSampleRequest() const {
@@ -5554,7 +5622,7 @@
  }
  
  std::string RealTimeUrlLookupService::GetUserEmail() const {
-@@ -242,14 +235,6 @@ RealTimeUrlLookupService::GetMinAllowedT
+@@ -247,14 +239,6 @@
  
  void RealTimeUrlLookupService::MaybeLogLastProtegoPingTimeToPrefs(
      bool sent_with_token) {
@@ -5571,10 +5639,10 @@
  void RealTimeUrlLookupService::MaybeFillReferringWebApk(
 --- a/components/safe_browsing/core/browser/realtime/url_lookup_service_base.cc
 +++ b/components/safe_browsing/core/browser/realtime/url_lookup_service_base.cc
-@@ -28,7 +28,6 @@
- #include "components/safe_browsing/core/browser/referrer_chain_provider.h"
+@@ -29,7 +29,6 @@
  #include "components/safe_browsing/core/browser/verdict_cache_manager.h"
  #include "components/safe_browsing/core/common/features.h"
+ #include "components/safe_browsing/core/common/proto/csd.pb.h"
 -#include "components/safe_browsing/core/common/safe_browsing_prefs.h"
  #include "components/safe_browsing/core/common/safebrowsing_constants.h"
  #include "components/safe_browsing/core/common/utils.h"
@@ -5589,7 +5657,7 @@
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/signin/public/base/oauth_consumer_id.h"
  #include "components/signin/public/identity_manager/access_token_info.h"
-@@ -244,15 +243,6 @@ TailoredSecurityService::TailoredSecurit
+@@ -244,15 +243,6 @@
      : identity_manager_(identity_manager),
        sync_service_(sync_service),
        prefs_(prefs) {
@@ -5605,7 +5673,7 @@
  }
  
  TailoredSecurityService::~TailoredSecurityService() {
-@@ -422,34 +412,6 @@ void TailoredSecurityService::MaybeNotif
+@@ -423,34 +413,6 @@
      return;
    }
  
@@ -5693,7 +5761,7 @@
  }  // namespace safe_browsing
 --- a/components/safe_browsing/core/browser/web_ui/safe_browsing_ui_handler.cc
 +++ b/components/safe_browsing/core/browser/web_ui/safe_browsing_ui_handler.cc
-@@ -61,21 +61,19 @@ SafeBrowsingUIHandler::~SafeBrowsingUIHa
+@@ -61,21 +61,19 @@
  void SafeBrowsingUIHandler::GetExperiments(const base::ListValue& args) {
    DCHECK(!args.empty());
    const std::string& callback_id = args[0].GetString();
@@ -5754,7 +5822,7 @@
  #include "components/safe_browsing/core/common/utils.h"
  #include "components/variations/pref_names.h"
  #include "components/variations/service/variations_service.h"
-@@ -131,87 +130,7 @@ HashRealTimeSelection DetermineHashRealT
+@@ -131,87 +130,7 @@
      std::optional<std::string> latest_country,
      bool log_usage_histograms,
      bool are_background_lookups_allowed) {
@@ -5843,7 +5911,7 @@
  }
  
  bool AreOhttpKeyFetchesEnabled(PrefService* prefs,
-@@ -223,8 +142,7 @@ bool AreOhttpKeyFetchesEnabled(PrefServi
+@@ -223,8 +142,7 @@
  HashRealTimeSelectionConfiguringPrefs
  GetHashRealTimeSelectionConfiguringPrefs() {
    std::vector<const char*> profile_prefs = {
@@ -5863,7 +5931,7 @@
  #include "components/strings/grit/components_strings.h"
  
  namespace safe_browsing {
-@@ -181,34 +180,14 @@ void SafeBrowsingPolicyHandler::ApplyPol
+@@ -181,34 +180,14 @@
  
    if (!value.has_value())
      return;
@@ -5900,7 +5968,7 @@
  
    if (safe_browsing_enhanced)
      return ProtectionLevel::kEnhancedProtection;
-@@ -222,10 +201,8 @@ SafeBrowsingPolicyHandler::GetSafeBrowsi
+@@ -222,10 +201,8 @@
  // static
  bool SafeBrowsingPolicyHandler::IsSafeBrowsingProtectionLevelSetByPolicy(
      const PrefService* pref_service) {
@@ -5934,7 +6002,7 @@
  namespace {
  
  const base::TimeDelta kUnusedSitePermissionsRevocationCleanUpThreshold =
-@@ -20,21 +18,6 @@ base::TimeDelta GetUnusedSitePermissions
+@@ -20,21 +18,6 @@
  }
  
  SafeBrowsingStatus CheckSafeBrowsing(PrefService* pref_service) {
@@ -5996,7 +6064,7 @@
  #include "components/safe_browsing/core/common/safebrowsing_referral_methods.h"
  #include "components/security_interstitials/content/security_interstitial_page.h"
  #include "components/security_interstitials/content/security_interstitial_tab_helper.h"
-@@ -176,11 +175,6 @@ PrefService* SecurityInterstitialControl
+@@ -176,11 +175,6 @@
    return prefs_;
  }
  
@@ -6010,7 +6078,7 @@
  }
 --- a/components/security_interstitials/content/security_interstitial_controller_client.h
 +++ b/components/security_interstitials/content/security_interstitial_controller_client.h
-@@ -62,8 +62,6 @@ class SecurityInterstitialControllerClie
+@@ -62,8 +62,6 @@
    bool CanGoBackBeforeNavigation() override;
  
   protected:
@@ -6029,7 +6097,7 @@
  #include "components/security_interstitials/content/security_interstitial_controller_client.h"
  #include "components/security_interstitials/core/common_string_util.h"
  #include "components/security_interstitials/core/metrics_helper.h"
-@@ -30,13 +29,6 @@ SecurityInterstitialPage::SecurityInters
+@@ -30,13 +29,6 @@
        create_view_(true),
        on_show_extended_reporting_pref_value_(false),
        controller_(std::move(controller)) {
@@ -6043,7 +6111,7 @@
    SetUpMetrics();
  }
  
-@@ -90,13 +82,7 @@ SecurityInterstitialControllerClient* Se
+@@ -90,13 +82,7 @@
  }
  
  void SecurityInterstitialPage::SetUpMetrics() {
@@ -6070,7 +6138,7 @@
  #include "components/security_interstitials/core/controller_client.h"
 --- a/components/security_interstitials/core/controller_client.cc
 +++ b/components/security_interstitials/core/controller_client.cc
-@@ -36,7 +36,6 @@ MetricsHelper* ControllerClient::metrics
+@@ -36,7 +36,6 @@
  
  void ControllerClient::SetReportingPreference(bool report) {
    DCHECK(GetPrefService());
@@ -6080,7 +6148,7 @@
               : MetricsHelper::SET_EXTENDED_REPORTING_DISABLED);
 --- a/components/security_interstitials/core/controller_client.h
 +++ b/components/security_interstitials/core/controller_client.h
-@@ -149,9 +149,6 @@ class ControllerClient {
+@@ -151,9 +151,6 @@
    virtual void OpenReportingPrivacyInNewTab() {}
    virtual void OpenWhitepaperInNewTab() {}
  
@@ -6100,7 +6168,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/sync/service/sync_service.h"
  #include "url/gurl.h"
-@@ -27,18 +26,7 @@ bool IsSigninPossible(syncer::SyncServic
+@@ -27,18 +26,7 @@
    // Guest Sessions and kiosk sessions) cannot sign in via a browser promo.
    return false;
  #else
@@ -6121,7 +6189,7 @@
  
 --- a/components/signin/core/browser/BUILD.gn
 +++ b/components/signin/core/browser/BUILD.gn
-@@ -25,8 +25,6 @@ static_library("browser") {
+@@ -25,8 +25,6 @@
      "account_preview_data_fetcher.h",
      "account_preview_data_service.cc",
      "account_preview_data_service.h",
@@ -6140,7 +6208,7 @@
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
  #include "components/signin/public/identity_manager/tribool.h"
  #include "google_apis/gaia/gaia_auth_util.h"
-@@ -64,28 +63,18 @@ AccountInvestigator::AccountInvestigator
+@@ -64,28 +63,18 @@
      PrefService* pref_service,
      signin::IdentityManager* identity_manager)
      : pref_service_(pref_service),
@@ -6170,7 +6238,7 @@
  }
  
  void AccountInvestigator::Shutdown() {
-@@ -111,7 +100,7 @@ void AccountInvestigator::OnAccountsInCo
+@@ -111,7 +100,7 @@
    // a valid cached ListAccounts response ready for us. Or even both of these
    // could be simultaneously happening, although this should be extremely
    // infrequent.
@@ -6179,7 +6247,7 @@
    const std::string new_hash(
        HashAccounts(signed_in_accounts, signed_out_accounts));
    const bool currently_authenticated =
-@@ -119,9 +108,6 @@ void AccountInvestigator::OnAccountsInCo
+@@ -119,9 +108,6 @@
    if (old_hash != new_hash) {
      SharedCookieJarReport(signed_in_accounts, signed_out_accounts, Time::Now(),
                            ReportingType::ON_CHANGE);
@@ -6189,7 +6257,7 @@
    } else if (currently_authenticated && !previously_authenticated_) {
      SignedInAccountRelationReport(signed_in_accounts, signed_out_accounts,
                                    ReportingType::ON_CHANGE);
-@@ -251,8 +237,7 @@ void AccountInvestigator::SharedCookieJa
+@@ -251,8 +237,7 @@
      const std::vector<ListedAccount>& signed_out_accounts,
      const Time now,
      const ReportingType type) {
@@ -6201,7 +6269,7 @@
      stable_age = std::max(now - last_changed, base::TimeDelta());
 --- a/components/signin/core/browser/account_investigator.h
 +++ b/components/signin/core/browser/account_investigator.h
-@@ -119,8 +119,6 @@ class AccountInvestigator : public Keyed
+@@ -119,8 +119,6 @@
    raw_ptr<PrefService> pref_service_;
    raw_ptr<signin::IdentityManager> identity_manager_;
  
@@ -6212,7 +6280,7 @@
    // will not be able to return enough information for us to always perform
 --- a/components/signin/core/browser/account_investigator_unittest.cc
 +++ b/components/signin/core/browser/account_investigator_unittest.cc
-@@ -14,7 +14,6 @@
+@@ -15,7 +15,6 @@
  #include "build/build_config.h"
  #include "components/prefs/pref_registry_simple.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -6222,15 +6290,15 @@
  #include "components/signin/public/identity_manager/identity_test_environment.h"
 --- a/components/signin/core/browser/account_preview_data_service.cc
 +++ b/components/signin/core/browser/account_preview_data_service.cc
-@@ -5,7 +5,6 @@
- #include "components/signin/core/browser/account_preview_data_service.h"
- 
+@@ -11,7 +11,6 @@
  #include "components/prefs/pref_registry_simple.h"
+ #include "components/prefs/pref_service.h"
+ #include "components/signin/public/base/consent_level.h"
 -#include "components/signin/public/base/signin_pref_names.h"
- 
- namespace signin {
- 
-@@ -23,23 +22,6 @@ int SyncDataQuartileToValue(SyncDataQuar
+ #include "components/signin/public/identity_manager/account_info.h"
+ #include "components/signin/public/identity_manager/identity_manager.h"
+ #include "components/signin/public/identity_manager/identity_utils.h"
+@@ -32,23 +31,6 @@
  // static
  void AccountPreviewDataService::RegisterProfilePrefs(
      PrefRegistrySimple* registry) {
@@ -6253,10 +6321,10 @@
 -#endif
  }
  
- }  // namespace signin
+ std::vector<AccountInfo> GetOrderedAccountsForDisplay(
 --- a/components/signin/core/browser/account_preview_data_service_impl.cc
 +++ b/components/signin/core/browser/account_preview_data_service_impl.cc
-@@ -27,7 +27,6 @@
+@@ -29,7 +29,6 @@
  #include "components/signin/core/browser/account_preview_metrics_recorder.h"
  #include "components/signin/public/base/persistent_repeating_timer.h"
  #include "components/signin/public/base/signin_client.h"
@@ -6264,7 +6332,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
-@@ -1057,9 +1056,6 @@ void AccountPreviewDataServiceImpl::Writ
+@@ -1173,9 +1172,6 @@
  }
  
  void AccountPreviewDataServiceImpl::ResetTimer() {
@@ -6273,8 +6341,8 @@
 -  CreateAndStartRepeatingTimer();
  }
  
- void AccountPreviewDataServiceImpl::OnSigninAllowedPrefChanged() {
-@@ -1089,14 +1085,6 @@ void AccountPreviewDataServiceImpl::OnSi
+ bool AccountPreviewDataServiceImpl::IsSigninAllowed() const {
+@@ -1218,14 +1214,6 @@
  }
  
  void AccountPreviewDataServiceImpl::CreateAndStartRepeatingTimer() {
@@ -6299,7 +6367,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/identity_manager.h"
-@@ -168,100 +167,10 @@ void AccountPreviewMetricsRecorder::Reco
+@@ -168,100 +167,10 @@
  void AccountPreviewMetricsRecorder::RecordSelectionHeuristicResult(
      base::span<const AccountPreviewHeuristicContext> accounts,
      const AccountPreviewSelectionResult& selection_result) {
@@ -6440,7 +6508,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/tribool.h"
-@@ -487,38 +486,12 @@ void SigninMetricsService::OnRefreshToke
+@@ -490,38 +489,12 @@
  void SigninMetricsService::MaybeRecordMetricsForPromoShowCountAtSignin(
      const CoreAccountInfo& account_info,
      signin_metrics::AccessPoint access_point) {
@@ -6489,7 +6557,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_capabilities.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -108,6 +107,7 @@ void RemoveImage(const base::FilePath& i
+@@ -108,6 +107,7 @@
    }
  }
  
@@ -6497,7 +6565,7 @@
  std::string AccountsToString(
      const std::map<CoreAccountId, AccountInfo>& accounts) {
    std::stringstream result;
-@@ -143,11 +143,6 @@ AccountTrackerService::~AccountTrackerSe
+@@ -143,11 +143,6 @@
  
  // static
  void AccountTrackerService::RegisterPrefs(PrefRegistrySimple* registry) {
@@ -6509,7 +6577,7 @@
  }
  
  std::vector<AccountInfo> AccountTrackerService::GetAccounts() const {
-@@ -530,14 +525,12 @@ AccountTrackerService::ComputeNewMigrati
+@@ -530,14 +525,12 @@
  void AccountTrackerService::SetMigrationState(AccountIdMigrationState state) {
    DCHECK(state != MIGRATION_DONE || AreAllAccountsMigrated())
        << "state: " << state << ", accounts = " << AccountsToString(accounts_);
@@ -6525,7 +6593,7 @@
  }
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
-@@ -617,28 +610,6 @@ void AccountTrackerService::OnAccountIma
+@@ -617,28 +610,6 @@
      const CoreAccountId& account_id,
      const std::string& image_url_with_size,
      bool success) {
@@ -6554,7 +6622,7 @@
  }
  
  void AccountTrackerService::RemoveAccountImageFromDisk(
-@@ -651,157 +622,17 @@ void AccountTrackerService::RemoveAccoun
+@@ -651,157 +622,17 @@
  }
  
  void AccountTrackerService::LoadFromPrefs() {
@@ -6712,7 +6780,7 @@
  }
  
  void AccountTrackerService::SaveToPrefsAndMaybeNotifyAccountUpdated(
-@@ -818,15 +649,6 @@ void AccountTrackerService::RemoveFromPr
+@@ -818,15 +649,6 @@
      return;
    }
  
@@ -6748,7 +6816,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
  #include "components/signin/public/identity_manager/set_accounts_in_cookie_result.h"
-@@ -437,20 +436,7 @@ GaiaCookieManagerService::GaiaCookieMana
+@@ -437,20 +436,7 @@
        listAccountsUnexpectedServerResponseRetried_(false),
        external_cc_result_fetched_(false),
        list_accounts_stale_(true) {
@@ -6769,7 +6837,7 @@
  }
  
  GaiaCookieManagerService::~GaiaCookieManagerService() {
-@@ -461,8 +447,6 @@ GaiaCookieManagerService::~GaiaCookieMan
+@@ -461,8 +447,6 @@
  
  // static
  void GaiaCookieManagerService::RegisterPrefs(PrefRegistrySimple* registry) {
@@ -6778,7 +6846,7 @@
  }
  
  void GaiaCookieManagerService::InitCookieListener() {
-@@ -700,8 +684,6 @@ void GaiaCookieManagerService::OnListAcc
+@@ -700,8 +684,6 @@
    bool parse_success = gaia::ParseBinaryListAccountsData(data, &accounts);
    if (!parse_success) {
      accounts_.clear();
@@ -6787,7 +6855,7 @@
      GoogleServiceAuthError error =
          GoogleServiceAuthError::FromUnexpectedServiceResponse(
              "Error parsing ListAccounts response");
-@@ -709,8 +691,6 @@ void GaiaCookieManagerService::OnListAcc
+@@ -709,8 +691,6 @@
      return;
    }
  
@@ -6796,7 +6864,7 @@
    RecordListAccountsFailure(GoogleServiceAuthError::NONE);
    list_accounts_skipped_ = false;
    HandleListAccountsSuccess(std::move(accounts));
-@@ -906,8 +886,6 @@ void GaiaCookieManagerService::OnGaiaCoo
+@@ -906,8 +886,6 @@
    }
    // Without Gaia cookies, /ListAccounts returns no accounts.
    fetcher_backoff_.InformOfRequest(true);
@@ -6837,7 +6905,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
 --- a/components/signin/internal/identity_manager/primary_account_manager.cc
 +++ b/components/signin/internal/identity_manager/primary_account_manager.cc
-@@ -31,7 +31,6 @@
+@@ -30,7 +30,6 @@
  #include "components/signin/public/base/consent_level.h"
  #include "components/signin/public/base/signin_client.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -6845,7 +6913,7 @@
  #include "components/signin/public/base/signin_prefs.h"
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
-@@ -43,8 +42,6 @@ using signin::PrimaryAccountChangeEvent;
+@@ -42,8 +41,6 @@
  namespace {
  
  #if BUILDFLAG(ENABLE_DICE_SUPPORT)
@@ -6854,7 +6922,7 @@
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
  
  enum class InitializePrefState {
-@@ -104,6 +101,7 @@ void LogPrimaryAccountChangeMetrics(
+@@ -112,6 +109,7 @@
    }
  }
  
@@ -6862,7 +6930,7 @@
  void LogPrimaryAccountPrefsOnInitialize(const std::string& pref_account_id,
                                          bool pref_consented_to_sync) {
    if (pref_account_id.empty()) {
-@@ -212,185 +210,25 @@ PrimaryAccountManager::PrimaryAccountMan
+@@ -220,170 +218,25 @@
    DCHECK(account_tracker_service_);
    ScopedPrefCommit scoped_pref_commit(client_->GetPrefs(),
                                        /*commit_on_destroy=*/false);
@@ -6934,19 +7002,6 @@
 -  }
 -#endif
 -
--  // `prefs::kPrefsThemesSearchEnginesAccountStorageEnabled` is set for sync
--  // users and new signed in users. It is not cleared on sign out.
--  if (base::FeatureList::IsEnabled(
--          switches::kEnablePreferencesAccountStorage)) {
--    if (HasPrimaryAccount(signin::ConsentLevel::kSync)) {
--      scoped_pref_commit.SetBoolean(
--          prefs::kPrefsThemesSearchEnginesAccountStorageEnabled, true);
--    }
--  } else {
--    scoped_pref_commit.ClearPref(
--        prefs::kPrefsThemesSearchEnginesAccountStorageEnabled);
--  }
--
 -#if BUILDFLAG(ENABLE_DICE_SUPPORT)
 -  if (HasPrimaryAccount(signin::ConsentLevel::kSignin) &&
 -      !HasPrimaryAccount(signin::ConsentLevel::kSync)) {
@@ -7000,8 +7055,6 @@
 -  registry->RegisterBooleanPref(prefs::kSigninAllowed, true);
 -  registry->RegisterBooleanPref(prefs::kSignedInWithCredentialProvider, false);
 -  registry->RegisterBooleanPref(prefs::kExplicitBrowserSignin, false);
--  registry->RegisterBooleanPref(
--      prefs::kPrefsThemesSearchEnginesAccountStorageEnabled, false);
 -  registry->RegisterBooleanPref(prefs::kPrimaryAccountSetAfterSigninMigration,
 -                                false);
  }
@@ -7048,7 +7101,7 @@
  }
  
  std::pair<CoreAccountInfo, PrimaryAccountManager::InitializeAccountInfoState>
-@@ -421,36 +259,6 @@ PrimaryAccountManager::GetOrRestorePrima
+@@ -414,36 +267,6 @@
  #if BUILDFLAG(IS_IOS)
    NOTREACHED();
  #else
@@ -7085,7 +7138,7 @@
    return std::make_pair(
        account_tracker_service_->GetAccountInfo(account_id).GetCoreAccountInfo(),
        InitializeAccountInfoState::
-@@ -546,10 +354,9 @@ void PrimaryAccountManager::SetSyncPrima
+@@ -539,10 +362,9 @@
  
  #if DCHECK_IS_ON()
    {
@@ -7098,7 +7151,7 @@
  
      DCHECK(pref_account_id.empty() || !consented_to_sync ||
             pref_account_id == account_info.account_id.ToString())
-@@ -560,16 +367,6 @@ void PrimaryAccountManager::SetSyncPrima
+@@ -553,16 +375,6 @@
  
    SetPrimaryAccountInternal(account_info, /*consented_to_sync=*/true,
                              scoped_pref_commit);
@@ -7115,7 +7168,7 @@
  }
  
  void PrimaryAccountManager::SetPrimaryAccountInternal(
-@@ -581,24 +378,6 @@ void PrimaryAccountManager::SetPrimaryAc
+@@ -574,24 +386,6 @@
    // 'account_info' might be a reference to the contents of `primary_account_`.
    // Create a PrimaryAccount object before calling emplace to avoid crashes.
    primary_account_.emplace(PrimaryAccount(account_info, consented_to_sync));
@@ -7140,7 +7193,7 @@
  }
  
  void PrimaryAccountManager::UpdatePrimaryAccountInfo() {
-@@ -762,93 +541,6 @@ PrimaryAccountChangeEvent::State Primary
+@@ -755,85 +549,6 @@
  void PrimaryAccountManager::SetExplicitBrowserSigninPrefs(
      const PrimaryAccountChangeEvent& event_details,
      ScopedPrefCommit& scoped_pref_commit) {
@@ -7168,8 +7221,6 @@
 -        // complete.
 -        scoped_pref_commit.ClearPref(prefs::kExplicitBrowserSignin);
 -        // Reset explicit sign-in prefs for the relevant data types.
--        scoped_pref_commit.SetBoolean(
--            prefs::kPrefsThemesSearchEnginesAccountStorageEnabled, false);
 -        SigninPrefs(*client_->GetPrefs())
 -            .SetExtensionsExplicitBrowserSignin(current_gaia_id, false);
 -        SigninPrefs(*client_->GetPrefs())
@@ -7179,12 +7230,6 @@
 -
 -      scoped_pref_commit.SetBoolean(prefs::kExplicitBrowserSignin, true);
 -#endif
--
--      if (base::FeatureList::IsEnabled(
--              switches::kEnablePreferencesAccountStorage)) {
--        scoped_pref_commit.SetBoolean(
--            prefs::kPrefsThemesSearchEnginesAccountStorageEnabled, true);
--      }
 -
 -#if BUILDFLAG(ENABLE_DICE_SUPPORT)
 -      // Record an opt in for the extensions explicit signin feature and use
@@ -7236,7 +7281,7 @@
  void PrimaryAccountManager::FirePrimaryAccountChanged(
 --- a/components/signin/internal/identity_manager/primary_account_manager_unittest.cc
 +++ b/components/signin/internal/identity_manager/primary_account_manager_unittest.cc
-@@ -29,7 +29,6 @@
+@@ -32,7 +32,6 @@
  #include "components/signin/public/base/gaia_id_hash.h"
  #include "components/signin/public/base/signin_client.h"
  #include "components/signin/public/base/signin_metrics.h"
@@ -7254,7 +7299,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "google_apis/gaia/core_account_id.h"
  
-@@ -57,7 +56,7 @@ PrimaryAccountMutatorImpl::SetPrimaryAcc
+@@ -57,7 +56,7 @@
    DCHECK(!account_info.GetGaiaId().empty());
  
  #if !BUILDFLAG(IS_CHROMEOS)
@@ -7273,7 +7318,7 @@
  #include "google_apis/gaia/gaia_constants.h"
  #include "google_apis/gaia/google_service_auth_error.h"
  #include "google_apis/gaia/oauth2_access_token_consumer.h"
-@@ -108,8 +107,6 @@ bool ProfileOAuth2TokenService::HasRefre
+@@ -108,8 +107,6 @@
  // static
  void ProfileOAuth2TokenService::RegisterProfilePrefs(
      PrefRegistrySimple* registry) {
@@ -7294,7 +7339,7 @@
  #include "components/signin/public/identity_manager/account_info.h"
 --- a/components/signin/public/base/BUILD.gn
 +++ b/components/signin/public/base/BUILD.gn
-@@ -272,8 +272,6 @@ component("signin_switches") {
+@@ -274,8 +274,6 @@
    defines = [ "IS_SIGNIN_SWITCHES_IMPL" ]
  
    sources = [
@@ -7313,7 +7358,7 @@
  #include "components/signin/public/base/signin_switches.h"
  
  namespace signin {
-@@ -18,20 +17,12 @@ namespace signin {
+@@ -18,20 +17,12 @@
  #if !BUILDFLAG(IS_CHROMEOS)
  
  std::string GetSigninScopedDeviceId(PrefService* prefs) {
@@ -7345,7 +7390,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/sync_preferences/testing_pref_service_syncable.h"
  #include "testing/gtest/include/gtest/gtest.h"
-@@ -25,40 +24,23 @@ TEST(DeviceIdHelper, GenerateSigninScope
+@@ -25,40 +24,23 @@
  
  TEST(DeviceIdHelper, RecreateSigninScopedDeviceId) {
    sync_preferences::TestingPrefServiceSyncable prefs;
@@ -7396,7 +7441,7 @@
  #include "components/signin/public/base/signin_prefs_accessor.h"
  #include "components/signin/public/base/signin_prefs_keys.h"
  #include "google_apis/gaia/gaia_id.h"
-@@ -31,8 +30,6 @@ SigninPrefs::~SigninPrefs() = default;
+@@ -47,8 +46,6 @@
  void SigninPrefs::RegisterProfilePrefs(PrefRegistrySimple* registry) {
    SigninPrefsAccessor::RegisterProfilePrefs(registry,
                                              base::PassKey<SigninPrefs>());
@@ -7405,7 +7450,7 @@
    registry->RegisterIntegerPref(kAccountMetricsNextUnassignedId, 0);
  }
  
-@@ -367,45 +364,31 @@ SigninPrefs::GetPolicyDisclaimerLastRegi
+@@ -384,45 +381,31 @@
  
  int SigninPrefs::GetHistoryPageHistorySyncPromoShownCount(
      const GaiaId& gaia_id) const {
@@ -7464,7 +7509,7 @@
  
  #if BUILDFLAG(IS_WIN)
  #include "base/win/windows_version.h"
-@@ -514,10 +513,6 @@ BASE_FEATURE(kEnableBoundSessionCredenti
+@@ -475,10 +474,6 @@
  #endif
  );
  bool IsBoundSessionCredentialsEnabled(const PrefService* profile_prefs) {
@@ -7475,7 +7520,7 @@
    return base::FeatureList::IsEnabled(kEnableBoundSessionCredentials);
  }
  // Restricts the DBSC registration URL path to a single allowed string.
-@@ -538,10 +533,6 @@ BASE_FEATURE(kEnableChromeRefreshTokenBi
+@@ -499,10 +494,6 @@
  #endif
  );
  bool IsChromeRefreshTokenBindingEnabled(const PrefService* profile_prefs) {
@@ -7488,7 +7533,7 @@
  #endif  // BUILDFLAG(ENABLE_DICE_SUPPORT)
 --- a/components/signin/public/identity_manager/identity_utils.cc
 +++ b/components/signin/public/identity_manager/identity_utils.cc
-@@ -17,7 +17,6 @@
+@@ -18,7 +18,6 @@
  #include "build/build_config.h"
  #include "components/prefs/pref_service.h"
  #include "components/signin/public/base/consent_level.h"
@@ -7496,7 +7541,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/signin/public/identity_manager/account_info.h"
  #include "components/signin/public/identity_manager/accounts_in_cookie_jar_info.h"
-@@ -74,12 +73,7 @@ bool IsUsernameAllowedByPattern(std::str
+@@ -122,12 +121,7 @@
  
  bool IsUsernameAllowedByPatternFromPrefs(const PrefService* prefs,
                                           std::string_view username) {
@@ -7539,7 +7584,7 @@
  #include "components/supervised_user/core/browser/device_parental_controls.h"
  #include "components/supervised_user/core/browser/family_link_settings_service.h"
  #include "components/supervised_user/core/common/pref_names.h"
-@@ -36,14 +35,6 @@ struct FamilyLinkSettingsPrefMappingEntr
+@@ -36,14 +35,6 @@
  
  FamilyLinkSettingsPrefMappingEntry kFamilyLinkSettingsPrefMapping[] = {
      {
@@ -7565,7 +7610,7 @@
  #include "components/signin/public/base/signin_switches.h"
  #include "components/sync/base/account_pref_utils.h"
  #include "components/sync/base/custom_passphrase_bootstrap_token.h"
-@@ -77,24 +75,12 @@ DecodeTrustedVaultAutoUpgradeExperimentG
+@@ -77,24 +75,12 @@
  
  bool IsBookmarksSelectedByDefaultInTransportMode(PrefService& pref_service,
                                                   const GaiaId& gaia_id) {
@@ -7590,7 +7635,7 @@
  }
  
  }  // namespace
-@@ -135,15 +121,6 @@ SyncPrefs::SyncPrefs(PrefService* pref_s
+@@ -137,15 +123,6 @@
        base::BindRepeating(&SyncPrefs::OnSelectedTypesPrefChanged,
                            base::Unretained(this)));
  
@@ -7616,7 +7661,7 @@
  #include "components/saved_tab_groups/public/pref_names.h"
  #include "components/sharing_message/pref_names.h"
  #include "components/site_token_provider/site_token_provider_prefs.h"
-@@ -96,9 +95,7 @@ enum {
+@@ -96,9 +95,7 @@
    // kSyncedLastTimePasswordCheckCompleted = 43, (deprecated)
    kWasAutoSignInFirstRunExperienceShown = 44,
    kCanMakePaymentEnabled = 45,
@@ -7626,7 +7671,7 @@
    // kSyncedDefaultSearchProviderGUID = 49, (deprecated)
    kPrefForceTriggerTranslateCount = 50,
    // kPrefNeverPromptSitesDeprecated = 51, (deprecated)
-@@ -349,10 +346,6 @@ constexpr auto kCommonSyncablePrefsAllow
+@@ -354,10 +351,6 @@
           {syncable_prefs_ids::kCanMakePaymentEnabled, syncer::PREFERENCES,
            PrefSensitivity::kNone, MergeBehavior::kNone,
            WriteBehavior::kWriteToBoth}},
@@ -7637,7 +7682,7 @@
          {prefs::kCookieControlsMode,
           {syncable_prefs_ids::kCookieControlsMode, syncer::PREFERENCES,
            PrefSensitivity::kNone, MergeBehavior::kNone,
-@@ -389,10 +382,6 @@ constexpr auto kCommonSyncablePrefsAllow
+@@ -394,10 +387,6 @@
           {syncable_prefs_ids::kCrossDeviceTipsHomeModuleEnabled,
            syncer::PREFERENCES, PrefSensitivity::kNone,
            MergeBehavior::kMergeableDict, WriteBehavior::kWriteToBoth}},
@@ -7658,7 +7703,7 @@
  #include "components/user_prefs/user_prefs.h"
  #include "content/public/browser/browser_context.h"
  #include "extensions/browser/allowlist_state.h"
-@@ -53,10 +52,6 @@ ExtensionAllowlist::ExtensionAllowlist(
+@@ -54,10 +53,6 @@
    // enforcements.
    PrefService* prefs = user_prefs::UserPrefs::Get(browser_context_);
    pref_change_registrar_.Init(prefs);
@@ -7669,7 +7714,7 @@
  }
  
  ExtensionAllowlist::~ExtensionAllowlist() = default;
-@@ -227,15 +222,8 @@ void ExtensionAllowlist::OnExtensionInst
+@@ -228,15 +223,8 @@
  }
  
  void ExtensionAllowlist::SetAllowlistEnforcementFields() {
@@ -7685,7 +7730,7 @@
  }
  
  // `ApplyEnforcement` can be called when an extension becomes not allowlisted or
-@@ -389,10 +377,6 @@ void ExtensionAllowlist::NotifyExtension
+@@ -390,10 +378,6 @@
  }
  
  void ExtensionAllowlist::ReportExtensionReEnabledEvent() {

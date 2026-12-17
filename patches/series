@@ -7,3 +7,5 @@ browsecraft/sort-folders-menu.patch
 browsecraft/distrust-emudhra.patch
 browsecraft/disable-private-ai.patch
 browsecraft/profile-icon-follows-app-icon.patch
+browsecraft/unregistered-pref-reads.patch
+browsecraft/webui-eslint-member-visibility-off.patch

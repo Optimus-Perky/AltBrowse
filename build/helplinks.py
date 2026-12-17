@@ -161,9 +161,29 @@ def definition_span(text, name):
     return None, 1
 
 
+# Constants Chromium has since removed (major they went in): skipped when absent, an error before that major.
+GONE_IN = {
+    "kRelatedWebsiteSetsLearnMoreURL": 160,  # the Related Website Sets settings row is gone
+    "kWindows78DeprecationURL": 160,  # the Windows 7/8 notice is gone
+}
+
+
+def chromium_major():
+    try:
+        for line in open("chrome/VERSION", encoding="utf-8"):
+            if line.startswith("MAJOR="):
+                return int(line.split("=", 1)[1])
+    except OSError:
+        pass
+    return 0
+
+
 def edit_constants(text, failed):
+    major = chromium_major()
     for name, url in CONSTANTS.items():
         span, n = definition_span(text, name)
+        if span is None and n == 0 and name in GONE_IN and major >= GONE_IN[name]:
+            continue  # removed upstream: nothing links to it any more
         if span is None:
             print(f"helplinks.py: {URL_CONSTANTS}: {name}: expected one definition, found {n}", file=sys.stderr)
             failed.append(name)

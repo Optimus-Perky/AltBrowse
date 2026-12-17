@@ -70,6 +70,15 @@ class ChromeReleases(unittest.TestCase):
         r = chrome_releases.between("157.0.8103.38", "157.0.8103.50", [])
         self.assertEqual(r["source"], "unavailable")
         self.assertTrue(r["update"])
+        # 16 Dec 2026: two builds of ONE release (the .50 post names .50 and .51): no new fixes, not "unreadable".
+        r = chrome_releases.between("157.0.8103.50", "157.0.8103.51", posts)
+        self.assertEqual((r["source"], r["fixes"], r["update"], r.get("same_release")), ("chrome-releases", 0, False, True))
+        e = {"version": "2.1.261212", "date": "2026-12-16", "chromium": "157.0.8103.51", "chromium_from": "157.0.8103.50",
+             "security": {"source": "chrome-releases", "fixes": 0, "highest": "unknown", "in_the_wild": False,
+                          "scope": "range", "releases": [], "same_release": True}}
+        h = __import__("release_notes").render(e)
+        self.assertIn("No new security fixes", h)
+        self.assertNotIn("could not be read", h)
 
 
 class ReleaseNotes(unittest.TestCase):

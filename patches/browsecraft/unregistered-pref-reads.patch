@@ -1,0 +1,96 @@
+--- a/chrome/browser/signin/signin_util.cc
++++ b/chrome/browser/signin/signin_util.cc
+@@ -535,7 +535,9 @@
+     return SwitchPrimaryAccountWithinProfileResult::kSigninServicesUnavailable;
+   }
+ 
+-  if (!profile->GetPrefs()->GetBoolean(prefs::kSigninAllowed)) {
++  // BrowseCraft: kSigninAllowed is not registered (remove-unused-preferences-
++  // fields); reading it would crash. Google sign-in is never allowed.
++  if ((true)) {
+     return SwitchPrimaryAccountWithinProfileResult::kSigninNotAllowed;
+   }
+ 
+--- a/chrome/browser/signin/account_switching_manager.cc
++++ b/chrome/browser/signin/account_switching_manager.cc
+@@ -25,7 +25,6 @@
+ #include "components/signin/core/browser/account_preview_data_service.h"
+ #include "components/signin/public/base/consent_level.h"
+ #include "components/signin/public/base/signin_client.h"
+-#include "components/signin/public/base/signin_pref_names.h"
+ #include "components/signin/public/base/signin_prefs.h"
+ #include "components/signin/public/base/signin_switches.h"
+ #include "components/signin/public/identity_manager/account_info.h"
+@@ -357,7 +356,9 @@
+   if (!IsFeatureEnabled()) {
+     return false;
+   }
+-  if (!prefs_->GetBoolean(prefs::kSigninAllowed)) {
++  // BrowseCraft: kSigninAllowed is not registered; Google sign-in is never
++  // allowed, so there is never an account to switch to.
++  if ((true)) {
+     return false;
+   }
+   return !active_switch_.has_value() && !IsSwitchBackWindowActive();
+--- a/components/safe_browsing/core/browser/password_protection/password_protection_service_base.cc
++++ b/components/safe_browsing/core/browser/password_protection/password_protection_service_base.cc
+@@ -288,8 +288,7 @@
+ 
+ bool PasswordProtectionServiceBase::IsWarningEnabled(
+     ReusedPasswordAccountType password_type) {
+-  return GetPasswordProtectionWarningTriggerPref(password_type) ==
+-         PHISHING_REUSE;
++  return false;
+ }
+ 
+ // static
+@@ -426,10 +425,8 @@
+   if (!try_token_fetch_ || is_off_the_record_)
+     return false;
+ 
+-  // Return true if the primary user account of an ESB user is signed in.
+-  return pref_service_ && IsEnhancedProtectionEnabled(*pref_service_) &&
+-         identity_manager_ &&
+-         safe_browsing::SyncUtils::IsPrimaryAccountSignedIn(identity_manager_);
++  // AltBrowse: never (no Enhanced Protection, no Google account).
++  return false;
+ }
+ 
+ }  // namespace safe_browsing
+--- a/chrome/browser/policy/BUILD.gn
++++ b/chrome/browser/policy/BUILD.gn
+@@ -1179,7 +1179,6 @@
+         "chrome_browser_cloud_management_controller_desktop.h",
+         "client_data_delegate_desktop.h",
+         "cloud/user_policy_signin_service.h",
+-        "restrict_signin_to_pattern_policy_handler.h",
+       ]
+     }
+   }
+@@ -1501,7 +1500,6 @@
+         "chrome_browser_cloud_management_register_watcher.h",
+         "client_data_delegate_desktop.cc",
+         "cloud/user_policy_signin_service.cc",
+-        "restrict_signin_to_pattern_policy_handler.cc",
+       ]
+       deps += [
+         "//chrome/browser/enterprise:browser_launch_reporting",
+--- a/chrome/browser/policy/configuration_policy_handler_list_factory.cc
++++ b/chrome/browser/policy/configuration_policy_handler_list_factory.cc
+@@ -253,7 +253,6 @@
+ #include "components/enterprise/idle/idle_timeout_policy_handler.h"
+ #endif  // BUILDFLAG(IS_CHROMEOS)
+ #if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
+-#include "chrome/browser/policy/restrict_signin_to_pattern_policy_handler.h"
+ #endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
+ 
+ #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+@@ -3465,8 +3464,6 @@
+       SCHEMA_ALLOW_UNKNOWN,
+       SimpleSchemaValidatingPolicyHandler::RECOMMENDED_PROHIBITED,
+       SimpleSchemaValidatingPolicyHandler::MANDATORY_ALLOWED));
+-  handlers->AddHandler(
+-      std::make_unique<RestrictSigninToPatternPolicyHandler>());
+ #endif  // !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_ANDROID)
+ 
+ #if !BUILDFLAG(IS_CHROMEOS)

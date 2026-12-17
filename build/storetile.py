@@ -180,15 +180,15 @@ EDITS = {
          '#include "chrome/common/chrome_constants.h"\n'
          '#include "chrome/browser/browsecraft/browsecraft_store_choice.h"  // AltBrowse\n'),
         ('void ChromeMainDelegate::PreSandboxStartup() {\n', STORE_FROM_SETTINGS),
+        # 160: the profile-dir block goes on (a --disable-web-security check): ours goes
+        # right after InitializeUserDataDir, inside it (the browser process always needs one).
         ('  if (chrome::ProcessNeedsProfileDir(process_type)) {\n'
-         '    InitializeUserDataDir(base::CommandLine::ForCurrentProcess());\n'
-         '  }\n',
+         '    InitializeUserDataDir(base::CommandLine::ForCurrentProcess());\n',
          '  if (chrome::ProcessNeedsProfileDir(process_type)) {\n'
          '    InitializeUserDataDir(base::CommandLine::ForCurrentProcess());\n'
-         '  }\n'
-         '  if (process_type.empty()) {\n'
-         '    ApplyAltBrowseStoreFromSettings(base::CommandLine::ForCurrentProcess());\n'
-         '  }\n'),
+         '    if (process_type.empty()) {\n'
+         '      ApplyAltBrowseStoreFromSettings(base::CommandLine::ForCurrentProcess());\n'
+         '    }\n'),
     ],
 }
 
